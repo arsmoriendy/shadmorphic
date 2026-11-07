@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ark-ui/solid": "^5.40.0",
+    "@solidjs/router": "^1.0.1",
     "@solidjs/start": "^2.0.0",
     "@tailwindcss/vite": "^4.3.4",
     "class-variance-authority": "^0.7.1",

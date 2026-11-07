@@ -6,6 +6,7 @@
       "name": "example-bare",
       "dependencies": {
         "@ark-ui/solid": "^5.40.0",
+        "@solidjs/router": "^1.0.1",
         "@solidjs/start": "^2.0.0",
         "@tailwindcss/vite": "^4.3.4",
         "class-variance-authority": "^0.7.1",
@@ -189,6 +190,8 @@
     "@solid-primitives/keyed": ["@solid-primitives/keyed@1.5.3", "", { "peerDependencies": { "solid-js": "^1.6.12" } }, "sha512-zNadtyYBhJSOjXtogkGHmRxjGdz9KHc8sGGVAGlUABkE8BED2tbIZoxkwSqzOwde8OcUEH0bb5DLZUWIMvyBSA=="],
 
     "@solidjs/meta": ["@solidjs/meta@0.29.4", "", { "peerDependencies": { "solid-js": "1.9.14" } }, "sha512-zdIWBGpR9zGx1p1bzIPqF5Gs+Ks/BH8R6fWhmUa/dcK1L2rUC8BAcZJzNRYBQv74kScf1TSOs0EY//Vd/I0V8g=="],
+
+    "@solidjs/router": ["@solidjs/router@1.0.1", "", { "peerDependencies": { "solid-js": "^1.8.6" } }, "sha512-JxY0+Y8RMZZjk3pATfY5f9ANbFa26+aOf3X7KtpRC9yCuy7f2UWDL8ukx6pVot2OYOJyUfTH7LYG2bbMPZ3WDw=="],
 
     "@solidjs/start": ["@solidjs/start@2.0.0", "", { "dependencies": { "@babel/core": "7.29.7", "@babel/traverse": "7.29.7", "@babel/types": "7.29.7", "@solidjs/meta": "0.29.4", "@types/babel__traverse": "7.28.0", "@types/micromatch": "4.0.10", "cookie-es": "3.1.1", "defu": "6.1.7", "error-stack-parser": "2.1.4", "fast-glob": "3.3.3", "h3": "2.0.1-rc.26", "html-to-image": "1.11.13", "micromatch": "4.0.8", "oxc-parser": "0.141.0", "path-to-regexp": "8.4.2", "pathe": "2.0.3", "radix3": "1.1.2", "seroval": "1.6.2", "seroval-plugins": "1.6.2", "shiki": "4.3.1", "solid-js": "1.9.14", "source-map-js": "1.2.1", "srvx": "0.12.4", "terracotta": "1.1.1", "vite-plugin-solid": "2.11.14" }, "peerDependencies": { "vite": "8.1.4" } }, "sha512-OXO2BzEi5aqEgPqu9bbSXlKuAr9Pp4D33hJ0cAJh65fQFr6Zn+IxeMSpIyTeR8/Mzz2SAJwGAxwvMuvdZ1ylZQ=="],
 
