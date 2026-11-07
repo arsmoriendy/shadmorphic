@@ -8,7 +8,7 @@ export default function ButtonShowcase() {
     <>
       <CvaShowcase
         config={buttonCva}
-        component={(props) => <Button {...props}>Button</Button>}
+        component={(props) => <Button {...props}>B</Button>}
       />
     </>
   )
