@@ -67,7 +67,8 @@ export function Button(props: ButtonProps) {
           morph: lprops.morph,
           scheme: lprops.scheme,
           size: lprops.size,
-        })
+        }),
+        lprops.class
       )}
       {...rprops}
     />
