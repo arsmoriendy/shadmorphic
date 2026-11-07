@@ -7,7 +7,7 @@ import { defineCvaConfig } from "#/utils/cva-types"
 export const buttonCva = defineCvaConfig({
   variants: {
     morph: {
-      true: "bg-linear-to-t from-bg/30 bg-origin-border ring-offset-background bg-no-repeat to-transparent shadow-[inset_0_-1px_0_0_color-mix(in_oklab,var(--bg)_20%,transparent)]",
+      true: "bg-linear-to-t from-bg/20 dark:from-bg/30 bg-origin-border ring-offset-background bg-no-repeat to-transparent shadow-[inset_0_-1px_0_0_color-mix(in_oklab,var(--bg)_20%,transparent)]",
     },
     scheme: {
       primary: "text-primary-fg bg-primary hover:bg-primary/80",
