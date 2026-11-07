@@ -1,1 +1,128 @@
 @import "tailwindcss";
+
+:root {
+  --radius: 0.625rem;
+  --bright-red: hsl(6 96% 59%);
+  --bright-green: hsl(61 66% 44%);
+  --bright-yellow: hsl(42 95% 58%);
+  --bright-blue: hsl(157 16% 58%);
+  --bright-purple: hsl(344 47% 68%);
+  --bright-aqua: hsl(104 35% 62%);
+  --bright-orange: hsl(27 99% 55%);
+
+  --neutral-red: hsl(2 75% 46%);
+  --neutral-green: hsl(60 71% 35%);
+  --neutral-yellow: hsl(40 73% 49%);
+  --neutral-blue: hsl(183 33% 40%);
+  --neutral-purple: hsl(333 34% 54%);
+  --neutral-aqua: hsl(122 21% 51%);
+  --neutral-orange: hsl(24 88% 45%);
+
+  --faded-red: hsl(358 100% 31%);
+  --faded-green: hsl(57 79% 26%);
+  --faded-yellow: hsl(37 80% 39%);
+  --faded-blue: hsl(190 89% 25%);
+  --faded-purple: hsl(323 39% 40%);
+  --faded-aqua: hsl(143 30% 37%);
+  --faded-orange: hsl(19 97% 35%);
+
+  --dark0Hard: hsl(195 6% 12%);
+  --dark0: hsl(0 0% 16%);
+  --dark0Soft: hsl(20 3% 19%);
+  --dark1: hsl(20 5% 22%);
+  --dark2: hsl(22 7% 29%);
+  --dark3: hsl(27 10% 36%);
+  --dark4: hsl(28 11% 44%);
+  --gray: hsl(30 12% 51%);
+  --light4: hsl(35 17% 59%);
+  --light3: hsl(39 24% 66%);
+  --light2: hsl(40 38% 73%);
+  --light1: hsl(43 59% 81%);
+  --light0Soft: hsl(46 67% 84%);
+  --light0: hsl(48 87% 88%);
+  --light0Hard: hsl(53 74% 91%);
+
+  --bg: var(--light0Hard);
+  --fg: var(--dark0);
+
+  --muted: var(--light0Soft);
+  --muted-fg: var(--dark4);
+
+  --border: var(--light2);
+  --input: var(--border);
+
+  --primary: var(--faded-aqua);
+  --primary-fg: var(--bg);
+
+  --secondary: var(--faded-green);
+  --secondary-fg: var(--bg);
+
+  --accent: var(--faded-yellow);
+  --accent-fg: var(--bg);
+
+  --destructive: var(--faded-red);
+  --destructive-fg: var(--light0);
+
+  --info: var(--faded-blue);
+  --info-fg: var(--bright-blue);
+
+  --success: var(--faded-aqua);
+  --success-fg: var(--bright-aqua);
+
+  --warning: var(--faded-orange);
+  --warning-fg: var(--bright-orange);
+
+  --error: var(--destructive);
+  --error-fg: var(--bright-red);
+
+  --ring: var(--accent);
+}
+
+.dark {
+  --bg: var(--dark0Hard);
+  --fg: var(--light0);
+
+  --muted: var(--dark0Soft);
+  --muted-fg: var(--light4);
+
+  --border: var(--dark1);
+  --input: var(--border);
+
+  --primary: var(--bright-aqua);
+  --primary-fg: var(--bg);
+
+  --secondary: var(--bright-green);
+  --secondary-fg: var(--bg);
+
+  --accent: var(--bright-yellow);
+  --accent-fg: var(--bg);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent: var(--accent);
+  --color-muted-fg: var(--muted-fg);
+  --color-muted: var(--muted);
+  --color-secondary-fg: var(--secondary-fg);
+  --color-secondary: var(--secondary);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary: var(--primary);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-heading);
+  --font-display: var(--font-display);
+}
