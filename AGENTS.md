@@ -23,6 +23,23 @@ There is no test runner, linter, or typecheck script, and TypeScript is not
 installed (`tsc` is unavailable). Do not invent `test`, `lint`, or `typecheck`
 commands.
 
+These commands are for the main checkout and the user. Do not run install,
+format, build, or dev commands from a worktree.
+
+## Worktrees and shell use
+
+Assume a worktree has no submodules and no `node_modules`. Do not check for or
+initialize submodules, install dependencies, or locate the main checkout.
+
+Avoid shell commands. Use the dedicated `read`, `glob`, and `grep` tools for
+inspection instead of shell commands like `cat`, `ls`, `find`, `grep`, `sed`,
+`diff`, or `git`. Stay in the current directory. Do not run or check for
+Prettier, builds, typechecks, transpiler checks, or dev servers; the user
+handles formatting and verification.
+
+Only use shell when no dedicated tool can do the job, and keep those calls to
+a minimum.
+
 ## Structure and routing
 
 - `src/app.tsx` is the SolidStart app root; it mounts `FileRoutes` from
@@ -52,7 +69,8 @@ Two submodules are references, not runtime dependencies:
   `components/solid/src/examples/<name>/` for usage patterns, and
   `packages/preset/src/recipes/<name>.ts` for styling. Park UI uses Panda CSS
   slot recipes; translate them to CVA and Tailwind, and do not add Panda.
-- If a submodule is empty, run `git submodule update --init <path>`.
+- Worktrees normally have empty submodules. Do not check, initialize, or update
+  them; use the web-hosted reference sources instead.
 
 ### Choosing a component API
 
@@ -100,7 +118,8 @@ with shadcn Nova's `default`/`line` variants on `TabsList`.
    - For hybrid components, demonstrate both the wrapper and the parts.
 4. Add `src/routes/components/<name>.tsx` wrapping the showcase in
    `LightDarkShowcase`.
-5. Run `bun run format` and check `/components/<name>`.
+5. Stop after writing the component, showcase, and route. The user runs the
+   formatter and checks `/components/<name>`.
 
 ### React/Base UI to Solid/Ark mappings
 
@@ -142,4 +161,5 @@ with shadcn Nova's `default`/`line` variants on `TabsList`.
   `info`, `success`, `warning`, and `error` also have CSS vars but no utility
   mappings yet. Add the mapping in `app.css` before using a new token.
 - Prettier: no semicolons, double quotes, 2 spaces, 80 columns, LF. Tailwind
-  classes are sorted via `prettier-plugin-tailwindcss` using `src/app.css`.
+  classes are sorted via `prettier-plugin-tailwindcss` using `src/app.css`. Do
+  not run the formatter from a worktree.
