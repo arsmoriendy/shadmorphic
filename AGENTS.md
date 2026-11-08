@@ -28,8 +28,10 @@ format, build, or dev commands from a worktree.
 
 ## Worktrees and shell use
 
-Assume a worktree has no submodules and no `node_modules`. Do not check for or
-initialize submodules, install dependencies, or locate the main checkout.
+Assume a worktree has no submodules and no `node_modules`. Treat submodule
+directories as unavailable: do not inspect `.gitmodules`, run `git submodule`,
+or read git config. Do not initialize or update submodules, install
+dependencies, or locate the main checkout.
 
 Avoid shell commands. Use the dedicated `read`, `glob`, and `grep` tools for
 inspection instead of shell commands like `cat`, `ls`, `find`, `grep`, `sed`,
@@ -69,8 +71,9 @@ Two submodules are references, not runtime dependencies:
   `components/solid/src/examples/<name>/` for usage patterns, and
   `packages/preset/src/recipes/<name>.ts` for styling. Park UI uses Panda CSS
   slot recipes; translate them to CVA and Tailwind, and do not add Panda.
-- Worktrees normally have empty submodules. Do not check, initialize, or update
-  them; use the web-hosted reference sources instead.
+- Worktrees normally have empty submodules. Do not read `.gitmodules`, run
+  `git submodule status`, or look them up in git config to find their URLs
+  or revisions; use the web-hosted reference sources instead.
 
 ### Choosing a component API
 
