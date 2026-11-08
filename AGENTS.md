@@ -78,6 +78,10 @@ The table follows the shadcn atomic convention: `Table`, `TableHeader`,
 `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, and
 `TableCaption`, each with a base-only `cva`.
 
+The tabs follow the park-ui atomic convention: `TabsRoot`, `TabsRootProvider`,
+`TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, and `TabsContext`,
+with shadcn Nova's `default`/`line` variants on `TabsList`.
+
 ### Porting checklist
 
 1. Read both references for the component.
