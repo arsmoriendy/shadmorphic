@@ -19,18 +19,18 @@ export const tabsListCva = defineCvaConfig({
 })
 
 export const tabsListVariants = cva(
-  "group/tabs-list relative isolate inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-fg data-[orientation=horizontal]:h-8 data-[orientation=vertical]:h-fit data-[orientation=vertical]:flex-col",
+  "group/tabs-list relative isolate inline-flex w-fit items-center justify-center rounded-lg border-border text-muted-fg data-[orientation=vertical]:flex-col data-[variant=default]:p-1 data-[orientation=horizontal]:data-[variant=line]:border-b-1 data-[orientation=vertical]:data-[variant=line]:border-l-1",
   tabsListCva
 )
 
 export const tabsTriggerVariants = cva(
-  "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-fg/60 transition-all hover:text-fg has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 data-selected:text-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50 data-[focus-visible]:outline-1 data-[focus-visible]:outline-ring data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start dark:text-muted-fg dark:hover:text-fg dark:data-selected:text-fg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-fg/60 transition-colors hover:text-fg has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 data-selected:text-fg group-data-[variant=default]/tabs-list:data-selected:text-bg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50 data-[focus-visible]:outline-1 data-[focus-visible]:outline-ring data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start dark:text-muted-fg dark:hover:text-fg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 )
 
 export const tabsContentVariants = cva("flex-1 text-sm outline-none")
 
 export const tabsIndicatorVariants = cva(
-  "pointer-events-none absolute z-[-1] group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:bg-bg group-data-[variant=default]/tabs-list:shadow-sm group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-fg data-[orientation=vertical]:group-data-[variant=line]/tabs-list:border-e-2 data-[orientation=vertical]:group-data-[variant=line]/tabs-list:border-b-0 dark:group-data-[variant=default]/tabs-list:bg-input/30"
+  "pointer-events-none absolute z-[-1] group-data-[variant=default]/tabs-list:h-[var(--height)] group-data-[variant=default]/tabs-list:w-[var(--width)] group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:bg-accent group-data-[variant=default]/tabs-list:shadow-sm group-data-[variant=line]/tabs-list:-bottom-[1px] group-data-[variant=line]/tabs-list:-left-[1px] group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-accent data-[orientation=horizontal]:w-[var(--width)] data-[orientation=vertical]:h-[var(--height)] data-[orientation=vertical]:group-data-[variant=line]/tabs-list:border-e-2"
 )
 
 export type TabsRootProps = ComponentProps<typeof TabsPrimitive.Root>
