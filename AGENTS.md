@@ -40,6 +40,71 @@ commands.
 - `LightDarkShowcase` renders its children twice, once wrapped in `.dark`.
   Don't build separate light/dark demos.
 
+## Reference implementations
+
+Two submodules are references, not runtime dependencies:
+
+- `cn-4.23-nova/` is the upstream shadcn Nova source. Use
+  `packages/ui/src/components/<name>.tsx` for the public API, visual target,
+  and behavior. It is React/Base UI.
+- `park-ui/` is the Ark UI reference. Use
+  `components/solid/src/components/ui/<name>.tsx` for Solid/Ark composition,
+  `components/solid/src/examples/<name>/` for usage patterns, and
+  `packages/preset/src/recipes/<name>.ts` for styling. Park UI uses Panda CSS
+  slot recipes; translate them to CVA and Tailwind, and do not add Panda.
+- If a submodule is empty, run `git submodule update --init <path>`.
+
+### Choosing a component API
+
+shadcn commonly exports one wrapper component. Park UI commonly exports atomic
+styled parts. When the references disagree on API shape or granularity, stop
+and ask the user which convention to use. Present these options with pros and
+cons:
+
+1. shadcn wrapper: closest to upstream, simple call sites, but hides Ark's
+   parts and is less composable.
+2. park-ui atomic: closest to Ark/park-ui, composable labels and indicators,
+   but verbose call sites and a larger styling surface.
+3. hybrid: a callable wrapper plus exported parts; flexible, but a larger API
+   and more maintenance.
+
+Do not choose silently. Record the decision here.
+
+The checkbox follows the hybrid convention: `<Checkbox />` plus
+`Checkbox.Root`, `Checkbox.Control`, `Checkbox.Indicator`, `Checkbox.Label`,
+and `Checkbox.HiddenInput`.
+
+### Porting checklist
+
+1. Read both references for the component.
+2. Add or update `src/components/ui/<name>.tsx`.
+   - Compose Ark UI primitives and style with CVA.
+   - Keep upstream variants with `defineCvaConfig`; for variant-less ports,
+     export a base-only `cva(...)`.
+   - Use `cm` for class merging and `splitProps` for prop forwarding.
+   - Ignore `morph` unless explicitly requested.
+   - Inline lucide icons as SVGs; do not add an icon dependency.
+   - In hybrid components, the wrapper's `class` targets the visual part (for
+     example `Control`), while atomic parts accept their own `class`.
+3. Add `src/components/<name>-showcase.tsx`.
+   - Use `CvaShowcase` only when the component has CVA variants.
+   - Otherwise render a state/props matrix.
+   - For hybrid components, demonstrate both the wrapper and the parts.
+4. Add `src/routes/components/<name>.tsx` wrapping the showcase in
+   `LightDarkShowcase`.
+5. Run `bun run format` and check `/components/<name>`.
+
+### React/Base UI to Solid/Ark mappings
+
+- `className` -> `class`
+- Base UI `data-checked` / `data-unchecked` -> Ark
+  `data-[state=checked]` / `data-[state=unchecked]`
+- `aria-invalid:` -> `data-[invalid]:`, driven by the Ark `invalid` prop
+- `disabled:` -> `data-[disabled]:`
+- `focus-visible:` -> `data-[focus-visible]:` when styling an Ark control
+- `*-foreground` tokens -> `*-fg` tokens (`primary-fg`, `muted-fg`, ...)
+- `bg-background` / `text-foreground` -> `bg-bg` / `text-fg`
+
 ## Component conventions
 
 - Compose Ark UI primitives (`@ark-ui/solid`, or the `ark.*` namespace) and
@@ -50,6 +115,7 @@ commands.
 - Use `cm` from `#/utils/cm` (not a `cn` helper) to merge base, variant, and
   caller classes.
 - Use `splitProps` to peel off `class`/variant props before forwarding the rest.
+  Name the tuple `[lprops, rprops]` as in `button.tsx`, and forward `rprops`.
   Do not destructure Solid props.
 - `morph` is the shared boolean skeuomorphic variant. `CvaShowcase` excludes it
   from the variant list and renders every other variant value twice: flat and
