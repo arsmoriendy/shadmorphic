@@ -1,3 +1,6 @@
 [submodule "cn-4.23-nova"]
 	path = cn-4.23-nova
 	url = https://github.com/arsmoriendy/cn-4.23-nova
+[submodule "park-ui"]
+	path = park-ui
+	url = https://github.com/chakra-ui/park-ui
