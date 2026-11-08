@@ -74,6 +74,10 @@ The checkbox follows the hybrid convention: `<Checkbox />` plus
 `Checkbox.Root`, `Checkbox.Control`, `Checkbox.Indicator`, `Checkbox.Label`,
 and `Checkbox.HiddenInput`.
 
+The table follows the shadcn atomic convention: `Table`, `TableHeader`,
+`TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, and
+`TableCaption`, each with a base-only `cva`.
+
 ### Porting checklist
 
 1. Read both references for the component.
