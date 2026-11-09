@@ -30,8 +30,8 @@ export const tabsTriggerVariants = cva([
 export const tabsContentVariants = cva("flex-1 text-sm outline-none")
 
 export const tabsIndicatorVariants = cva([
-  "pointer-events-none absolute z-[-1] data-[orientation=horizontal]:w-[var(--width)] data-[orientation=vertical]:h-[var(--height)]",
-  "group-data-[variant=default]/tabs-list:h-[var(--height)] group-data-[variant=default]/tabs-list:w-[var(--width)] group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:border-border group-data-[variant=default]/tabs-list:bg-bg group-data-[variant=default]/tabs-list:shadow-sm dark:group-data-[variant=default]/tabs-list:border dark:group-data-[variant=default]/tabs-list:bg-input", // default variant
+  "pointer-events-none absolute z-[-1] data-[orientation=horizontal]:w-(--width) data-[orientation=vertical]:h-[var(--height)]",
+  "group-data-[variant=default]/tabs-list:h-(--height) group-data-[variant=default]/tabs-list:w-[var(--width)] group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:border-border group-data-[variant=default]/tabs-list:bg-bg group-data-[variant=default]/tabs-list:shadow-sm dark:group-data-[variant=default]/tabs-list:border dark:group-data-[variant=default]/tabs-list:bg-input", // default variant
   "group-data-[variant=line]/tabs-list:-bottom-[1px] group-data-[variant=line]/tabs-list:-left-[1px] group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-fg data-[orientation=vertical]:group-data-[variant=line]/tabs-list:border-e-2", // line variant
 ])
 
