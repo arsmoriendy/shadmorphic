@@ -5,26 +5,26 @@ import { cm } from "#/utils/cm"
 import { defineCvaConfig } from "#/utils/cva-types"
 
 export const tabsRootVariants = cva(
-  "group/tabs flex gap-2 data-[orientation=horizontal]:flex-col"
+  "flex gap-2 data-[orientation=horizontal]:flex-col"
 )
 
 export const tabsListCva = defineCvaConfig({
   variants: {
     variant: {
-      default: "bg-muted",
-      line: "gap-1 rounded-none bg-transparent",
+      default: "bg-muted p-1",
+      line: "gap-1 rounded-none data-[orientation=horizontal]:border-b-1 data-[orientation=vertical]:border-l-1",
     },
   },
   defaultVariants: { variant: "default" },
 })
 
 export const tabsListVariants = cva(
-  "group/tabs-list relative isolate inline-flex w-fit items-center justify-center rounded-lg border-border text-muted-fg data-[orientation=vertical]:flex-col data-[variant=default]:p-1 data-[orientation=horizontal]:data-[variant=line]:border-b-1 data-[orientation=vertical]:data-[variant=line]:border-l-1",
+  "group/tabs-list relative isolate inline-flex w-fit items-center justify-center rounded-lg border-border text-muted-fg data-[orientation=vertical]:flex-col",
   tabsListCva
 )
 
 export const tabsTriggerVariants = cva(
-  "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-fg/60 transition-colors hover:text-fg has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 data-selected:text-fg group-data-[variant=default]/tabs-list:data-selected:text-bg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50 data-[focus-visible]:outline-1 data-[focus-visible]:outline-ring data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start dark:text-muted-fg dark:hover:text-fg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-fg/60 transition-colors hover:text-fg has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 data-selected:text-fg group-data-[variant=default]/tabs-list:data-selected:text-bg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50 data-[focus-visible]:outline-1 data-[focus-visible]:outline-ring data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start dark:text-muted-fg dark:hover:text-fg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
 )
 
 export const tabsContentVariants = cva("flex-1 text-sm outline-none")
