@@ -12,7 +12,7 @@ export const buttonCva = defineCvaConfig({
     scheme: {
       primary: "text-primary-fg bg-primary hover:bg-primary/80",
       outline:
-        "bg-background hover:text-fg aria-expanded:text-fg border-border hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+        "bg-bg hover:text-fg aria-expanded:text-fg border-border hover:bg-muted aria-expanded:bg-muted dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
       secondary:
         "text-secondary-fg aria-expanded:text-secondary-fg bg-secondary hover:bg-[color-mix(in_oklch,var(--secondary),var(--fg)_5%)] aria-expanded:bg-secondary",
       ghost:
