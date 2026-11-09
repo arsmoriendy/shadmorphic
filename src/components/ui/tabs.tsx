@@ -23,15 +23,18 @@ export const tabsListVariants = cva(
   tabsListCva
 )
 
-export const tabsTriggerVariants = cva(
-  "inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-fg/60 transition-colors hover:text-fg has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 data-selected:text-fg group-data-[variant=default]/tabs-list:data-selected:text-bg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50 data-[focus-visible]:outline-1 data-[focus-visible]:outline-ring data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start dark:text-muted-fg dark:hover:text-fg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
-)
+export const tabsTriggerVariants = cva([
+  "inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-fg/60 transition-colors hover:text-fg has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 data-selected:text-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50 data-[focus-visible]:outline-1 data-[focus-visible]:outline-ring data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start dark:text-muted-fg dark:hover:text-fg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group-data-[variant=default]/tabs-list:data-selected:text-bg", // default variant
+])
 
 export const tabsContentVariants = cva("flex-1 text-sm outline-none")
 
-export const tabsIndicatorVariants = cva(
-  "pointer-events-none absolute z-[-1] group-data-[variant=default]/tabs-list:h-[var(--height)] group-data-[variant=default]/tabs-list:w-[var(--width)] group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:bg-accent group-data-[variant=default]/tabs-list:shadow-sm group-data-[variant=line]/tabs-list:-bottom-[1px] group-data-[variant=line]/tabs-list:-left-[1px] group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-accent data-[orientation=horizontal]:w-[var(--width)] data-[orientation=vertical]:h-[var(--height)] data-[orientation=vertical]:group-data-[variant=line]/tabs-list:border-e-2"
-)
+export const tabsIndicatorVariants = cva([
+  "pointer-events-none absolute z-[-1] data-[orientation=horizontal]:w-[var(--width)] data-[orientation=vertical]:h-[var(--height)]",
+  "group-data-[variant=default]/tabs-list:h-[var(--height)] group-data-[variant=default]/tabs-list:w-[var(--width)] group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:bg-accent group-data-[variant=default]/tabs-list:shadow-sm", // default variant
+  "group-data-[variant=line]/tabs-list:-bottom-[1px] group-data-[variant=line]/tabs-list:-left-[1px] group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-accent data-[orientation=vertical]:group-data-[variant=line]/tabs-list:border-e-2", // line variant
+])
 
 export type TabsRootProps = ComponentProps<typeof TabsPrimitive.Root>
 
