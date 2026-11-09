@@ -119,6 +119,11 @@ export default function TabsShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Vertical</h2>
+        <DemoTabs orientation="vertical" />
+      </section>
+
+      <section class="flex flex-col gap-2">
+        <h2 class="text-sm font-medium">Vertical line</h2>
         <DemoTabs variant="line" orientation="vertical" />
       </section>
 
