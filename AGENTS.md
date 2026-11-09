@@ -103,6 +103,9 @@ The tabs follow the park-ui atomic convention: `TabsRoot`, `TabsRootProvider`,
 `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, and `TabsContext`,
 with shadcn Nova's `default`/`line` variants on `TabsList`.
 
+The input follows the shadcn wrapper convention: `<Input />` wraps `ark.input`,
+with an `invalid` prop that emits `data-invalid`.
+
 ### Porting checklist
 
 1. Read both references for the component.
