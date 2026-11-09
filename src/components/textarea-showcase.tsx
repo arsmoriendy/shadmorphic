@@ -5,7 +5,7 @@ import { Textarea, type TextareaProps } from "#/components/ui/textarea"
 
 const states: { label: string; props: TextareaProps }[] = [
   { label: "default", props: { placeholder: "Enter text" } },
-  { label: "filled", props: { defaultValue: "Hello" } },
+  { label: "filled", props: { value: "Hello" } },
   { label: "disabled", props: { placeholder: "Disabled", disabled: true } },
   { label: "invalid", props: { placeholder: "Invalid", invalid: true } },
   { label: "rows", props: { placeholder: "Five rows", rows: 5 } },

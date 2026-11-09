@@ -5,7 +5,7 @@ import { Input, type InputProps } from "#/components/ui/input"
 
 const states: { label: string; props: InputProps }[] = [
   { label: "default", props: { placeholder: "Enter text" } },
-  { label: "filled", props: { defaultValue: "Hello" } },
+  { label: "filled", props: { value: "Hello" } },
   { label: "disabled", props: { placeholder: "Disabled", disabled: true } },
   { label: "invalid", props: { placeholder: "Invalid", invalid: true } },
   { label: "file", props: { type: "file" } },
