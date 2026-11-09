@@ -1,4 +1,5 @@
 {
+  "$schema": "https://www.schemastore.org/tsconfig.json",
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
@@ -14,6 +15,8 @@
     "isolatedModules": true,
     "paths": {
       "#/*": ["./src/*"]
-    }
-  }
+    },
+    "skipLibCheck": true
+  },
+  "exclude": ["node_modules", "cn-4.23-nova", "park-ui"]
 }
