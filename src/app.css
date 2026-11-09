@@ -88,7 +88,7 @@
   --muted-fg: var(--light4);
 
   --border: var(--dark1);
-  --input: var(--border);
+  --input: var(--dark2);
 
   --primary: var(--bright-aqua);
   --primary-fg: var(--bg);
