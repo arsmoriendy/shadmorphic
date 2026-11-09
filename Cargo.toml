@@ -1,0 +1,9 @@
+[package]
+name = "shadmorphic"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.104"
+notify = "8.2.2"
+tera = { version = "2.4.0", features = ["glob_fs", "fast"] }
