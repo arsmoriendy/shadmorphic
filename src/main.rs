@@ -25,13 +25,9 @@ fn main() -> Result<()> {
             .map(|event| {
                 if event.kind.is_remove() {
                     for file_path in &event.paths {
-                        let Ok(relative_path) = file_path.strip_prefix(&templates_dir) else {
+                        let Ok(_) = rm_from_output(file_path) else {
                             continue;
                         };
-
-                        let output_path =
-                            path::PathBuf::from_iter([Path::new(OUTPUT_DIR), relative_path]);
-                        let _res = remove_path(output_path);
                     }
                 }
 
@@ -134,6 +130,16 @@ fn copy_to_output(src: &Path) -> Result<()> {
     }
 
     fs::copy(src, &dest)?;
+
+    Ok(())
+}
+
+fn rm_from_output(src: &Path) -> Result<()> {
+    let templates_dir = path::absolute(TEMPLATES_DIR)?;
+    let relative_path = src.strip_prefix(&templates_dir)?;
+
+    let output_path = path::PathBuf::from_iter([Path::new(OUTPUT_DIR), relative_path]);
+    let _res = remove_path(output_path);
 
     Ok(())
 }
