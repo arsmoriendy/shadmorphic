@@ -4,36 +4,25 @@ import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 import { defineCvaConfig } from "#/utils/cva-types"
 
-export const tabsRootVariants = cva(
-  "flex gap-2 data-[orientation=horizontal]:flex-col"
-)
+export const tabsRootVariants = cva("<< cm_tabs_root_cva >>")
 
 export const tabsListCva = defineCvaConfig({
   variants: {
     variant: {
-      default: "bg-muted p-1 rounded-lg",
-      line: "gap-1 rounded-none",
+      default: "<< cm_default_tabs_list_cva >>",
+      line: "<< cm_line_tabs_list_cva >>",
     },
   },
   defaultVariants: { variant: "default" },
 })
 
-export const tabsListVariants = cva(
-  "group/tabs-list relative isolate inline-flex w-fit items-center justify-center text-muted-fg data-[orientation=vertical]:flex-col",
-  tabsListCva
-)
+export const tabsListVariants = cva("<< cm_tabs_list_cva >>", tabsListCva)
 
-export const tabsTriggerVariants = cva([
-  "inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-fg/60 transition-colors hover:text-fg has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 data-selected:text-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[focus-visible]:border-ring data-[focus-visible]:ring-[3px] data-[focus-visible]:ring-ring/50 data-[focus-visible]:outline-1 data-[focus-visible]:outline-ring data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start dark:text-muted-fg dark:hover:text-fg [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-])
+export const tabsTriggerVariants = cva("<< cm_tabs_trigger_cva >>")
 
-export const tabsContentVariants = cva("flex-1 text-sm outline-none")
+export const tabsContentVariants = cva("<< cm_tabs_content_cva >>")
 
-export const tabsIndicatorVariants = cva([
-  "pointer-events-none absolute z-[-1] data-[orientation=horizontal]:w-(--width) data-[orientation=vertical]:h-[var(--height)]",
-  "group-data-[variant=default]/tabs-list:h-(--height) group-data-[variant=default]/tabs-list:w-[var(--width)] group-data-[variant=default]/tabs-list:rounded-md group-data-[variant=default]/tabs-list:border-border group-data-[variant=default]/tabs-list:bg-bg group-data-[variant=default]/tabs-list:shadow-sm dark:group-data-[variant=default]/tabs-list:border dark:group-data-[variant=default]/tabs-list:bg-input", // default variant
-  "group-data-[variant=line]/tabs-list:-bottom-[1px] group-data-[variant=line]/tabs-list:-left-[1px] group-data-[variant=line]/tabs-list:border-b-2 group-data-[variant=line]/tabs-list:border-fg data-[orientation=vertical]:group-data-[variant=line]/tabs-list:border-e-2", // line variant
-])
+export const tabsIndicatorVariants = cva("<< cm_tabs_indicator_cva >>")
 
 export type TabsRootProps = ComponentProps<typeof TabsPrimitive.Root>
 

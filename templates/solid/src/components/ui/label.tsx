@@ -3,9 +3,7 @@ import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
-export const labelVariants = cva(
-  "flex items-center gap-2 text-sm leading-none font-medium select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
-)
+export const labelVariants = cva("<< cm_label_cva >>")
 
 export type LabelProps = ComponentProps<typeof ark.label>
 

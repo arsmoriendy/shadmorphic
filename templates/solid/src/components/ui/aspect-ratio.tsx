@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
-export const aspectRatioVariants = cva("relative aspect-(--ratio)")
+export const aspectRatioVariants = cva("<< cm_aspect_ratio_cva >>")
 
 export type AspectRatioProps = ComponentProps<typeof ark.div> & {
   ratio: number

@@ -3,7 +3,7 @@ import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 import { ark } from "@ark-ui/solid"
 
-export const spinnerVariants = cva("size-4 animate-spin")
+export const spinnerVariants = cva("<< cm_spinner_cva >>")
 
 export type SpinnerProps = ComponentProps<typeof ark.svg>
 

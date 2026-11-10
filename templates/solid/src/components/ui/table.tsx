@@ -3,29 +3,23 @@ import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
-export const tableContainerVariants = cva("relative w-full overflow-x-auto")
+export const tableContainerVariants = cva("<< cm_table_container_cva >>")
 
-export const tableVariants = cva("w-full caption-bottom text-sm")
+export const tableVariants = cva("<< cm_table_cva >>")
 
-export const tableHeaderVariants = cva("")
+export const tableHeaderVariants = cva("<< cm_table_header_cva >>")
 
-export const tableBodyVariants = cva("[&_tr:last-child]:border-0")
+export const tableBodyVariants = cva("<< cm_table_body_cva >>")
 
-export const tableFooterVariants = cva(
-  "border-t border-border bg-muted/50 font-medium [&>tr]:last:border-b-0"
-)
+export const tableFooterVariants = cva("<< cm_table_footer_cva >>")
 
-export const tableRowVariants = cva(
-  "border-b border-border transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted"
-)
+export const tableRowVariants = cva("<< cm_table_row_cva >>")
 
-export const tableHeadVariants = cva(
-  "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-fg"
-)
+export const tableHeadVariants = cva("<< cm_table_head_cva >>")
 
-export const tableCellVariants = cva("p-2 align-middle whitespace-nowrap")
+export const tableCellVariants = cva("<< cm_table_cell_cva >>")
 
-export const tableCaptionVariants = cva("mt-4 text-sm text-muted-fg")
+export const tableCaptionVariants = cva("<< cm_table_caption_cva >>")
 
 export type TableProps = ComponentProps<typeof ark.table>
 

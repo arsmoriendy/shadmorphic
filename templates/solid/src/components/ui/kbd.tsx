@@ -3,11 +3,9 @@ import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
-export const kbdVariants = cva(
-  "pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1 font-sans text-xs font-medium text-muted-fg select-none in-data-[slot=tooltip-content]:bg-bg/20 in-data-[slot=tooltip-content]:text-bg dark:in-data-[slot=tooltip-content]:bg-bg/10 [&_svg:not([class*='size-'])]:size-3"
-)
+export const kbdVariants = cva("<< cm_kbd_cva >>")
 
-export const kbdGroupVariants = cva("inline-flex items-center gap-1")
+export const kbdGroupVariants = cva("<< cm_kbd_group_cva >>")
 
 export type KbdProps = ComponentProps<typeof ark.kbd>
 

@@ -3,9 +3,7 @@ import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
-export const separatorVariants = cva(
-  "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch"
-)
+export const separatorVariants = cva("<< cm_separator_cva >>")
 
 export type SeparatorProps = ComponentProps<typeof ark.div> & {
   orientation?: "horizontal" | "vertical"

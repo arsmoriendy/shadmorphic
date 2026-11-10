@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
-export const skeletonVariants = cva("animate-pulse rounded-md bg-muted")
+export const skeletonVariants = cva("<< cm_skeleton_cva >>")
 
 export type SkeletonProps = ComponentProps<typeof ark.div>
 

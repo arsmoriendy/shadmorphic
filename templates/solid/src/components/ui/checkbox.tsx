@@ -6,19 +6,13 @@ import { cva } from "class-variance-authority"
 import { ComponentProps, JSX, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
-export const checkboxRootVariants = cva(
-  "group/checkbox relative inline-flex items-center gap-2 align-top data-[disabled]:cursor-not-allowed"
-)
+export const checkboxRootVariants = cva("<< cm_checkbox_root_cva >>")
 
-export const checkboxControlVariants = cva(
-  "peer relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input transition-colors outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 after:absolute after:-inset-x-3 after:-inset-y-2 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[focus-visible]:border-ring data-[focus-visible]:ring-3 data-[focus-visible]:ring-ring/50 data-[invalid]:border-destructive data-[invalid]:ring-3 data-[invalid]:ring-destructive/40 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-fg group-has-[:focus-visible]/field-label:data-[state=checked]:border-primary data-[invalid]:data-[state=checked]:border-primary group-has-[:focus-visible]/field-label:data-[state=indeterminate]:border-input group-has-[:focus-visible]/field-label:data-[state=unchecked]:border-input dark:bg-input/30 dark:data-[state=checked]:bg-primary"
-)
+export const checkboxControlVariants = cva("<< cm_checkbox_control_cva >>")
 
-export const checkboxLabelVariants = cva(
-  "text-sm font-medium select-none group-data-[disabled]/checkbox:opacity-50"
-)
+export const checkboxLabelVariants = cva("<< cm_checkbox_label_cva >>")
 
-export const checkboxIndicatorVariants = cva("size-3.5")
+export const checkboxIndicatorVariants = cva("<< cm_checkbox_indicator_cva >>")
 
 export type CheckboxRootProps = ComponentProps<typeof CheckboxPrimitive.Root>
 
