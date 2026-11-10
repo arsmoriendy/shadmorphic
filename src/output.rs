@@ -1,20 +1,72 @@
+use notify::EventKind;
+
 use crate::prelude::*;
 use crate::utils::remove_path;
+use crate::watcher::WatchEvent;
 use tera::Context;
 
 const OUTPUT_DIR: &str = "output";
 
 pub fn render_all(tera: &Tera, ctx: &Context) -> Result<()> {
-    let templates: Vec<String> = tera.get_template_names().map(str::to_owned).collect();
-
-    for template in templates {
-        render_to(tera, &template, ctx)?;
+    for template in tera.get_template_names() {
+        render_to(tera, template, ctx)?;
     }
 
     Ok(())
 }
 
-pub fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
+pub fn apply_events(
+    tera: &mut Tera,
+    ctx: &Context,
+    templates_dir: &Path,
+    batch: Vec<WatchEvent>,
+) -> Result<()> {
+    let mut removed = Vec::new();
+    let mut changed = Vec::new();
+
+    for (kind, path) in batch {
+        match kind {
+            EventKind::Remove(_) => removed.push(path),
+            EventKind::Create(_) | EventKind::Modify(_) => changed.push(path),
+            _ => {}
+        }
+    }
+
+    // Remove first so a remove+create save still leaves the output in place.
+    for path in &removed {
+        if let Some(relative) = relative_to(templates_dir, path) {
+            let _ = rm_from_output(relative);
+        }
+    }
+
+    changed.sort();
+    changed.dedup();
+
+    tera.full_reload()?;
+
+    for path in &changed {
+        let Some(relative) = relative_to(templates_dir, path) else {
+            continue;
+        };
+        let Some(template) = relative.to_str() else {
+            continue;
+        };
+
+        if tera.contains_template(template) {
+            render_to(tera, template, ctx)?;
+        } else {
+            copy_to_output(templates_dir, relative)?;
+        }
+    }
+
+    Ok(())
+}
+
+fn relative_to<'a>(base: &Path, path: &'a Path) -> Option<&'a Path> {
+    path.strip_prefix(base).ok()
+}
+
+fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
     let path = Path::new(OUTPUT_DIR).join(template);
 
     if let Some(parent) = path.parent() {
@@ -27,7 +79,7 @@ pub fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
     Ok(())
 }
 
-pub fn copy_to_output(templates_dir: &Path, relative: &Path) -> Result<()> {
+fn copy_to_output(templates_dir: &Path, relative: &Path) -> Result<()> {
     let src = templates_dir.join(relative);
 
     // Creation events also fire for directories; only files are mirrored.
@@ -46,7 +98,7 @@ pub fn copy_to_output(templates_dir: &Path, relative: &Path) -> Result<()> {
     Ok(())
 }
 
-pub fn rm_from_output(relative: &Path) -> Result<()> {
+fn rm_from_output(relative: &Path) -> Result<()> {
     let output_path = Path::new(OUTPUT_DIR).join(relative);
     let _res = remove_path(output_path);
 
