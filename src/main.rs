@@ -23,28 +23,30 @@ fn main() -> Result<()> {
     let mut watcher = recommended_watcher(move |event: notify::Result<Event>| {
         event
             .map(|event| {
-                if event.kind.is_remove() {
-                    for file_path in &event.paths {
-                        let Ok(_) = rm_from_output(file_path) else {
-                            continue;
-                        };
+                use notify::EventKind::*;
+                match event.kind {
+                    Remove(_) => {
+                        for file_path in &event.paths {
+                            let Ok(_) = rm_from_output(file_path) else {
+                                continue;
+                            };
+                        }
                     }
-                }
+                    Create(_) | Modify(_) => {
+                        rerender_n += 1;
+                        print!("\rchanges detected, rerender #{rerender_n}");
+                        io::stdout().flush().unwrap();
 
-                // filter for most write events only (dont watch file reads / access events)
-                if event.kind.is_create() || event.kind.is_modify() {
-                    rerender_n += 1;
-                    print!("\rchanges detected, rerender #{rerender_n}");
-                    io::stdout().flush().unwrap();
+                        for file_path in event.paths {
+                            let Ok(relative_path) = file_path.strip_prefix(&templates_dir) else {
+                                continue;
+                            };
 
-                    for file_path in event.paths {
-                        let Ok(relative_path) = file_path.strip_prefix(&templates_dir) else {
-                            continue;
-                        };
-
-                        let _ = tx.send(relative_path.to_owned());
+                            let _ = tx.send(relative_path.to_owned());
+                        }
                     }
-                }
+                    _ => {}
+                };
             })
             .unwrap_or_else(|err| eprintln!("watch error: {err}"));
     })?;
