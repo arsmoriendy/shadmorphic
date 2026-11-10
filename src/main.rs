@@ -81,6 +81,8 @@ fn main() -> Result<()> {
             let path_str = path.to_string_lossy();
             if tera.contains_template(&path_str) {
                 render_to(&tera, &path_str, &ctx)?;
+            } else {
+                copy_to_output(&path)?;
             }
         }
     }
@@ -105,6 +107,23 @@ fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
 
     let mut file = fs::File::create(&path)?;
     tera.render_to(template, ctx, &mut file)?;
+
+    Ok(())
+}
+
+fn copy_to_output(src: &Path) -> Result<()> {
+    // Creation events also fire for directories; only files are mirrored.
+    if !src.is_file() {
+        return Ok(());
+    }
+
+    let dest = Path::new(OUTPUT_DIR).join(src);
+
+    if let Some(parent) = dest.parent() {
+        fs::create_dir_all(parent)?;
+    }
+
+    fs::copy(src, &dest)?;
 
     Ok(())
 }
