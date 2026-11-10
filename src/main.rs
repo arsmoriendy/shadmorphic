@@ -13,7 +13,7 @@ use prelude::*;
 #[command(version, about = "Render and watch shadmorphic templates")]
 struct Cli {
     /// Directory containing the source templates.
-    #[arg(long, value_name = "DIR", default_value = "src/templates")]
+    #[arg(long, value_name = "DIR", default_value = "templates")]
     templates_dir: PathBuf,
 
     /// Glob selecting templates, relative to the working directory or absolute.
