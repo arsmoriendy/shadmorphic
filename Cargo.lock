@@ -512,6 +512,7 @@ dependencies = [
  "anyhow",
  "clap",
  "env_logger",
+ "globset",
  "log",
  "notify",
  "serde",

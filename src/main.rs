@@ -7,6 +7,7 @@ use std::sync::mpsc;
 
 use anyhow::Context as _;
 use clap::Parser;
+use globset::GlobBuilder;
 use notify::{EventKind, RecursiveMode, Watcher, recommended_watcher};
 use prelude::*;
 use watcher::WatchEvent;
@@ -31,6 +32,12 @@ struct Cli {
     /// JSON file providing the Tera render context.
     #[arg(long, value_name = "FILE", default_value = "context.json")]
     context_file: PathBuf,
+
+    /// Glob patterns to exclude from templates and mirrored files, relative to
+    /// the templates directory. Repeat to exclude more than one. Defaults to
+    /// `node_modules`.
+    #[arg(long, value_name = "GLOB", default_value = "node_modules")]
+    exclude: Vec<String>,
 }
 
 impl Cli {
@@ -41,42 +48,49 @@ impl Cli {
     }
 }
 
-fn main() -> Result<()> {
-    init_logging();
+pub(crate) struct Templates {
+    pub(crate) dir: PathBuf,
+    pub(crate) glob: String,
+    pub(crate) exclude: Exclude,
+}
 
-    let cli = Cli::parse();
-    let templates_dir = path::absolute(&cli.templates_dir)?;
-    let templates_glob = cli.templates_glob();
-    let context_path = fs::canonicalize(&cli.context_file).with_context(|| {
-        format!(
-            "failed to resolve context file {}",
-            cli.context_file.display()
-        )
-    })?;
-    let (tx, rx) = mpsc::channel();
+pub(crate) struct Exclude {
+    matchers: Vec<globset::GlobMatcher>,
+}
 
-    info!("starting shadmorphic templater");
-    info!(
-        "templates: {} (glob {templates_glob})",
-        templates_dir.display()
-    );
-    info!("output: {}", cli.output_dir.display());
-    info!("context: {}", context_path.display());
-    debug!("absolute templates dir: {}", templates_dir.display());
+impl Exclude {
+    fn new(patterns: &[String]) -> Result<Self> {
+        let mut matchers = Vec::with_capacity(patterns.len());
 
-    let handler = watcher::NotifyHandler::new(tx.clone());
-    let mut watcher = recommended_watcher(handler)?;
+        for pattern in patterns {
+            if pattern.is_empty() {
+                anyhow::bail!("exclude pattern must not be empty");
+            }
 
-    trace!("watching {} recursively", templates_dir.display());
-    watcher.watch(&templates_dir, RecursiveMode::Recursive)?;
+            let matcher = GlobBuilder::new(pattern)
+                .literal_separator(true)
+                .build()
+                .with_context(|| format!("invalid exclude pattern {pattern}"))?
+                .compile_matcher();
+            matchers.push(matcher);
+        }
 
-    // Watch the parent directory rather than the file so atomic saves (which
-    // replace the file) still produce events.
-    let context_dir = context_path.parent().unwrap_or_else(|| Path::new("."));
-    let mut context_watcher = recommended_watcher(watcher::NotifyHandler::new(tx))?;
-    trace!("watching {} for context changes", context_dir.display());
-    context_watcher.watch(context_dir, RecursiveMode::NonRecursive)?;
+        Ok(Self { matchers })
+    }
 
+    pub(crate) fn is_match(&self, relative: &Path) -> bool {
+        let relative = relative.to_string_lossy().replace('\\', "/");
+
+        self.matchers.iter().any(|matcher| {
+            matcher.is_match(&relative)
+                || relative
+                    .split('/')
+                    .any(|component| !component.is_empty() && matcher.is_match(component))
+        })
+    }
+}
+
+fn new_tera() -> Result<Tera> {
     let mut tera = Tera::default();
 
     tera.set_delimiters(tera::Delimiters {
@@ -89,14 +103,79 @@ fn main() -> Result<()> {
     })?;
     trace!("configured Tera delimiters: << >>, <% %>, <# #>");
 
-    tera.load_from_glob(&templates_glob)?;
+    Ok(tera)
+}
+
+pub(crate) fn load_templates(tera: &mut Tera, templates: &Templates) -> Result<()> {
+    let entries = tera::load_from_glob(&templates.glob)?;
+    let mut loaded = new_tera()?;
+    let mut files = Vec::with_capacity(entries.len());
+
+    for (path, name) in entries {
+        if templates.exclude.is_match(Path::new(&name)) {
+            trace!("skip excluded template {name}");
+            continue;
+        }
+
+        files.push((path, Some(name)));
+    }
+
+    loaded.add_template_files(files)?;
+    *tera = loaded;
+
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    init_logging();
+
+    let cli = Cli::parse();
+    let templates = Templates {
+        dir: path::absolute(&cli.templates_dir)?,
+        glob: cli.templates_glob(),
+        exclude: Exclude::new(&cli.exclude)?,
+    };
+    let context_path = fs::canonicalize(&cli.context_file).with_context(|| {
+        format!(
+            "failed to resolve context file {}",
+            cli.context_file.display()
+        )
+    })?;
+    let (tx, rx) = mpsc::channel();
+
+    info!("starting shadmorphic templater");
+    info!(
+        "templates: {} (glob {})",
+        templates.dir.display(),
+        templates.glob
+    );
+    info!("output: {}", cli.output_dir.display());
+    info!("context: {}", context_path.display());
+    info!("exclude: {}", cli.exclude.join(", "));
+    debug!("absolute templates dir: {}", templates.dir.display());
+
+    let handler = watcher::NotifyHandler::new(tx.clone());
+    let mut watcher = recommended_watcher(handler)?;
+
+    trace!("watching {} recursively", templates.dir.display());
+    watcher.watch(&templates.dir, RecursiveMode::Recursive)?;
+
+    // Watch the parent directory rather than the file so atomic saves (which
+    // replace the file) still produce events.
+    let context_dir = context_path.parent().unwrap_or_else(|| Path::new("."));
+    let mut context_watcher = recommended_watcher(watcher::NotifyHandler::new(tx))?;
+    trace!("watching {} for context changes", context_dir.display());
+    context_watcher.watch(context_dir, RecursiveMode::NonRecursive)?;
+
+    let mut tera = new_tera()?;
+    load_templates(&mut tera, &templates)?;
     debug!("loaded {} templates", tera.get_template_names().count());
 
     let mut ctx = load_context(&context_path)?;
 
     info!("rendering {} templates", tera.get_template_names().count());
     output::render_all(&tera, &ctx, &cli.output_dir)?;
-    output::copy_all(&tera, &templates_dir, &cli.output_dir)?;
+    output::copy_all(&tera, &templates, &cli.output_dir)?;
     info!("ready; watching for changes");
 
     loop {
@@ -118,14 +197,14 @@ fn main() -> Result<()> {
         // The context watch also reports unrelated files in its directory.
         let batch: Vec<WatchEvent> = batch
             .into_iter()
-            .filter(|(_, path)| path.starts_with(&templates_dir))
+            .filter(|(_, path)| path.starts_with(&templates.dir))
             .collect();
 
         if batch.is_empty() {
             continue;
         }
 
-        output::apply_events(&mut tera, &ctx, &templates_dir, &cli.output_dir, batch)?;
+        output::apply_events(&mut tera, &ctx, &templates, &cli.output_dir, batch)?;
     }
 }
 

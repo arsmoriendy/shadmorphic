@@ -25,7 +25,9 @@
 - `cargo run -- --templates-dir DIR --templates-glob GLOB --output-dir DIR`
   overrides the defaults. The glob is resolved from the working directory (or
   an absolute path), and output paths are mirrored relative to the templates
-  directory.
+  directory. `--exclude GLOB` is repeatable and defaults to `node_modules`;
+  passing it replaces the default. Exclude patterns are matched against the
+  path relative to the templates directory and each path component.
 - `RUST_LOG` controls log verbosity. The default filter is `shadmorphic=info`;
   use `RUST_LOG=shadmorphic=debug` or `RUST_LOG=shadmorphic=trace` for per-file
   and event-level detail.
@@ -35,8 +37,8 @@
 - `cargo fmt` and `cargo clippy` are available for style/lint checks.
 - The emitted app can be previewed from `output/solid` with Bun (`bun install`,
   `bun dev`); the user runs it. Do not install dependencies inside
-  `src/templates/solid`, because `copy_all` mirrors every non-template file,
-  including `node_modules`, into the output.
+  `src/templates/solid`, because `copy_all` mirrors every non-template file
+  into the output; `node_modules` is excluded by default.
 
 ## Rendering behavior (`src/main.rs`, `src/output.rs`, `src/watcher.rs`)
 
@@ -63,6 +65,8 @@
   previous context.
 - At startup, every template is rendered, then every non-template file is
   copied. The watcher then listens recursively on the templates directory.
+  Excluded paths are skipped during template loading, copying, and event
+  handling.
 - Create/modify/remove events are coalesced for 100 ms. For each batch,
   removals delete their mirrored output first, then Tera is fully reloaded and
   only the changed templates are re-rendered; changed non-templates are copied.

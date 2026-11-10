@@ -4,6 +4,7 @@ use notify::EventKind;
 use crate::prelude::*;
 use crate::utils::remove_path;
 use crate::watcher::WatchEvent;
+use crate::{Exclude, Templates};
 
 pub fn render_all(tera: &Tera, ctx: &Context, output_dir: &Path) -> Result<()> {
     let templates = tera.get_template_names().collect::<Vec<_>>();
@@ -21,14 +22,20 @@ pub fn render_all(tera: &Tera, ctx: &Context, output_dir: &Path) -> Result<()> {
     Ok(())
 }
 
-pub fn copy_all(tera: &Tera, templates_dir: &Path, output_dir: &Path) -> Result<()> {
+pub fn copy_all(tera: &Tera, templates: &Templates, output_dir: &Path) -> Result<()> {
     debug!(
         "mirroring non-template files from {} to {}",
-        templates_dir.display(),
+        templates.dir.display(),
         output_dir.display()
     );
 
-    let copied = copy_non_templates(tera, templates_dir, output_dir, templates_dir)?;
+    let copied = copy_non_templates(
+        tera,
+        templates.dir.as_path(),
+        output_dir,
+        &templates.exclude,
+        templates.dir.as_path(),
+    )?;
     debug!("mirrored {copied} non-template files");
 
     Ok(())
@@ -37,7 +44,7 @@ pub fn copy_all(tera: &Tera, templates_dir: &Path, output_dir: &Path) -> Result<
 pub fn apply_events(
     tera: &mut Tera,
     ctx: &Context,
-    templates_dir: &Path,
+    templates: &Templates,
     output_dir: &Path,
     batch: Vec<WatchEvent>,
 ) -> Result<()> {
@@ -48,6 +55,16 @@ pub fn apply_events(
 
     for (kind, path) in batch {
         trace!("classify {:?}: {}", kind, path.display());
+
+        let Some(relative) = relative_to(templates.dir.as_path(), &path) else {
+            trace!("skip event outside templates dir: {}", path.display());
+            continue;
+        };
+
+        if templates.exclude.is_match(relative) {
+            trace!("skip excluded event: {}", path.display());
+            continue;
+        }
 
         match kind {
             EventKind::Remove(_) => removed.push(path),
@@ -62,9 +79,14 @@ pub fn apply_events(
         changed.len()
     );
 
+    if removed.is_empty() && changed.is_empty() {
+        trace!("no non-excluded events to apply");
+        return Ok(());
+    }
+
     // Remove first so a remove+create save still leaves the output in place.
     for path in &removed {
-        if let Some(relative) = relative_to(templates_dir, path) {
+        if let Some(relative) = relative_to(templates.dir.as_path(), path) {
             rm_from_output(output_dir, relative);
         } else {
             trace!("skip removal outside templates dir: {}", path.display());
@@ -76,10 +98,10 @@ pub fn apply_events(
     trace!("{} unique changed paths", changed.len());
 
     trace!("reloading all Tera templates");
-    tera.full_reload()?;
+    crate::load_templates(tera, templates)?;
 
     for path in &changed {
-        let Some(relative) = relative_to(templates_dir, path) else {
+        let Some(relative) = relative_to(templates.dir.as_path(), path) else {
             trace!("skip change outside templates dir: {}", path.display());
             continue;
         };
@@ -91,7 +113,7 @@ pub fn apply_events(
             };
             render_to(tera, template, ctx, output_dir)?;
         } else {
-            copy_to_output(templates_dir, output_dir, relative)?;
+            copy_to_output(templates.dir.as_path(), output_dir, relative)?;
         }
     }
 
@@ -130,6 +152,7 @@ fn copy_non_templates(
     tera: &Tera,
     templates_dir: &Path,
     output_dir: &Path,
+    exclude: &Exclude,
     dir: &Path,
 ) -> Result<usize> {
     let mut entries: Vec<fs::DirEntry> = fs::read_dir(dir)?.collect::<io::Result<_>>()?;
@@ -143,8 +166,13 @@ fn copy_non_templates(
             continue;
         };
 
+        if exclude.is_match(relative) {
+            trace!("skip excluded {}", relative.display());
+            continue;
+        }
+
         if path.is_dir() {
-            copied += copy_non_templates(tera, templates_dir, output_dir, &path)?;
+            copied += copy_non_templates(tera, templates_dir, output_dir, exclude, &path)?;
         } else if !is_template(tera, relative) {
             copy_to_output(templates_dir, output_dir, relative)?;
             copied += 1;
