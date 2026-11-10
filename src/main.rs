@@ -5,20 +5,46 @@ mod watcher;
 
 use std::sync::mpsc;
 
+use clap::Parser;
 use notify::{RecursiveMode, Watcher, recommended_watcher};
 use prelude::*;
 
-const TEMPLATES_DIR: &str = "src/templates";
-const TEMPLATES_GLOB: &str = "src/templates/**/*.tsx";
+#[derive(Parser)]
+#[command(version, about = "Render and watch shadmorphic templates")]
+struct Cli {
+    /// Directory containing the source templates.
+    #[arg(long, value_name = "DIR", default_value = "src/templates")]
+    templates_dir: PathBuf,
+
+    /// Glob selecting templates, relative to the working directory or absolute.
+    /// Defaults to `<templates-dir>/**/*.tsx` and must stay under the templates
+    /// directory.
+    #[arg(long, value_name = "GLOB")]
+    templates_glob: Option<String>,
+
+    /// Directory rendered templates and mirrored files are written to.
+    #[arg(long, value_name = "DIR", default_value = "output")]
+    output_dir: PathBuf,
+}
+
+impl Cli {
+    fn templates_glob(&self) -> String {
+        self.templates_glob
+            .clone()
+            .unwrap_or_else(|| format!("{}/**/*.tsx", self.templates_dir.display()))
+    }
+}
 
 fn main() -> Result<()> {
-    let templates_dir = path::absolute(TEMPLATES_DIR)?;
+    let cli = Cli::parse();
+    let templates_dir = path::absolute(&cli.templates_dir)?;
+    let templates_glob = cli.templates_glob();
     let (tx, rx) = mpsc::channel();
 
     let handler = watcher::NotifyHandler::new(tx);
     let mut watcher = recommended_watcher(handler)?;
 
-    watcher.watch(Path::new(TEMPLATES_DIR), RecursiveMode::Recursive)?;
+    watcher.watch(&templates_dir, RecursiveMode::Recursive)?;
 
     let mut tera = Tera::default();
 
@@ -31,17 +57,17 @@ fn main() -> Result<()> {
         comment_end: "#>".into(),
     })?;
 
-    tera.load_from_glob(TEMPLATES_GLOB)?;
+    tera.load_from_glob(&templates_glob)?;
 
     let ctx = terra_context! {
         cm_primary_button_cva => "text-primary-fg bg-primary hover:bg-primary/80"
     };
 
-    output::render_all(&tera, &ctx)?;
-    output::copy_all(&tera, &templates_dir)?;
+    output::render_all(&tera, &ctx, &cli.output_dir)?;
+    output::copy_all(&tera, &templates_dir, &cli.output_dir)?;
 
     loop {
         let batch = watcher::recv_batch(&rx)?;
-        output::apply_events(&mut tera, &ctx, &templates_dir, batch)?;
+        output::apply_events(&mut tera, &ctx, &templates_dir, &cli.output_dir, batch)?;
     }
 }

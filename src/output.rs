@@ -5,24 +5,23 @@ use crate::utils::remove_path;
 use crate::watcher::WatchEvent;
 use tera::Context;
 
-const OUTPUT_DIR: &str = "output";
-
-pub fn render_all(tera: &Tera, ctx: &Context) -> Result<()> {
+pub fn render_all(tera: &Tera, ctx: &Context, output_dir: &Path) -> Result<()> {
     for template in tera.get_template_names() {
-        render_to(tera, template, ctx)?;
+        render_to(tera, template, ctx, output_dir)?;
     }
 
     Ok(())
 }
 
-pub fn copy_all(tera: &Tera, templates_dir: &Path) -> Result<()> {
-    copy_non_templates(tera, templates_dir, templates_dir)
+pub fn copy_all(tera: &Tera, templates_dir: &Path, output_dir: &Path) -> Result<()> {
+    copy_non_templates(tera, templates_dir, output_dir, templates_dir)
 }
 
 pub fn apply_events(
     tera: &mut Tera,
     ctx: &Context,
     templates_dir: &Path,
+    output_dir: &Path,
     batch: Vec<WatchEvent>,
 ) -> Result<()> {
     let mut removed = Vec::new();
@@ -39,7 +38,7 @@ pub fn apply_events(
     // Remove first so a remove+create save still leaves the output in place.
     for path in &removed {
         if let Some(relative) = relative_to(templates_dir, path) {
-            let _ = rm_from_output(relative);
+            let _ = rm_from_output(output_dir, relative);
         }
     }
 
@@ -57,9 +56,9 @@ pub fn apply_events(
             let Some(template) = relative.to_str() else {
                 continue;
             };
-            render_to(tera, template, ctx)?;
+            render_to(tera, template, ctx, output_dir)?;
         } else {
-            copy_to_output(templates_dir, relative)?;
+            copy_to_output(templates_dir, output_dir, relative)?;
         }
     }
 
@@ -70,8 +69,8 @@ fn relative_to<'a>(base: &Path, path: &'a Path) -> Option<&'a Path> {
     path.strip_prefix(base).ok()
 }
 
-fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
-    let path = Path::new(OUTPUT_DIR).join(template);
+fn render_to(tera: &Tera, template: &str, ctx: &Context, output_dir: &Path) -> Result<()> {
+    let path = output_dir.join(template);
 
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
@@ -83,7 +82,12 @@ fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
     Ok(())
 }
 
-fn copy_non_templates(tera: &Tera, templates_dir: &Path, dir: &Path) -> Result<()> {
+fn copy_non_templates(
+    tera: &Tera,
+    templates_dir: &Path,
+    output_dir: &Path,
+    dir: &Path,
+) -> Result<()> {
     let mut entries: Vec<fs::DirEntry> = fs::read_dir(dir)?.collect::<io::Result<_>>()?;
     entries.sort_by_key(|entry| entry.file_name());
 
@@ -94,9 +98,9 @@ fn copy_non_templates(tera: &Tera, templates_dir: &Path, dir: &Path) -> Result<(
         };
 
         if path.is_dir() {
-            copy_non_templates(tera, templates_dir, &path)?;
+            copy_non_templates(tera, templates_dir, output_dir, &path)?;
         } else if !is_template(tera, relative) {
-            copy_to_output(templates_dir, relative)?;
+            copy_to_output(templates_dir, output_dir, relative)?;
         }
     }
 
@@ -109,7 +113,7 @@ fn is_template(tera: &Tera, relative: &Path) -> bool {
         .is_some_and(|name| tera.contains_template(name))
 }
 
-fn copy_to_output(templates_dir: &Path, relative: &Path) -> Result<()> {
+fn copy_to_output(templates_dir: &Path, output_dir: &Path, relative: &Path) -> Result<()> {
     let src = templates_dir.join(relative);
 
     // Creation events also fire for directories; only files are mirrored.
@@ -117,7 +121,7 @@ fn copy_to_output(templates_dir: &Path, relative: &Path) -> Result<()> {
         return Ok(());
     }
 
-    let dest = Path::new(OUTPUT_DIR).join(relative);
+    let dest = output_dir.join(relative);
 
     if let Some(parent) = dest.parent() {
         fs::create_dir_all(parent)?;
@@ -128,8 +132,8 @@ fn copy_to_output(templates_dir: &Path, relative: &Path) -> Result<()> {
     Ok(())
 }
 
-fn rm_from_output(relative: &Path) -> Result<()> {
-    let output_path = Path::new(OUTPUT_DIR).join(relative);
+fn rm_from_output(output_dir: &Path, relative: &Path) -> Result<()> {
+    let output_path = output_dir.join(relative);
     let _res = remove_path(output_path);
 
     Ok(())

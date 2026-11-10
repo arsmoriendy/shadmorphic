@@ -7,3 +7,4 @@ edition = "2024"
 anyhow = "1.0.104"
 notify = "8.2.2"
 tera = { version = "2.4.0", features = ["glob_fs", "fast"] }
+clap = { version = "4.6.6", features = ["derive"] }
