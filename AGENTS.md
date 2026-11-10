@@ -115,6 +115,12 @@ Two submodules are references, not runtime dependencies:
 - `cn-4.23-nova/` is the upstream shadcn Nova source. Use
   `packages/ui/src/components/<name>.tsx` for the public API, visual target,
   and behavior. It is React/Base UI.
+- Port shadcn's classes as literally as possible. Treat the upstream class
+  strings as the styling source of truth and keep them verbatim; change them
+  only where Solid/Ark markup or the token mappings below require it, or there
+  are variable deviations like shadcn's `background` to shadmorphic's `bg` (and
+  the `foreground` -> `fg` counterpart) and keep those deviations minimal and
+  local.
 - `park-ui/` is the Ark UI reference. Use
   `components/solid/src/components/ui/<name>.tsx` for Solid/Ark composition,
   `components/solid/src/examples/<name>/` for usage patterns, and
@@ -139,25 +145,27 @@ cons:
 
 Do not choose silently. Record the decision here.
 
-| Component   | Convention     | API surface                                                                                                                  |
-| ----------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Button      | shadcn wrapper | `<Button />`; upstream `variant` is renamed `scheme`; `morph` is an opt-in boolean variant                                    |
-| Input       | shadcn wrapper | `<Input />`; `invalid` prop emits `data-invalid`                                                                             |
-| Textarea    | shadcn wrapper | `<Textarea />`; same `invalid` → `data-invalid` pattern                                                                      |
-| Checkbox    | hybrid         | `<Checkbox />` plus `Checkbox.Root`, `.Control`, `.Indicator`, `.Label`, `.HiddenInput`                                      |
+| Component   | Convention     | API surface                                                                                                                                                    |
+| ----------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button      | shadcn wrapper | `<Button />`; upstream `variant` is renamed `scheme`; `morph` is an opt-in boolean variant                                                                     |
+| Input       | shadcn wrapper | `<Input />`; `invalid` prop emits `data-invalid`                                                                                                               |
+| Textarea    | shadcn wrapper | `<Textarea />`; same `invalid` → `data-invalid` pattern                                                                                                        |
+| Checkbox    | hybrid         | `<Checkbox />` plus `Checkbox.Root`, `.Control`, `.Indicator`, `.Label`, `.HiddenInput`                                                                        |
 | Table       | shadcn atomic  | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, `TableCaption`; base-only `cva`s; `Table` adds an overflow container |
-| Tabs        | park-ui atomic | `TabsRoot`, `TabsRootProvider`, `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, `TabsContext`; `default`/`line` on `TabsList` |
-| AspectRatio | shadcn wrapper | `<AspectRatio ratio={n} />`; sets `--ratio`                                                                                  |
-| Kbd         | shadcn wrapper | `Kbd` and `KbdGroup`                                                                                                         |
-| Label       | shadcn wrapper | `<Label />`                                                                                                                  |
-| Separator   | shadcn wrapper | `<Separator />`; `orientation` is `horizontal` (default) or `vertical`                                                        |
-| Skeleton    | shadcn wrapper | `<Skeleton />`                                                                                                               |
-| Spinner     | shadcn wrapper | `<Spinner />`; renders `role="status"`                                                                                       |
+| Tabs        | park-ui atomic | `TabsRoot`, `TabsRootProvider`, `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, `TabsContext`; `default`/`line` on `TabsList`                       |
+| AspectRatio | shadcn wrapper | `<AspectRatio ratio={n} />`; sets `--ratio`                                                                                                                    |
+| Kbd         | shadcn wrapper | `Kbd` and `KbdGroup`                                                                                                                                           |
+| Label       | shadcn wrapper | `<Label />`                                                                                                                                                    |
+| Separator   | shadcn wrapper | `<Separator />`; `orientation` is `horizontal` (default) or `vertical`                                                                                         |
+| Skeleton    | shadcn wrapper | `<Skeleton />`                                                                                                                                                 |
+| Spinner     | shadcn wrapper | `<Spinner />`; renders `role="status"`                                                                                                                         |
 
 ### Porting checklist
 
 1. Read both references for the component.
 2. Add or update `src/templates/solid/src/components/ui/<name>.tsx`.
+   - Start from the upstream shadcn class strings and preserve them verbatim
+     where possible; adapt only the documented Solid/Ark and token mappings.
    - Compose Ark UI primitives and style with CVA.
    - Use `defineCvaConfig` when variants need literal inference; for
      variant-less ports, export a base-only `cva(...)`.
