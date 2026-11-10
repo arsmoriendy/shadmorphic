@@ -65,22 +65,22 @@ fn main() -> Result<()> {
     render_all(&tera, &ctx)?;
 
     loop {
-        let mut templates = vec![rx.recv()?];
+        let mut changed_files = vec![rx.recv()?];
 
         // Coalesce the burst of events emitted by a single save.
         while let Ok(template) = rx.recv_timeout(Duration::from_millis(100)) {
-            templates.push(template);
+            changed_files.push(template);
         }
 
-        templates.sort();
-        templates.dedup();
+        changed_files.sort();
+        changed_files.dedup();
 
         tera.full_reload()?;
 
-        for template in templates {
-            let temp_str = template.to_string_lossy();
-            if tera.contains_template(&temp_str) {
-                render_to(&tera, &temp_str, &ctx)?;
+        for path in changed_files {
+            let path_str = path.to_string_lossy();
+            if tera.contains_template(&path_str) {
+                render_to(&tera, &path_str, &ctx)?;
             }
         }
     }
