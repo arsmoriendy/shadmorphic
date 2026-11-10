@@ -16,6 +16,7 @@ const TEMPLATES_GLOB: &str = "src/templates/**/*.tsx";
 const OUTPUT_DIR: &str = "output";
 
 fn main() -> Result<()> {
+    let templates_dir = path::absolute(TEMPLATES_DIR)?;
     let (tx, rx) = mpsc::channel();
 
     let mut rerender_n = 0usize;
@@ -23,10 +24,10 @@ fn main() -> Result<()> {
         event
             .map(|event| {
                 if event.kind.is_remove() {
-                    for file_path in event.paths {
-                        let relative_path = file_path
-                            .strip_prefix(path::absolute(TEMPLATES_DIR).unwrap())
-                            .unwrap();
+                    for file_path in &event.paths {
+                        let Ok(relative_path) = file_path.strip_prefix(&templates_dir) else {
+                            continue;
+                        };
 
                         let output_path =
                             path::PathBuf::from_iter([Path::new(OUTPUT_DIR), relative_path]);
@@ -39,7 +40,14 @@ fn main() -> Result<()> {
                     rerender_n += 1;
                     print!("\rchanges detected, rerender #{rerender_n}");
                     io::stdout().flush().unwrap();
-                    let _ = tx.send(());
+
+                    for file_path in event.paths {
+                        let Ok(relative_path) = file_path.strip_prefix(&templates_dir) else {
+                            continue;
+                        };
+
+                        let _ = tx.send(relative_path.to_owned());
+                    }
                 }
             })
             .unwrap_or_else(|err| eprintln!("watch error: {err}"));
@@ -54,32 +62,49 @@ fn main() -> Result<()> {
         foo_class => "text-xl"
     };
 
-    render_to(&mut tera, &ctx)?;
+    render_all(&tera, &ctx)?;
 
     loop {
-        rx.recv()?;
+        let mut templates = vec![rx.recv()?];
 
         // Coalesce the burst of events emitted by a single save.
-        while rx.recv_timeout(Duration::from_millis(100)).is_ok() {}
+        while let Ok(template) = rx.recv_timeout(Duration::from_millis(100)) {
+            templates.push(template);
+        }
 
-        render_to(&mut tera, &ctx)?;
+        templates.sort();
+        templates.dedup();
+
+        tera.full_reload()?;
+
+        for template in templates {
+            let temp_str = template.to_string_lossy();
+            if tera.contains_template(&temp_str) {
+                render_to(&tera, &temp_str, &ctx)?;
+            }
+        }
     }
 }
 
-fn render_to(tera: &mut Tera, ctx: &Context) -> Result<()> {
-    tera.full_reload()?;
-    let template_names: Vec<_> = tera.get_template_names().collect();
+fn render_all(tera: &Tera, ctx: &Context) -> Result<()> {
+    let templates: Vec<String> = tera.get_template_names().map(str::to_owned).collect();
 
-    for template in template_names {
-        let output = tera.render(template, ctx)?;
-        let path = Path::new(OUTPUT_DIR).join(template);
-
-        if let Some(parent) = path.parent() {
-            fs::create_dir_all(parent)?;
-        }
-
-        fs::write(&path, output.as_bytes())?;
+    for template in templates {
+        render_to(tera, &template, ctx)?;
     }
+
+    Ok(())
+}
+
+fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
+    let path = Path::new(OUTPUT_DIR).join(template);
+
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+
+    let mut file = fs::File::create(&path)?;
+    tera.render_to(template, ctx, &mut file)?;
 
     Ok(())
 }
