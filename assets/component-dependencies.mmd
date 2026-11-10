@@ -1,0 +1,36 @@
+flowchart LR
+  button --> alert-dialog
+  button --> attachment
+  button --> calendar
+  button --> carousel
+  button --> code-block
+  button --> dialog
+  button --> combobox
+  button --> input-group
+  button --> message-scroller
+  button --> pagination
+  button --> questionnaire
+  button --> sheet
+  button --> sidebar
+  button --> toast
+
+  dialog --> command
+  input-group --> command
+  input-group --> combobox
+  input --> input-group
+  textarea --> input-group
+
+  separator --> button-group
+  separator --> field
+  separator --> item
+  separator --> sidebar
+  label --> field
+
+  input --> sidebar
+  sheet --> sidebar
+  skeleton --> sidebar
+  tooltip --> sidebar
+
+  toggle --> toggle-group
+  collapsible --> trace
+  dropdown-menu --> menubar
