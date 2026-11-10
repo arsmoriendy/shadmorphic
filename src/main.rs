@@ -34,7 +34,7 @@ fn main() -> Result<()> {
     tera.load_from_glob(TEMPLATES_GLOB)?;
 
     let ctx = terra_context! {
-        foo_class => "text-xl"
+        cm_primary_button_cva => "text-primary-fg bg-primary hover:bg-primary/80"
     };
 
     output::render_all(&tera, &ctx)?;
