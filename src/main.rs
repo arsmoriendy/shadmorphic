@@ -38,6 +38,7 @@ fn main() -> Result<()> {
     };
 
     output::render_all(&tera, &ctx)?;
+    output::copy_all(&tera, &templates_dir)?;
 
     loop {
         let batch = watcher::recv_batch(&rx)?;

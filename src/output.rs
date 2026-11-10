@@ -15,6 +15,10 @@ pub fn render_all(tera: &Tera, ctx: &Context) -> Result<()> {
     Ok(())
 }
 
+pub fn copy_all(tera: &Tera, templates_dir: &Path) -> Result<()> {
+    copy_non_templates(tera, templates_dir, templates_dir)
+}
+
 pub fn apply_events(
     tera: &mut Tera,
     ctx: &Context,
@@ -48,11 +52,11 @@ pub fn apply_events(
         let Some(relative) = relative_to(templates_dir, path) else {
             continue;
         };
-        let Some(template) = relative.to_str() else {
-            continue;
-        };
 
-        if tera.contains_template(template) {
+        if is_template(tera, relative) {
+            let Some(template) = relative.to_str() else {
+                continue;
+            };
             render_to(tera, template, ctx)?;
         } else {
             copy_to_output(templates_dir, relative)?;
@@ -77,6 +81,32 @@ fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
     tera.render_to(template, ctx, &mut file)?;
 
     Ok(())
+}
+
+fn copy_non_templates(tera: &Tera, templates_dir: &Path, dir: &Path) -> Result<()> {
+    let mut entries: Vec<fs::DirEntry> = fs::read_dir(dir)?.collect::<io::Result<_>>()?;
+    entries.sort_by_key(|entry| entry.file_name());
+
+    for entry in entries {
+        let path = entry.path();
+        let Some(relative) = relative_to(templates_dir, &path) else {
+            continue;
+        };
+
+        if path.is_dir() {
+            copy_non_templates(tera, templates_dir, &path)?;
+        } else if !is_template(tera, relative) {
+            copy_to_output(templates_dir, relative)?;
+        }
+    }
+
+    Ok(())
+}
+
+fn is_template(tera: &Tera, relative: &Path) -> bool {
+    relative
+        .to_str()
+        .is_some_and(|name| tera.contains_template(name))
 }
 
 fn copy_to_output(templates_dir: &Path, relative: &Path) -> Result<()> {
