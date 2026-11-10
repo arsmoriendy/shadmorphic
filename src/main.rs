@@ -5,6 +5,7 @@ mod watcher;
 
 use std::sync::mpsc;
 
+use anyhow::Context as _;
 use clap::Parser;
 use notify::{RecursiveMode, Watcher, recommended_watcher};
 use prelude::*;
@@ -25,6 +26,10 @@ struct Cli {
     /// Directory rendered templates and mirrored files are written to.
     #[arg(long, value_name = "DIR", default_value = "output")]
     output_dir: PathBuf,
+
+    /// JSON file providing the Tera render context.
+    #[arg(long, value_name = "FILE", default_value = "context.json")]
+    context_file: PathBuf,
 }
 
 impl Cli {
@@ -59,9 +64,7 @@ fn main() -> Result<()> {
 
     tera.load_from_glob(&templates_glob)?;
 
-    let ctx = terra_context! {
-        cm_primary_button_cva => "text-primary-fg bg-primary hover:bg-primary/80"
-    };
+    let ctx = load_context(&cli.context_file)?;
 
     output::render_all(&tera, &ctx, &cli.output_dir)?;
     output::copy_all(&tera, &templates_dir, &cli.output_dir)?;
@@ -70,4 +73,18 @@ fn main() -> Result<()> {
         let batch = watcher::recv_batch(&rx)?;
         output::apply_events(&mut tera, &ctx, &templates_dir, &cli.output_dir, batch)?;
     }
+}
+
+fn load_context(path: &Path) -> Result<Context> {
+    let contents = fs::read_to_string(path)
+        .with_context(|| format!("failed to read context file {}", path.display()))?;
+    let value: serde_json::Value = serde_json::from_str(&contents)
+        .with_context(|| format!("failed to parse context file {}", path.display()))?;
+
+    if !value.is_object() {
+        anyhow::bail!("context file {} must contain a JSON object", path.display());
+    }
+
+    Context::from_serialize(&value)
+        .with_context(|| format!("failed to load context file {}", path.display()))
 }

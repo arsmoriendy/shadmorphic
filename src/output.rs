@@ -3,7 +3,6 @@ use notify::EventKind;
 use crate::prelude::*;
 use crate::utils::remove_path;
 use crate::watcher::WatchEvent;
-use tera::Context;
 
 pub fn render_all(tera: &Tera, ctx: &Context, output_dir: &Path) -> Result<()> {
     for template in tera.get_template_names() {
