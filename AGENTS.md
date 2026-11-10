@@ -53,12 +53,14 @@
 - A template's output path mirrors its path relative to `--templates-dir`, so
   `src/templates/solid/src/components/ui/button.tsx` writes
   `output/solid/src/components/ui/button.tsx`.
-- The Tera context is loaded once at startup from the JSON object in
-  `--context-file` (default `context.json`) via `Context::from_serialize`; the
-  top-level keys become template variables (only `cm_primary_button_cva`
-  today, used by `button.tsx`). Templates referencing any other variable fail;
-  add new values to the JSON file first. The context file is not watched, so
-  restart after editing it.
+- The Tera context is loaded from the JSON object in `--context-file` (default
+  `context.json`) via `Context::from_serialize`; the top-level keys become
+  template variables (only `cm_primary_button_cva` today, used by
+  `button.tsx`). Templates referencing any other variable fail; add new values
+  to the JSON file first. The file's parent directory is watched (not
+  recursively), so a change or creation re-reads the context and re-renders
+  every template. A removed or invalid file logs a warning and keeps the
+  previous context.
 - At startup, every template is rendered, then every non-template file is
   copied. The watcher then listens recursively on the templates directory.
 - Create/modify/remove events are coalesced for 100 ms. For each batch,

@@ -7,8 +7,9 @@ use std::sync::mpsc;
 
 use anyhow::Context as _;
 use clap::Parser;
-use notify::{RecursiveMode, Watcher, recommended_watcher};
+use notify::{EventKind, RecursiveMode, Watcher, recommended_watcher};
 use prelude::*;
+use watcher::WatchEvent;
 
 #[derive(Parser)]
 #[command(version, about = "Render and watch shadmorphic templates")]
@@ -46,6 +47,12 @@ fn main() -> Result<()> {
     let cli = Cli::parse();
     let templates_dir = path::absolute(&cli.templates_dir)?;
     let templates_glob = cli.templates_glob();
+    let context_path = fs::canonicalize(&cli.context_file).with_context(|| {
+        format!(
+            "failed to resolve context file {}",
+            cli.context_file.display()
+        )
+    })?;
     let (tx, rx) = mpsc::channel();
 
     info!("starting shadmorphic templater");
@@ -54,14 +61,21 @@ fn main() -> Result<()> {
         templates_dir.display()
     );
     info!("output: {}", cli.output_dir.display());
-    info!("context: {}", cli.context_file.display());
+    info!("context: {}", context_path.display());
     debug!("absolute templates dir: {}", templates_dir.display());
 
-    let handler = watcher::NotifyHandler::new(tx);
+    let handler = watcher::NotifyHandler::new(tx.clone());
     let mut watcher = recommended_watcher(handler)?;
 
     trace!("watching {} recursively", templates_dir.display());
     watcher.watch(&templates_dir, RecursiveMode::Recursive)?;
+
+    // Watch the parent directory rather than the file so atomic saves (which
+    // replace the file) still produce events.
+    let context_dir = context_path.parent().unwrap_or_else(|| Path::new("."));
+    let mut context_watcher = recommended_watcher(watcher::NotifyHandler::new(tx))?;
+    trace!("watching {} for context changes", context_dir.display());
+    context_watcher.watch(context_dir, RecursiveMode::NonRecursive)?;
 
     let mut tera = Tera::default();
 
@@ -78,7 +92,7 @@ fn main() -> Result<()> {
     tera.load_from_glob(&templates_glob)?;
     debug!("loaded {} templates", tera.get_template_names().count());
 
-    let ctx = load_context(&cli.context_file)?;
+    let mut ctx = load_context(&context_path)?;
 
     info!("rendering {} templates", tera.get_template_names().count());
     output::render_all(&tera, &ctx, &cli.output_dir)?;
@@ -88,7 +102,71 @@ fn main() -> Result<()> {
     loop {
         let batch = watcher::recv_batch(&rx)?;
         trace!("received batch of {} events", batch.len());
+
+        let (context_events, batch) = split_context_events(batch, &context_path);
+
+        if !context_events.is_empty() {
+            reload_context(
+                &mut ctx,
+                &tera,
+                &context_path,
+                &cli.output_dir,
+                &context_events,
+            )?;
+        }
+
+        // The context watch also reports unrelated files in its directory.
+        let batch: Vec<WatchEvent> = batch
+            .into_iter()
+            .filter(|(_, path)| path.starts_with(&templates_dir))
+            .collect();
+
+        if batch.is_empty() {
+            continue;
+        }
+
         output::apply_events(&mut tera, &ctx, &templates_dir, &cli.output_dir, batch)?;
+    }
+}
+
+fn split_context_events(
+    batch: Vec<WatchEvent>,
+    context_path: &Path,
+) -> (Vec<WatchEvent>, Vec<WatchEvent>) {
+    batch
+        .into_iter()
+        .partition(|(_, path)| path.as_path() == context_path)
+}
+
+fn reload_context(
+    ctx: &mut Context,
+    tera: &Tera,
+    context_path: &Path,
+    output_dir: &Path,
+    events: &[WatchEvent],
+) -> Result<()> {
+    let changed = events
+        .iter()
+        .any(|(kind, _)| matches!(kind, EventKind::Create(_) | EventKind::Modify(_)));
+
+    if !changed {
+        warn!(
+            "context file {} was removed; keeping previous context",
+            context_path.display()
+        );
+        return Ok(());
+    }
+
+    match load_context(context_path) {
+        Ok(new_ctx) => {
+            *ctx = new_ctx;
+            info!("context changed; re-rendering all templates");
+            output::render_all(tera, ctx, output_dir)
+        }
+        Err(err) => {
+            warn!("failed to reload context; keeping previous context: {err:#}");
+            Ok(())
+        }
     }
 }
 
