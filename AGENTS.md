@@ -26,6 +26,9 @@
   overrides the defaults. The glob is resolved from the working directory (or
   an absolute path), and output paths are mirrored relative to the templates
   directory.
+- `RUST_LOG` controls log verbosity. The default filter is `shadmorphic=info`;
+  use `RUST_LOG=shadmorphic=debug` or `RUST_LOG=shadmorphic=trace` for per-file
+  and event-level detail.
 - `cargo check` is the verification step when one is requested. This branch
   has no Rust tests, CI, linter config, or formatter config; do not invent test
   or lint commands.

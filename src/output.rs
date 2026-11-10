@@ -1,3 +1,4 @@
+use anyhow::Context as _;
 use notify::EventKind;
 
 use crate::prelude::*;
@@ -5,7 +6,15 @@ use crate::utils::remove_path;
 use crate::watcher::WatchEvent;
 
 pub fn render_all(tera: &Tera, ctx: &Context, output_dir: &Path) -> Result<()> {
-    for template in tera.get_template_names() {
+    let templates = tera.get_template_names().collect::<Vec<_>>();
+
+    debug!(
+        "rendering {} templates into {}",
+        templates.len(),
+        output_dir.display()
+    );
+
+    for template in templates {
         render_to(tera, template, ctx, output_dir)?;
     }
 
@@ -13,7 +22,16 @@ pub fn render_all(tera: &Tera, ctx: &Context, output_dir: &Path) -> Result<()> {
 }
 
 pub fn copy_all(tera: &Tera, templates_dir: &Path, output_dir: &Path) -> Result<()> {
-    copy_non_templates(tera, templates_dir, output_dir, templates_dir)
+    debug!(
+        "mirroring non-template files from {} to {}",
+        templates_dir.display(),
+        output_dir.display()
+    );
+
+    let copied = copy_non_templates(tera, templates_dir, output_dir, templates_dir)?;
+    debug!("mirrored {copied} non-template files");
+
+    Ok(())
 }
 
 pub fn apply_events(
@@ -23,10 +41,14 @@ pub fn apply_events(
     output_dir: &Path,
     batch: Vec<WatchEvent>,
 ) -> Result<()> {
+    trace!("applying {} watch events", batch.len());
+
     let mut removed = Vec::new();
     let mut changed = Vec::new();
 
     for (kind, path) in batch {
+        trace!("classify {:?}: {}", kind, path.display());
+
         match kind {
             EventKind::Remove(_) => removed.push(path),
             EventKind::Create(_) | EventKind::Modify(_) => changed.push(path),
@@ -34,25 +56,37 @@ pub fn apply_events(
         }
     }
 
+    debug!(
+        "batch: {} removals, {} changed",
+        removed.len(),
+        changed.len()
+    );
+
     // Remove first so a remove+create save still leaves the output in place.
     for path in &removed {
         if let Some(relative) = relative_to(templates_dir, path) {
-            let _ = rm_from_output(output_dir, relative);
+            rm_from_output(output_dir, relative);
+        } else {
+            trace!("skip removal outside templates dir: {}", path.display());
         }
     }
 
     changed.sort();
     changed.dedup();
+    trace!("{} unique changed paths", changed.len());
 
+    trace!("reloading all Tera templates");
     tera.full_reload()?;
 
     for path in &changed {
         let Some(relative) = relative_to(templates_dir, path) else {
+            trace!("skip change outside templates dir: {}", path.display());
             continue;
         };
 
         if is_template(tera, relative) {
             let Some(template) = relative.to_str() else {
+                warn!("skip non-UTF-8 template path: {}", relative.display());
                 continue;
             };
             render_to(tera, template, ctx, output_dir)?;
@@ -60,6 +94,12 @@ pub fn apply_events(
             copy_to_output(templates_dir, output_dir, relative)?;
         }
     }
+
+    info!(
+        "applied {} change(s) and {} removal(s)",
+        changed.len(),
+        removed.len()
+    );
 
     Ok(())
 }
@@ -70,13 +110,18 @@ fn relative_to<'a>(base: &Path, path: &'a Path) -> Option<&'a Path> {
 
 fn render_to(tera: &Tera, template: &str, ctx: &Context, output_dir: &Path) -> Result<()> {
     let path = output_dir.join(template);
+    trace!("render {template} -> {}", path.display());
 
     if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)?;
+        fs::create_dir_all(parent)
+            .with_context(|| format!("failed to create {}", parent.display()))?;
     }
 
-    let mut file = fs::File::create(&path)?;
-    tera.render_to(template, ctx, &mut file)?;
+    let mut file =
+        fs::File::create(&path).with_context(|| format!("failed to create {}", path.display()))?;
+    tera.render_to(template, ctx, &mut file)
+        .with_context(|| format!("failed to render {template}"))?;
+    trace!("rendered {template}");
 
     Ok(())
 }
@@ -86,9 +131,11 @@ fn copy_non_templates(
     templates_dir: &Path,
     output_dir: &Path,
     dir: &Path,
-) -> Result<()> {
+) -> Result<usize> {
     let mut entries: Vec<fs::DirEntry> = fs::read_dir(dir)?.collect::<io::Result<_>>()?;
     entries.sort_by_key(|entry| entry.file_name());
+
+    let mut copied = 0;
 
     for entry in entries {
         let path = entry.path();
@@ -97,13 +144,14 @@ fn copy_non_templates(
         };
 
         if path.is_dir() {
-            copy_non_templates(tera, templates_dir, output_dir, &path)?;
+            copied += copy_non_templates(tera, templates_dir, output_dir, &path)?;
         } else if !is_template(tera, relative) {
             copy_to_output(templates_dir, output_dir, relative)?;
+            copied += 1;
         }
     }
 
-    Ok(())
+    Ok(copied)
 }
 
 fn is_template(tera: &Tera, relative: &Path) -> bool {
@@ -117,23 +165,33 @@ fn copy_to_output(templates_dir: &Path, output_dir: &Path, relative: &Path) -> R
 
     // Creation events also fire for directories; only files are mirrored.
     if !src.is_file() {
+        trace!("skip {} (not a file)", src.display());
         return Ok(());
     }
 
     let dest = output_dir.join(relative);
+    trace!("copy {} -> {}", src.display(), dest.display());
 
     if let Some(parent) = dest.parent() {
-        fs::create_dir_all(parent)?;
+        fs::create_dir_all(parent)
+            .with_context(|| format!("failed to create {}", parent.display()))?;
     }
 
-    fs::copy(&src, &dest)?;
+    fs::copy(&src, &dest)
+        .with_context(|| format!("failed to copy {} to {}", src.display(), dest.display()))?;
 
     Ok(())
 }
 
-fn rm_from_output(output_dir: &Path, relative: &Path) -> Result<()> {
+fn rm_from_output(output_dir: &Path, relative: &Path) {
     let output_path = output_dir.join(relative);
-    let _res = remove_path(output_path);
+    trace!("remove output {}", output_path.display());
 
-    Ok(())
+    match remove_path(&output_path) {
+        Ok(()) => trace!("removed {}", output_path.display()),
+        Err(err) if err.kind() == io::ErrorKind::NotFound => {
+            trace!("already absent: {}", output_path.display());
+        }
+        Err(err) => warn!("failed to remove {}: {err}", output_path.display()),
+    }
 }

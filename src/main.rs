@@ -41,14 +41,26 @@ impl Cli {
 }
 
 fn main() -> Result<()> {
+    init_logging();
+
     let cli = Cli::parse();
     let templates_dir = path::absolute(&cli.templates_dir)?;
     let templates_glob = cli.templates_glob();
     let (tx, rx) = mpsc::channel();
 
+    info!("starting shadmorphic templater");
+    info!(
+        "templates: {} (glob {templates_glob})",
+        templates_dir.display()
+    );
+    info!("output: {}", cli.output_dir.display());
+    info!("context: {}", cli.context_file.display());
+    debug!("absolute templates dir: {}", templates_dir.display());
+
     let handler = watcher::NotifyHandler::new(tx);
     let mut watcher = recommended_watcher(handler)?;
 
+    trace!("watching {} recursively", templates_dir.display());
     watcher.watch(&templates_dir, RecursiveMode::Recursive)?;
 
     let mut tera = Tera::default();
@@ -61,21 +73,34 @@ fn main() -> Result<()> {
         comment_start: "<#".into(),
         comment_end: "#>".into(),
     })?;
+    trace!("configured Tera delimiters: << >>, <% %>, <# #>");
 
     tera.load_from_glob(&templates_glob)?;
+    debug!("loaded {} templates", tera.get_template_names().count());
 
     let ctx = load_context(&cli.context_file)?;
 
+    info!("rendering {} templates", tera.get_template_names().count());
     output::render_all(&tera, &ctx, &cli.output_dir)?;
     output::copy_all(&tera, &templates_dir, &cli.output_dir)?;
+    info!("ready; watching for changes");
 
     loop {
         let batch = watcher::recv_batch(&rx)?;
+        trace!("received batch of {} events", batch.len());
         output::apply_events(&mut tera, &ctx, &templates_dir, &cli.output_dir, batch)?;
     }
 }
 
+fn init_logging() {
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("shadmorphic=info"))
+        .format_timestamp_millis()
+        .init();
+}
+
 fn load_context(path: &Path) -> Result<Context> {
+    trace!("reading context from {}", path.display());
+
     let contents = fs::read_to_string(path)
         .with_context(|| format!("failed to read context file {}", path.display()))?;
     let value: serde_json::Value = serde_json::from_str(&contents)
@@ -83,6 +108,15 @@ fn load_context(path: &Path) -> Result<Context> {
 
     if !value.is_object() {
         anyhow::bail!("context file {} must contain a JSON object", path.display());
+    }
+
+    if let Some(map) = value.as_object() {
+        let keys = map
+            .keys()
+            .map(String::as_str)
+            .collect::<Vec<_>>()
+            .join(", ");
+        debug!("loaded context with {} top-level keys ({keys})", map.len());
     }
 
     Context::from_serialize(&value)
