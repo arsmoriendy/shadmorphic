@@ -1,3 +1,4 @@
+mod output;
 mod prelude;
 mod utils;
 
@@ -7,18 +8,15 @@ use std::time::Duration;
 
 use notify::{Event, RecursiveMode, Watcher, recommended_watcher};
 use prelude::*;
-use tera::Context;
-
-use crate::utils::remove_path;
 
 const TEMPLATES_DIR: &str = "src/templates";
 const TEMPLATES_GLOB: &str = "src/templates/**/*.tsx";
-const OUTPUT_DIR: &str = "output";
 
 fn main() -> Result<()> {
     let templates_dir = path::absolute(TEMPLATES_DIR)?;
     let (tx, rx) = mpsc::channel();
 
+    let watch_dir = templates_dir.clone();
     let mut rerender_n = 0usize;
     let mut watcher = recommended_watcher(move |event: notify::Result<Event>| {
         event
@@ -27,9 +25,11 @@ fn main() -> Result<()> {
                 match event.kind {
                     Remove(_) => {
                         for file_path in &event.paths {
-                            let Ok(_) = rm_from_output(file_path) else {
+                            let Ok(relative_path) = file_path.strip_prefix(&watch_dir) else {
                                 continue;
                             };
+
+                            let _ = output::rm_from_output(relative_path);
                         }
                     }
                     Create(_) | Modify(_) => {
@@ -38,7 +38,7 @@ fn main() -> Result<()> {
                         io::stdout().flush().unwrap();
 
                         for file_path in event.paths {
-                            let Ok(relative_path) = file_path.strip_prefix(&templates_dir) else {
+                            let Ok(relative_path) = file_path.strip_prefix(&watch_dir) else {
                                 continue;
                             };
 
@@ -70,7 +70,7 @@ fn main() -> Result<()> {
         foo_class => "text-xl"
     };
 
-    render_all(&tera, &ctx)?;
+    output::render_all(&tera, &ctx)?;
 
     loop {
         let mut changed_files = vec![rx.recv()?];
@@ -88,60 +88,10 @@ fn main() -> Result<()> {
         for path in changed_files {
             let path_str = path.to_string_lossy();
             if tera.contains_template(&path_str) {
-                render_to(&tera, &path_str, &ctx)?;
+                output::render_to(&tera, &path_str, &ctx)?;
             } else {
-                copy_to_output(&path)?;
+                output::copy_to_output(&templates_dir, &path)?;
             }
         }
     }
-}
-
-fn render_all(tera: &Tera, ctx: &Context) -> Result<()> {
-    let templates: Vec<String> = tera.get_template_names().map(str::to_owned).collect();
-
-    for template in templates {
-        render_to(tera, &template, ctx)?;
-    }
-
-    Ok(())
-}
-
-fn render_to(tera: &Tera, template: &str, ctx: &Context) -> Result<()> {
-    let path = Path::new(OUTPUT_DIR).join(template);
-
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)?;
-    }
-
-    let mut file = fs::File::create(&path)?;
-    tera.render_to(template, ctx, &mut file)?;
-
-    Ok(())
-}
-
-fn copy_to_output(src: &Path) -> Result<()> {
-    // Creation events also fire for directories; only files are mirrored.
-    if !src.is_file() {
-        return Ok(());
-    }
-
-    let dest = Path::new(OUTPUT_DIR).join(src);
-
-    if let Some(parent) = dest.parent() {
-        fs::create_dir_all(parent)?;
-    }
-
-    fs::copy(src, &dest)?;
-
-    Ok(())
-}
-
-fn rm_from_output(src: &Path) -> Result<()> {
-    let templates_dir = path::absolute(TEMPLATES_DIR)?;
-    let relative_path = src.strip_prefix(&templates_dir)?;
-
-    let output_path = path::PathBuf::from_iter([Path::new(OUTPUT_DIR), relative_path]);
-    let _res = remove_path(output_path);
-
-    Ok(())
 }
