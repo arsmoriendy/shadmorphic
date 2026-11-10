@@ -56,6 +56,16 @@ fn main() -> Result<()> {
     watcher.watch(Path::new(TEMPLATES_DIR), RecursiveMode::Recursive)?;
 
     let mut tera = Tera::default();
+
+    tera.set_delimiters(tera::Delimiters {
+        variable_start: "<<".into(),
+        variable_end: ">>".into(),
+        block_start: "<%".into(),
+        block_end: "%>".into(),
+        comment_start: "<#".into(),
+        comment_end: "#>".into(),
+    })?;
+
     tera.load_from_glob(TEMPLATES_GLOB)?;
 
     let ctx = terra_context! {
