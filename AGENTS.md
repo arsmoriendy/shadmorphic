@@ -34,16 +34,19 @@ project-specific rule wins.
   SolidJS app, which still lives on `master` and in pre-`1b08d01` history. Use
   `master` as the reference for the target output; do not merge its code into
   this branch.
-- `src/templates/` holds the source tree; the emitted app lives under
-  `src/templates/solid/`. `output/` is generated and gitignored; it mirrors the
-  path of each source file relative to `--templates-dir`, so
-  `src/templates/solid/src/components/ui/button.tsx` writes
+- `templates/` holds the source tree; the emitted app lives under
+  `templates/solid/`. `output/` is generated and gitignored. With the default
+  glob, it mirrors each source path relative to `templates/`, so
+  `templates/solid/src/components/ui/button.tsx` writes
   `output/solid/src/components/ui/button.tsx`. Never edit `output/`.
-- `.ignore` hides `cn-4.23-nova/`, `park-ui/`, and `src/templates/` from
-  ripgrep; see `## Harness tools` before searching.
+- `context/` holds the CVA class strings used by the templates; see
+  `## Component conventions`. `context/index.json5` has shared entries and the
+  other files are per-component.
+- `.ignore` hides `cn-4.23-nova/`, `park-ui/`, and `templates/` from ripgrep;
+  see `## Harness tools` before searching.
 - `.gitmodules` declares `cn-4.23-nova` and `park-ui` as reference-only
-  submodules. They are not checked out and are not needed to build; do not run
-  `git submodule update` unless asked.
+  submodules. They are not needed to build and may be checked out locally;
+  treat them as read-only and do not run `git submodule update` unless asked.
 
 ## Harness tools
 
@@ -53,8 +56,8 @@ cannot do.
 - Read files with `read`, not `cat`, `head`, `tail`, `less`, or `wc`.
 - List and find files with `glob`, not `ls`, `find`, or `tree`.
 - Search contents with `grep`, not the shell's `grep`, `rg`, or `ag`. The
-  `.ignore` file hides `src/templates/`, so pass an explicit path when
-  searching templates.
+  `.ignore` file hides `templates/`, so pass an explicit path when searching
+  templates.
 - Change files with `edit` (targeted) or `write` (full replacement), not `sed`,
   `awk`, `perl -i`, `tee`, redirection, or heredocs.
 - Run one operation per shell call; do not chain commands or insert separators
@@ -67,14 +70,17 @@ cannot do.
 ## Commands
 
 - `cargo run` renders every template, copies every non-template file, then
-  watches `src/templates` indefinitely. It has no exit condition, so leave
-  running it to the user.
-- `cargo run -- --templates-dir DIR --templates-glob GLOB --output-dir DIR`
-  overrides the defaults. The glob is resolved from the working directory (or
-  an absolute path), and output paths are mirrored relative to the templates
-  directory. `--exclude GLOB` is repeatable and defaults to `node_modules`;
-  passing it replaces the default. Exclude patterns are matched against the
-  path relative to the templates directory and each path component.
+  watches `templates` indefinitely. It has no exit condition, so leave running
+  it to the user.
+- `cargo run -- --templates-dir DIR --templates-glob GLOB --output-dir DIR
+  --context-dir DIR` overrides the defaults. The glob is resolved from the
+  working directory (or an absolute path), and output paths are mirrored
+  relative to the glob's static base, the part before the first `*` (the
+  templates directory under the default glob). `--exclude GLOB` is repeatable
+  and defaults to `node_modules`; passing it replaces the default. Exclude
+  patterns are matched against the path relative to the templates directory and
+  each path component. `--context-dir` defaults to `context`; every `*.json5`
+  file directly inside is merged into the Tera context.
 - `RUST_LOG` controls log verbosity. The default filter is `shadmorphic=info`;
   use `RUST_LOG=shadmorphic=debug` or `RUST_LOG=shadmorphic=trace` for per-file
   and event-level detail.
@@ -83,15 +89,15 @@ cannot do.
   or lint commands.
 - `cargo fmt` and `cargo clippy` are available for style/lint checks.
 - The emitted app can be previewed from `output/solid` with Bun (`bun install`,
-  `bun dev`); the user runs it. Do not install dependencies inside
-  `src/templates/solid`, because `copy_all` mirrors every non-template file
-  into the output; `node_modules` is excluded by default.
+  `bun dev`); the user runs it. Dependencies may also be installed in
+  `templates/solid`: `node_modules` is gitignored and excluded from copying, but
+  `output/solid` still needs its own install to preview.
 
 ## Rendering behavior (`src/main.rs`, `src/output.rs`, `src/watcher.rs`)
 
-- Paths come from the CLI: `--templates-dir` defaults to `src/templates`,
-  `--templates-glob` defaults to `<templates-dir>/**/*.tsx`, and `--output-dir`
-  defaults to `output`.
+- Paths come from the CLI: `--templates-dir` defaults to `templates`,
+  `--templates-glob` defaults to `<templates-dir>/**/*.tsx`, `--output-dir`
+  defaults to `output`, and `--context-dir` defaults to `context`.
 - Only files matched by the glob become Tera templates. By default that is
   `*.tsx`; all other files are copied to output unchanged and are not rendered.
   Keep a custom glob under the templates directory, since only that directory
@@ -99,9 +105,12 @@ cannot do.
 - Tera delimiters are customized: variables use `<< … >>`, blocks use
   `<% … %>`, and comments use `<# … #>`. Avoid those literal sequences in
   emitted TSX; Tera will parse them.
-- A template's output path mirrors its path relative to `--templates-dir`, so
-  `src/templates/solid/src/components/ui/button.tsx` writes
-  `output/solid/src/components/ui/button.tsx`.
+- A template's output path mirrors its path relative to the glob's static base,
+  the part of `--templates-glob` before the first `*`. With the default glob
+  that is `--templates-dir`, so
+  `templates/solid/src/components/ui/button.tsx` writes
+  `output/solid/src/components/ui/button.tsx`. A deeper glob such as
+  `templates/solid/**/*.tsx` would write `output/src/...` instead.
 - The Tera context is built from every `*.json5` file directly inside
   `--context-dir` (default `context`). Files are discovered non-recursively,
   sorted by path, and deep-merged in that order: nested objects merge
@@ -114,6 +123,11 @@ cannot do.
   new file is skipped; if no valid files remain, the previous context is kept.
   After each render pass, top-level context keys no template references are
   reported at warn level (best-effort static analysis, once per change).
+- CVA class strings live in `context/*.json5` under `cm_<part>_cva` keys;
+  components reference them as `<< cm_<part>_cva >>`. Add the key before
+  referencing it, or rendering fails. Keys from all files share one namespace,
+  so keep names unique. `context/index.json5` holds shared entries and the
+  per-component files follow the component name.
 - At startup, every template is rendered, then every non-template file is
   copied. The watcher then listens recursively on the templates directory.
   Excluded paths are skipped during template loading, copying, and event
@@ -147,14 +161,15 @@ cannot do.
 - The goal is a showcase app for a shadcn/ui v4.23.0 "nova" port built on Ark
   UI. SolidJS only for now; the UI layer is not packaged for external
   consumption.
-- All paths below are relative to `src/templates/solid/`; `output/solid/` is
-  the generated copy.
+- All paths below are relative to `templates/solid/`; `output/solid/` is the
+  generated copy.
 - `src/app.tsx` mounts `Router` with `FileRoutes`; `src/routes/**` is the
   file-based router. `src/routes/components/button.tsx` serves
   `/components/button`; there is no index route.
 - `src/components/ui/` holds the ported components;
   `src/components/*-showcase.tsx` renders demos; `src/routes/components/*.tsx`
-  mounts a showcase. A new component normally touches all three places.
+  mounts a showcase. A new component normally touches all three places plus a
+  `context/<name>.json5` file for its class strings.
 - `#/*` maps to `src/*` via `tsconfig.json`, and `vite.config.ts` enables
   `resolve.tsconfigPaths`. Use `#/...` imports, not relative chains.
 - `vite.config.ts` holds the SolidStart v2 and Tailwind plugins
@@ -170,12 +185,12 @@ Two submodules are references, not runtime dependencies:
 - `cn-4.23-nova/` is the upstream shadcn Nova source. Use
   `packages/ui/src/components/<name>.tsx` for the public API, visual target,
   and behavior. It is React/Base UI.
-- Port shadcn's classes as literally as possible. Treat the upstream class
-  strings as the styling source of truth and keep them verbatim; change them
-  only where Solid/Ark markup or the token mappings below require it, or there
-  are variable deviations like shadcn's `background` to shadmorphic's `bg` (and
-  the `foreground` -> `fg` counterpart) and keep those deviations minimal and
-  local.
+- Port shadcn's classes as literally as possible. Put the resulting strings in
+  `context/<name>.json5` and treat the upstream class strings as the styling
+  source of truth; keep them verbatim and change them only where Solid/Ark
+  markup or the token mappings below require it, or there are variable
+  deviations like shadcn's `background` to shadmorphic's `bg` (and the
+  `foreground` -> `fg` counterpart). Keep those deviations minimal and local.
 - `park-ui/` is the Ark UI reference. Use
   `components/solid/src/components/ui/<name>.tsx` for Solid/Ark composition,
   `components/solid/src/examples/<name>/` for usage patterns, and
@@ -219,9 +234,12 @@ Do not choose silently. Present them as the structured options described in
 ### Porting checklist
 
 1. Read both references for the component.
-2. Add or update `src/templates/solid/src/components/ui/<name>.tsx`.
-   - Start from the upstream shadcn class strings and preserve them verbatim
-     where possible; adapt only the documented Solid/Ark and token mappings.
+2. Add or update `templates/solid/src/components/ui/<name>.tsx`.
+   - Add the component's class strings to `context/<name>.json5` as
+     `cm_<part>_cva` keys, starting from the upstream shadcn strings and
+     preserving them verbatim where possible; adapt only the documented
+     Solid/Ark and token mappings. Reference each key from the component as
+     `<< cm_<part>_cva >>`; do not inline the class strings in the TSX.
    - Compose Ark UI primitives and style with CVA.
    - Use `defineCvaConfig` when variants need literal inference; for
      variant-less ports, export a base-only `cva(...)`.
@@ -231,14 +249,14 @@ Do not choose silently. Present them as the structured options described in
    - Inline lucide icons as SVGs; do not add an icon dependency.
    - In hybrid components, the wrapper's `class` targets the visual part (for
      example `Control`), while atomic parts accept their own `class`.
-3. Add `src/templates/solid/src/components/<name>-showcase.tsx`.
+3. Add `templates/solid/src/components/<name>-showcase.tsx`.
    - Use `CvaShowcase` only when the component has CVA variants.
    - Otherwise render a state/props matrix.
    - For hybrid components, demonstrate both the wrapper and the parts.
-4. Add `src/templates/solid/src/routes/components/<name>.tsx` wrapping the
-   showcase in `LightDarkShowcase`.
-5. Stop after writing the component, showcase, and route. The user runs the
-   renderer and inspects `output/`.
+4. Add `templates/solid/src/routes/components/<name>.tsx` wrapping the showcase
+   in `LightDarkShowcase`.
+5. Stop after writing the component, its context keys, showcase, and route. The
+   user runs the renderer and inspects `output/`.
 
 ### React/Base UI to Solid/Ark mappings
 
@@ -260,6 +278,10 @@ Do not choose silently. Present them as the structured options described in
   variant literal types survive; derive prop types with `VariantProps` and
   `ComponentProps<typeof ark.…>`. Variant-less components export a base-only
   `cva` instead.
+- Keep CVA class strings in `context/<name>.json5` as `cm_<part>_cva` keys and
+  reference them from the component (for example `cva("<< cm_input_cva >>")`).
+  Do not inline the strings in the TSX. Keys from all context files merge into
+  one namespace, so keep them unique.
 - Name class helpers `<part>Variants` (for example `buttonVariants` and
   `checkboxControlVariants`), and export the config as `<name>Cva` when a
   showcase needs it (for example `buttonCva`).
@@ -280,7 +302,7 @@ Do not choose silently. Present them as the structured options described in
 ## Styling
 
 - Tailwind v4 CSS-first config: there is no `tailwind.config.*`. Tokens live in
-  `src/templates/solid/src/app.css`; dark mode is the custom `.dark` variant.
+  `templates/solid/src/app.css`; dark mode is the custom `.dark` variant.
 - Prefer semantic utilities such as `bg-bg`, `text-fg`, `bg-primary`,
   `text-primary-fg`, `border-border`, and `bg-muted`. Raw Tailwind palette
   colors bypass the gruvbox theme.
@@ -288,7 +310,7 @@ Do not choose silently. Present them as the structured options described in
   exists but `--color-background` does not, so `bg-background` is not valid;
   `info`, `success`, `warning`, and `error` also have CSS vars but no utility
   mappings yet. Add the mapping in `app.css` before using a new token.
-- Emitted TSX follows `src/templates/solid/.prettierrc`: no semicolons, double
+- Emitted TSX follows `templates/solid/.prettierrc`: no semicolons, double
   quotes, 2 spaces, 80 columns, LF, and `trailingComma: "es5"`.
   `prettier-plugin-tailwindcss` sorts classes using `app.css`; its
   `tailwindFunctions` list is `cn` and `cva`, so classes inside `cm(...)` are
