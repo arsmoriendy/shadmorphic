@@ -187,6 +187,19 @@ impl ContextFiles {
         Ok(())
     }
 
+    fn keys(&self) -> BTreeSet<&str> {
+        self.values
+            .values()
+            .flat_map(|value| {
+                value
+                    .as_object()
+                    .expect("context files are validated as objects")
+                    .keys()
+                    .map(String::as_str)
+            })
+            .collect()
+    }
+
     fn dir(&self) -> &Path {
         &self.dir
     }
@@ -311,10 +324,12 @@ fn main() -> Result<()> {
     debug!("loaded {} templates", tera.get_template_names().count());
 
     let mut ctx = contexts.context()?;
+    let mut unused = BTreeSet::new();
 
     info!("rendering {} templates", tera.get_template_names().count());
     output::render_all(&tera, &ctx, &cli.output_dir)?;
     output::copy_all(&tera, &templates, &cli.output_dir)?;
+    report_unused_context(&tera, &contexts, &mut unused);
     info!("ready; watching for changes");
 
     loop {
@@ -326,6 +341,7 @@ fn main() -> Result<()> {
         if !context_events.is_empty() {
             if let Some(new_ctx) = reload_context(&mut contexts, &tera, &cli.output_dir)? {
                 ctx = new_ctx;
+                report_unused_context(&tera, &contexts, &mut unused);
             }
         }
 
@@ -340,6 +356,7 @@ fn main() -> Result<()> {
         }
 
         output::apply_events(&mut tera, &ctx, &templates, &cli.output_dir, batch)?;
+        report_unused_context(&tera, &contexts, &mut unused);
     }
 }
 
@@ -372,6 +389,54 @@ fn reload_context(
     output::render_all(tera, &ctx, output_dir)?;
 
     Ok(Some(ctx))
+}
+
+fn unused_context_keys(tera: &Tera, contexts: &ContextFiles) -> Result<BTreeSet<String>> {
+    let mut used = BTreeSet::new();
+
+    for name in tera.get_template_names() {
+        used.extend(
+            tera.get_template_variables(name)?
+                .into_iter()
+                .map(str::to_owned),
+        );
+    }
+
+    Ok(contexts
+        .keys()
+        .into_iter()
+        .filter(|key| !used.contains(*key))
+        .map(str::to_owned)
+        .collect())
+}
+
+fn report_unused_context(tera: &Tera, contexts: &ContextFiles, last: &mut BTreeSet<String>) {
+    let unused = match unused_context_keys(tera, contexts) {
+        Ok(unused) => unused,
+        Err(err) => {
+            warn!("failed to analyze template variables: {err:#}");
+            return;
+        }
+    };
+
+    if unused == *last {
+        return;
+    }
+
+    if unused.is_empty() {
+        debug!("all context entries are used by templates");
+    } else {
+        warn!(
+            "unused context entries: {}",
+            unused
+                .iter()
+                .map(String::as_str)
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
+    }
+
+    *last = unused;
 }
 
 fn init_logging() {

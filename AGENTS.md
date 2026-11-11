@@ -65,6 +65,8 @@
   removed `.json5` files trigger a rescan and re-render every template. An
   invalid changed file logs a warning and keeps its last good value; an invalid
   new file is skipped; if no valid files remain, the previous context is kept.
+  After each render pass, top-level context keys no template references are
+  reported at warn level (best-effort static analysis, once per change).
 - At startup, every template is rendered, then every non-template file is
   copied. The watcher then listens recursively on the templates directory.
   Excluded paths are skipped during template loading, copying, and event
