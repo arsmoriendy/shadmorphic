@@ -52,6 +52,7 @@ export function Button(props: ButtonProps) {
 
   return (
     <button
+      data-slot="button"
       class={cm(
         buttonVariants({
           morph: lprops.morph,
