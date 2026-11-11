@@ -62,9 +62,7 @@ export function CvaShowcase<T>({
                     <div class="flex gap-2">
                       <For each={Object.keys(variants[vk])}>
                         {(vv) => (
-                          <div
-                            class="inline-flex flex-col items-center gap-1.5"
-                          >
+                          <div class="inline-flex flex-col items-center gap-1.5">
                             {component({
                               [vk]: vv,
                               /// @ts-ignore
