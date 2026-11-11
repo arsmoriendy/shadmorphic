@@ -42,11 +42,11 @@ export default function ButtonGroupShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Vertical</h2>
         <ButtonGroup orientation="vertical">
-          <Button scheme="outline">Follow</Button>
+          <Button scheme="secondary">Follow</Button>
           <ButtonGroupSeparator orientation="horizontal" />
-          <Button scheme="outline">Mute</Button>
+          <Button scheme="secondary">Mute</Button>
           <ButtonGroupSeparator orientation="horizontal" />
-          <Button scheme="outline">Block</Button>
+          <Button scheme="secondary">Block</Button>
         </ButtonGroup>
       </section>
 
@@ -76,7 +76,7 @@ export default function ButtonGroupShowcase() {
         <h2 class="text-sm font-medium">With input</h2>
         <ButtonGroup class="max-w-sm">
           <Input placeholder="Search..." />
-          <Button scheme="outline" size="icon-sm" aria-label="Search">
+          <Button scheme="outline" size="icon" aria-label="Search">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -96,11 +96,11 @@ export default function ButtonGroupShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">With separator</h2>
         <ButtonGroup>
-          <Button scheme="outline">Cut</Button>
+          <Button scheme="secondary">Cut</Button>
           <ButtonGroupSeparator />
-          <Button scheme="outline">Copy</Button>
+          <Button scheme="secondary">Copy</Button>
           <ButtonGroupSeparator />
-          <Button scheme="outline">Paste</Button>
+          <Button scheme="secondary">Paste</Button>
         </ButtonGroup>
       </section>
 
