@@ -3,13 +3,14 @@ mod prelude;
 mod utils;
 mod watcher;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
+use std::ffi::OsStr;
 use std::sync::mpsc;
 
 use anyhow::Context as _;
 use clap::Parser;
 use globset::GlobBuilder;
-use notify::{EventKind, RecursiveMode, Watcher, recommended_watcher};
+use notify::{RecursiveMode, Watcher, recommended_watcher};
 use prelude::*;
 use watcher::WatchEvent;
 
@@ -30,15 +31,10 @@ struct Cli {
     #[arg(long, value_name = "DIR", default_value = "output", short = 'o')]
     output_dir: PathBuf,
 
-    /// JSON5 file providing the Tera render context. Repeat to merge files;
-    /// later files override earlier ones.
-    #[arg(
-        long,
-        value_name = "FILE",
-        default_value = "context.json5",
-        short = 'c'
-    )]
-    context_file: Vec<PathBuf>,
+    /// Directory containing JSON5 context files. Every `*.json5` file directly
+    /// inside is deep-merged in filename order.
+    #[arg(long, value_name = "DIR", default_value = "context", short = 'c')]
+    context_dir: PathBuf,
 
     /// Glob patterns to exclude from templates and mirrored files, relative to
     /// the templates directory. Repeat to exclude more than one. Defaults to
@@ -97,44 +93,36 @@ impl Exclude {
     }
 }
 
-struct ContextSource {
-    path: PathBuf,
-    value: serde_json::Value,
-}
-
 struct ContextFiles {
-    sources: Vec<ContextSource>,
+    dir: PathBuf,
+    values: BTreeMap<PathBuf, serde_json::Value>,
 }
 
 impl ContextFiles {
-    fn load(paths: &[PathBuf]) -> Result<Self> {
-        let mut sources: Vec<ContextSource> = Vec::with_capacity(paths.len());
+    fn load(dir: &Path) -> Result<Self> {
+        let dir = fs::canonicalize(dir)
+            .with_context(|| format!("failed to resolve context directory {}", dir.display()))?;
+        let paths = discover_context_files(&dir)?;
+
+        if paths.is_empty() {
+            anyhow::bail!("no .json5 context files found in {}", dir.display());
+        }
+
+        let mut values = BTreeMap::new();
 
         for path in paths {
-            let path = fs::canonicalize(path)
-                .with_context(|| format!("failed to resolve context file {}", path.display()))?;
-
-            if sources.iter().any(|source| source.path == path) {
-                trace!("skip duplicate context file {}", path.display());
-                continue;
-            }
-
             let value = load_context_value(&path)?;
-            sources.push(ContextSource { path, value });
+            values.insert(path, value);
         }
 
-        if sources.is_empty() {
-            anyhow::bail!("at least one context file is required");
-        }
-
-        Ok(Self { sources })
+        Ok(Self { dir, values })
     }
 
     fn context(&self) -> Result<Context> {
         let mut merged = serde_json::Map::new();
 
-        for source in &self.sources {
-            let serde_json::Value::Object(map) = source.value.clone() else {
+        for (path, value) in &self.values {
+            let serde_json::Value::Object(map) = value.clone() else {
                 unreachable!("context files are validated as objects");
             };
 
@@ -143,7 +131,7 @@ impl ContextFiles {
                     Some(existing) => {
                         trace!(
                             "context key {key} from {} overrides earlier value",
-                            source.path.display()
+                            path.display()
                         );
                         merge_value(existing, value);
                     }
@@ -157,28 +145,74 @@ impl ContextFiles {
         debug!(
             "merged context with {} top-level keys from {} file(s)",
             merged.len(),
-            self.sources.len()
+            self.values.len()
         );
 
         Context::from_serialize(&serde_json::Value::Object(merged))
             .context("failed to build Tera context from merged files")
     }
 
-    fn watch_dirs(&self) -> Vec<PathBuf> {
-        let mut dirs = BTreeSet::new();
+    fn refresh(&mut self) -> Result<()> {
+        let paths = discover_context_files(&self.dir)?;
+        let present = paths.iter().cloned().collect::<BTreeSet<_>>();
 
-        for source in &self.sources {
-            if let Some(parent) = source.path.parent() {
-                dirs.insert(parent.to_path_buf());
+        for path in self
+            .values
+            .keys()
+            .filter(|path| !present.contains(*path))
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            info!("context file {} was removed", path.display());
+        }
+
+        self.values.retain(|path, _| present.contains(path));
+
+        for path in paths {
+            match load_context_value(&path) {
+                Ok(value) => {
+                    self.values.insert(path, value);
+                }
+                Err(err) if self.values.contains_key(&path) => warn!(
+                    "failed to reload context file {}; keeping last good value: {err:#}",
+                    path.display()
+                ),
+                Err(err) => warn!(
+                    "failed to load context file {}; skipping: {err:#}",
+                    path.display()
+                ),
             }
         }
 
-        dirs.into_iter().collect()
+        Ok(())
     }
 
-    fn contains(&self, path: &Path) -> bool {
-        self.sources.iter().any(|source| source.path == path)
+    fn dir(&self) -> &Path {
+        &self.dir
     }
+
+    fn is_context_event(&self, path: &Path) -> bool {
+        path.parent() == Some(self.dir.as_path()) && path.extension() == Some(OsStr::new("json5"))
+    }
+}
+
+fn discover_context_files(dir: &Path) -> Result<Vec<PathBuf>> {
+    let mut paths = fs::read_dir(dir)
+        .with_context(|| format!("failed to read context directory {}", dir.display()))?
+        .collect::<io::Result<Vec<_>>>()?
+        .into_iter()
+        .map(|entry| entry.path())
+        .filter(|path| path.is_file() && path.extension() == Some(OsStr::new("json5")))
+        .collect::<Vec<_>>();
+
+    paths.sort();
+    trace!(
+        "discovered {} context file(s) in {}",
+        paths.len(),
+        dir.display()
+    );
+
+    Ok(paths)
 }
 
 fn merge_value(target: &mut serde_json::Value, source: serde_json::Value) {
@@ -242,7 +276,7 @@ fn main() -> Result<()> {
         glob: cli.templates_glob(),
         exclude: Exclude::new(&cli.exclude)?,
     };
-    let mut contexts = ContextFiles::load(&cli.context_file)?;
+    let mut contexts = ContextFiles::load(&cli.context_dir)?;
     let (tx, rx) = mpsc::channel();
 
     info!("starting shadmorphic templater");
@@ -253,13 +287,9 @@ fn main() -> Result<()> {
     );
     info!("output: {}", cli.output_dir.display());
     info!(
-        "context: {}",
-        contexts
-            .sources
-            .iter()
-            .map(|source| source.path.display().to_string())
-            .collect::<Vec<_>>()
-            .join(", ")
+        "context: {} ({} file(s))",
+        contexts.dir().display(),
+        contexts.values.len()
     );
     info!("exclude: {}", cli.exclude.join(", "));
     debug!("absolute templates dir: {}", templates.dir.display());
@@ -270,13 +300,11 @@ fn main() -> Result<()> {
     trace!("watching {} recursively", templates.dir.display());
     watcher.watch(&templates.dir, RecursiveMode::Recursive)?;
 
-    // Watch the parent directories rather than the files so atomic saves (which
-    // replace the file) still produce events.
+    // Watch the directory rather than individual files so atomic saves (which
+    // replace files) and added/removed context files still produce events.
     let mut context_watcher = recommended_watcher(watcher::NotifyHandler::new(tx))?;
-    for dir in contexts.watch_dirs() {
-        trace!("watching {} for context changes", dir.display());
-        context_watcher.watch(&dir, RecursiveMode::NonRecursive)?;
-    }
+    trace!("watching {} for context changes", contexts.dir().display());
+    context_watcher.watch(contexts.dir(), RecursiveMode::NonRecursive)?;
 
     let mut tera = new_tera()?;
     load_templates(&mut tera, &templates)?;
@@ -296,9 +324,7 @@ fn main() -> Result<()> {
         let (context_events, batch) = split_context_events(batch, &contexts);
 
         if !context_events.is_empty() {
-            if let Some(new_ctx) =
-                reload_context(&mut contexts, &tera, &cli.output_dir, &context_events)?
-            {
+            if let Some(new_ctx) = reload_context(&mut contexts, &tera, &cli.output_dir)? {
                 ctx = new_ctx;
             }
         }
@@ -323,53 +349,21 @@ fn split_context_events(
 ) -> (Vec<WatchEvent>, Vec<WatchEvent>) {
     batch
         .into_iter()
-        .partition(|(_, path)| contexts.contains(path))
+        .partition(|(_, path)| contexts.is_context_event(path))
 }
 
 fn reload_context(
     contexts: &mut ContextFiles,
     tera: &Tera,
     output_dir: &Path,
-    events: &[WatchEvent],
 ) -> Result<Option<Context>> {
-    let mut updated = false;
+    contexts.refresh()?;
 
-    for source in &mut contexts.sources {
-        let path_events = events
-            .iter()
-            .filter(|(_, path)| path == &source.path)
-            .collect::<Vec<_>>();
-
-        if path_events.is_empty() {
-            continue;
-        }
-
-        let modified = path_events
-            .iter()
-            .any(|(kind, _)| matches!(kind, EventKind::Create(_) | EventKind::Modify(_)));
-
-        if !modified {
-            warn!(
-                "context file {} was removed; keeping last good value",
-                source.path.display()
-            );
-            continue;
-        }
-
-        match load_context_value(&source.path) {
-            Ok(value) => {
-                source.value = value;
-                updated = true;
-                info!("reloaded context file {}", source.path.display());
-            }
-            Err(err) => warn!(
-                "failed to reload context file {}; keeping last good value: {err:#}",
-                source.path.display()
-            ),
-        }
-    }
-
-    if !updated {
+    if contexts.values.is_empty() {
+        warn!(
+            "no .json5 context files in {}; keeping previous context",
+            contexts.dir().display()
+        );
         return Ok(None);
     }
 

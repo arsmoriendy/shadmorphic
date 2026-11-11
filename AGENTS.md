@@ -55,16 +55,16 @@
 - A template's output path mirrors its path relative to `--templates-dir`, so
   `src/templates/solid/src/components/ui/button.tsx` writes
   `output/solid/src/components/ui/button.tsx`.
-- The Tera context is built from one or more JSON5 objects passed with
-  `--context-file` (default `context.json5`, repeatable). Paths are
-  canonicalized and deduplicated, then deep-merged in command-line order:
-  nested objects merge recursively, while later files replace scalars and
-  arrays. The merged top-level keys become template variables via
-  `Context::from_serialize`; templates referencing an unknown variable fail, so
-  add values to a context file first. The parent directory of every file is
-  watched non-recursively, so a change or creation re-reads that file and
-  re-renders every template. An invalid file logs a warning and keeps its last
-  good value; a removed file also keeps its last good value.
+- The Tera context is built from every `*.json5` file directly inside
+  `--context-dir` (default `context`). Files are discovered non-recursively,
+  sorted by path, and deep-merged in that order: nested objects merge
+  recursively, while later files replace scalars and arrays. The merged
+  top-level keys become template variables via `Context::from_serialize`;
+  templates referencing an unknown variable fail, so add values to a context
+  file first. The directory is watched non-recursively; added, changed, or
+  removed `.json5` files trigger a rescan and re-render every template. An
+  invalid changed file logs a warning and keeps its last good value; an invalid
+  new file is skipped; if no valid files remain, the previous context is kept.
 - At startup, every template is rendered, then every non-template file is
   copied. The watcher then listens recursively on the templates directory.
   Excluded paths are skipped during template loading, copying, and event
