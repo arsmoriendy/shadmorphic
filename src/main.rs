@@ -3,6 +3,7 @@ mod prelude;
 mod utils;
 mod watcher;
 
+use std::collections::BTreeSet;
 use std::sync::mpsc;
 
 use anyhow::Context as _;
@@ -29,9 +30,10 @@ struct Cli {
     #[arg(long, value_name = "DIR", default_value = "output")]
     output_dir: PathBuf,
 
-    /// JSON file providing the Tera render context.
+    /// JSON5 file providing the Tera render context. Repeat to merge files;
+    /// later files override earlier ones.
     #[arg(long, value_name = "FILE", default_value = "context.json5")]
-    context_file: PathBuf,
+    context_file: Vec<PathBuf>,
 
     /// Glob patterns to exclude from templates and mirrored files, relative to
     /// the templates directory. Repeat to exclude more than one. Defaults to
@@ -90,6 +92,106 @@ impl Exclude {
     }
 }
 
+struct ContextSource {
+    path: PathBuf,
+    value: serde_json::Value,
+}
+
+struct ContextFiles {
+    sources: Vec<ContextSource>,
+}
+
+impl ContextFiles {
+    fn load(paths: &[PathBuf]) -> Result<Self> {
+        let mut sources: Vec<ContextSource> = Vec::with_capacity(paths.len());
+
+        for path in paths {
+            let path = fs::canonicalize(path)
+                .with_context(|| format!("failed to resolve context file {}", path.display()))?;
+
+            if sources.iter().any(|source| source.path == path) {
+                trace!("skip duplicate context file {}", path.display());
+                continue;
+            }
+
+            let value = load_context_value(&path)?;
+            sources.push(ContextSource { path, value });
+        }
+
+        if sources.is_empty() {
+            anyhow::bail!("at least one context file is required");
+        }
+
+        Ok(Self { sources })
+    }
+
+    fn context(&self) -> Result<Context> {
+        let mut merged = serde_json::Map::new();
+
+        for source in &self.sources {
+            let serde_json::Value::Object(map) = source.value.clone() else {
+                unreachable!("context files are validated as objects");
+            };
+
+            for (key, value) in map {
+                match merged.get_mut(&key) {
+                    Some(existing) => {
+                        trace!(
+                            "context key {key} from {} overrides earlier value",
+                            source.path.display()
+                        );
+                        merge_value(existing, value);
+                    }
+                    None => {
+                        merged.insert(key, value);
+                    }
+                }
+            }
+        }
+
+        debug!(
+            "merged context with {} top-level keys from {} file(s)",
+            merged.len(),
+            self.sources.len()
+        );
+
+        Context::from_serialize(&serde_json::Value::Object(merged))
+            .context("failed to build Tera context from merged files")
+    }
+
+    fn watch_dirs(&self) -> Vec<PathBuf> {
+        let mut dirs = BTreeSet::new();
+
+        for source in &self.sources {
+            if let Some(parent) = source.path.parent() {
+                dirs.insert(parent.to_path_buf());
+            }
+        }
+
+        dirs.into_iter().collect()
+    }
+
+    fn contains(&self, path: &Path) -> bool {
+        self.sources.iter().any(|source| source.path == path)
+    }
+}
+
+fn merge_value(target: &mut serde_json::Value, source: serde_json::Value) {
+    match (target, source) {
+        (serde_json::Value::Object(target), serde_json::Value::Object(source)) => {
+            for (key, value) in source {
+                match target.get_mut(&key) {
+                    Some(existing) => merge_value(existing, value),
+                    None => {
+                        target.insert(key, value);
+                    }
+                }
+            }
+        }
+        (target, source) => *target = source,
+    }
+}
+
 fn new_tera() -> Result<Tera> {
     let mut tera = Tera::default();
 
@@ -135,12 +237,7 @@ fn main() -> Result<()> {
         glob: cli.templates_glob(),
         exclude: Exclude::new(&cli.exclude)?,
     };
-    let context_path = fs::canonicalize(&cli.context_file).with_context(|| {
-        format!(
-            "failed to resolve context file {}",
-            cli.context_file.display()
-        )
-    })?;
+    let mut contexts = ContextFiles::load(&cli.context_file)?;
     let (tx, rx) = mpsc::channel();
 
     info!("starting shadmorphic templater");
@@ -150,7 +247,15 @@ fn main() -> Result<()> {
         templates.glob
     );
     info!("output: {}", cli.output_dir.display());
-    info!("context: {}", context_path.display());
+    info!(
+        "context: {}",
+        contexts
+            .sources
+            .iter()
+            .map(|source| source.path.display().to_string())
+            .collect::<Vec<_>>()
+            .join(", ")
+    );
     info!("exclude: {}", cli.exclude.join(", "));
     debug!("absolute templates dir: {}", templates.dir.display());
 
@@ -160,18 +265,19 @@ fn main() -> Result<()> {
     trace!("watching {} recursively", templates.dir.display());
     watcher.watch(&templates.dir, RecursiveMode::Recursive)?;
 
-    // Watch the parent directory rather than the file so atomic saves (which
+    // Watch the parent directories rather than the files so atomic saves (which
     // replace the file) still produce events.
-    let context_dir = context_path.parent().unwrap_or_else(|| Path::new("."));
     let mut context_watcher = recommended_watcher(watcher::NotifyHandler::new(tx))?;
-    trace!("watching {} for context changes", context_dir.display());
-    context_watcher.watch(context_dir, RecursiveMode::NonRecursive)?;
+    for dir in contexts.watch_dirs() {
+        trace!("watching {} for context changes", dir.display());
+        context_watcher.watch(&dir, RecursiveMode::NonRecursive)?;
+    }
 
     let mut tera = new_tera()?;
     load_templates(&mut tera, &templates)?;
     debug!("loaded {} templates", tera.get_template_names().count());
 
-    let mut ctx = load_context(&context_path)?;
+    let mut ctx = contexts.context()?;
 
     info!("rendering {} templates", tera.get_template_names().count());
     output::render_all(&tera, &ctx, &cli.output_dir)?;
@@ -182,16 +288,14 @@ fn main() -> Result<()> {
         let batch = watcher::recv_batch(&rx)?;
         trace!("received batch of {} events", batch.len());
 
-        let (context_events, batch) = split_context_events(batch, &context_path);
+        let (context_events, batch) = split_context_events(batch, &contexts);
 
         if !context_events.is_empty() {
-            reload_context(
-                &mut ctx,
-                &tera,
-                &context_path,
-                &cli.output_dir,
-                &context_events,
-            )?;
+            if let Some(new_ctx) =
+                reload_context(&mut contexts, &tera, &cli.output_dir, &context_events)?
+            {
+                ctx = new_ctx;
+            }
         }
 
         // The context watch also reports unrelated files in its directory.
@@ -210,43 +314,65 @@ fn main() -> Result<()> {
 
 fn split_context_events(
     batch: Vec<WatchEvent>,
-    context_path: &Path,
+    contexts: &ContextFiles,
 ) -> (Vec<WatchEvent>, Vec<WatchEvent>) {
     batch
         .into_iter()
-        .partition(|(_, path)| path.as_path() == context_path)
+        .partition(|(_, path)| contexts.contains(path))
 }
 
 fn reload_context(
-    ctx: &mut Context,
+    contexts: &mut ContextFiles,
     tera: &Tera,
-    context_path: &Path,
     output_dir: &Path,
     events: &[WatchEvent],
-) -> Result<()> {
-    let changed = events
-        .iter()
-        .any(|(kind, _)| matches!(kind, EventKind::Create(_) | EventKind::Modify(_)));
+) -> Result<Option<Context>> {
+    let mut updated = false;
 
-    if !changed {
-        warn!(
-            "context file {} was removed; keeping previous context",
-            context_path.display()
-        );
-        return Ok(());
+    for source in &mut contexts.sources {
+        let path_events = events
+            .iter()
+            .filter(|(_, path)| path == &source.path)
+            .collect::<Vec<_>>();
+
+        if path_events.is_empty() {
+            continue;
+        }
+
+        let modified = path_events
+            .iter()
+            .any(|(kind, _)| matches!(kind, EventKind::Create(_) | EventKind::Modify(_)));
+
+        if !modified {
+            warn!(
+                "context file {} was removed; keeping last good value",
+                source.path.display()
+            );
+            continue;
+        }
+
+        match load_context_value(&source.path) {
+            Ok(value) => {
+                source.value = value;
+                updated = true;
+                info!("reloaded context file {}", source.path.display());
+            }
+            Err(err) => warn!(
+                "failed to reload context file {}; keeping last good value: {err:#}",
+                source.path.display()
+            ),
+        }
     }
 
-    match load_context(context_path) {
-        Ok(new_ctx) => {
-            *ctx = new_ctx;
-            info!("context changed; re-rendering all templates");
-            output::render_all(tera, ctx, output_dir)
-        }
-        Err(err) => {
-            warn!("failed to reload context; keeping previous context: {err:#}");
-            Ok(())
-        }
+    if !updated {
+        return Ok(None);
     }
+
+    let ctx = contexts.context()?;
+    info!("context changed; re-rendering all templates");
+    output::render_all(tera, &ctx, output_dir)?;
+
+    Ok(Some(ctx))
 }
 
 fn init_logging() {
@@ -255,7 +381,7 @@ fn init_logging() {
         .init();
 }
 
-fn load_context(path: &Path) -> Result<Context> {
+fn load_context_value(path: &Path) -> Result<serde_json::Value> {
     trace!("reading context from {}", path.display());
 
     let contents = fs::read_to_string(path)
@@ -263,19 +389,20 @@ fn load_context(path: &Path) -> Result<Context> {
     let value: serde_json::Value = json5::from_str(&contents)
         .with_context(|| format!("failed to parse context file {}", path.display()))?;
 
-    if !value.is_object() {
+    let serde_json::Value::Object(map) = &value else {
         anyhow::bail!("context file {} must contain a JSON object", path.display());
-    }
+    };
 
-    if let Some(map) = value.as_object() {
-        let keys = map
-            .keys()
-            .map(String::as_str)
-            .collect::<Vec<_>>()
-            .join(", ");
-        debug!("loaded context with {} top-level keys ({keys})", map.len());
-    }
+    let keys = map
+        .keys()
+        .map(String::as_str)
+        .collect::<Vec<_>>()
+        .join(", ");
+    debug!(
+        "loaded context file {} with {} top-level keys ({keys})",
+        path.display(),
+        map.len()
+    );
 
-    Context::from_serialize(&value)
-        .with_context(|| format!("failed to load context file {}", path.display()))
+    Ok(value)
 }
