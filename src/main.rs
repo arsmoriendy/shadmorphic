@@ -17,28 +17,33 @@ use watcher::WatchEvent;
 #[command(version, about = "Render and watch shadmorphic templates")]
 struct Cli {
     /// Directory containing the source templates.
-    #[arg(long, value_name = "DIR", default_value = "templates")]
+    #[arg(long, value_name = "DIR", default_value = "templates", short = 'd')]
     templates_dir: PathBuf,
 
     /// Glob selecting templates, relative to the working directory or absolute.
     /// Defaults to `<templates-dir>/**/*.tsx` and must stay under the templates
     /// directory.
-    #[arg(long, value_name = "GLOB")]
+    #[arg(long, value_name = "GLOB", short = 'g')]
     templates_glob: Option<String>,
 
     /// Directory rendered templates and mirrored files are written to.
-    #[arg(long, value_name = "DIR", default_value = "output")]
+    #[arg(long, value_name = "DIR", default_value = "output", short = 'o')]
     output_dir: PathBuf,
 
     /// JSON5 file providing the Tera render context. Repeat to merge files;
     /// later files override earlier ones.
-    #[arg(long, value_name = "FILE", default_value = "context.json5")]
+    #[arg(
+        long,
+        value_name = "FILE",
+        default_value = "context.json5",
+        short = 'c'
+    )]
     context_file: Vec<PathBuf>,
 
     /// Glob patterns to exclude from templates and mirrored files, relative to
     /// the templates directory. Repeat to exclude more than one. Defaults to
     /// `node_modules`.
-    #[arg(long, value_name = "GLOB", default_value = "node_modules")]
+    #[arg(long, value_name = "GLOB", default_value = "node_modules", short = 'e')]
     exclude: Vec<String>,
 }
 
