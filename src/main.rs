@@ -30,7 +30,7 @@ struct Cli {
     output_dir: PathBuf,
 
     /// JSON file providing the Tera render context.
-    #[arg(long, value_name = "FILE", default_value = "context.json")]
+    #[arg(long, value_name = "FILE", default_value = "context.json5")]
     context_file: PathBuf,
 
     /// Glob patterns to exclude from templates and mirrored files, relative to
@@ -260,7 +260,7 @@ fn load_context(path: &Path) -> Result<Context> {
 
     let contents = fs::read_to_string(path)
         .with_context(|| format!("failed to read context file {}", path.display()))?;
-    let value: serde_json::Value = serde_json::from_str(&contents)
+    let value: serde_json::Value = json5::from_str(&contents)
         .with_context(|| format!("failed to parse context file {}", path.display()))?;
 
     if !value.is_object() {
