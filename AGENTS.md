@@ -1,5 +1,33 @@
 # AGENTS.md
 
+## Agent conventions
+
+Repo-independent working rules; where they conflict with a rule below, the
+project-specific rule wins.
+
+- **Decisions:** when choosing between known alternatives, present structured
+  options — a concrete label and a one-line description each, recommended first
+  — rather than an open-ended question. Keep open-ended questions for
+  clarifying what to build.
+- **Running things:** the user runs the app, renderer, linter, and builds; do
+  not start them unless asked (see `## Commands`). Install dependencies in one
+  checkout only, never in a worktree; if they look missing there, ask.
+- **Formatting:** run the project formatter after structural edits (moving,
+  splitting, or renaming code) so diffs stay clean.
+- **Git:** commits are the user's call. Read-only git (`status`, `diff`, `log`)
+  is fine; never run `git add`, `commit`, `stash`, `reset`, or a file-changing
+  `checkout`. Instead suggest one atomic conventional commit message with a
+  subject of at most 50 characters, using `doc` (not `docs`) as the type. Give
+  at most one suggestion per response.
+- **Change discipline:** prefer small additive diffs and propose legacy cleanup
+  separately. Reuse existing helpers and types instead of near-duplicates. Hoist
+  inline handlers and nested helpers into named declarations before the
+  `return`, and prefer a few small files over one large one.
+- **Keeping this file current:** when a durable, non-obvious convention,
+  command, gotcha, or user correction applies across projects, say so and
+  propose a concise addition here, pruning anything stale. Skip task-specific
+  trivia.
+
 ## Repo state
 
 - The `tera` branch is a Rust/Tera template renderer. It replaced the old
@@ -12,10 +40,29 @@
   `src/templates/solid/src/components/ui/button.tsx` writes
   `output/solid/src/components/ui/button.tsx`. Never edit `output/`.
 - `.ignore` hides `cn-4.23-nova/`, `park-ui/`, and `src/templates/` from
-  ripgrep. Search templates with an explicit path when using `grep`.
+  ripgrep; see `## Harness tools` before searching.
 - `.gitmodules` declares `cn-4.23-nova` and `park-ui` as reference-only
   submodules. They are not checked out and are not needed to build; do not run
   `git submodule update` unless asked.
+
+## Harness tools
+
+Use the dedicated file tools for repository work; keep the shell for what they
+cannot do.
+
+- Read files with `read`, not `cat`, `head`, `tail`, `less`, or `wc`.
+- List and find files with `glob`, not `ls`, `find`, or `tree`.
+- Search contents with `grep`, not the shell's `grep`, `rg`, or `ag`. The
+  `.ignore` file hides `src/templates/`, so pass an explicit path when
+  searching templates.
+- Change files with `edit` (targeted) or `write` (full replacement), not `sed`,
+  `awk`, `perl -i`, `tee`, redirection, or heredocs.
+- Run one operation per shell call; do not chain commands or insert separators
+  such as `echo "====";` or `printf '---'`.
+- Use the shell only for the toolchain commands in `## Commands`, read-only
+  version control inspection, and package/preview commands the user asked for.
+  Prefer the project's documented commands over guessing. If no file tool covers
+  a case, say so rather than substituting a shell equivalent.
 
 ## Commands
 
@@ -151,7 +198,8 @@ cons:
 3. hybrid: a callable wrapper plus exported parts; flexible, but a larger API
    and more maintenance.
 
-Do not choose silently. Record the decision here.
+Do not choose silently. Present them as the structured options described in
+`## Agent conventions`, and record the decision here.
 
 | Component   | Convention     | API surface                                                                                                                                                    |
 | ----------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -228,8 +276,6 @@ Do not choose silently. Record the decision here.
 - Inline lucide icons as SVGs; do not add an icon dependency.
 - In hybrid components, the wrapper's `class` targets the visual part (for
   example `Control`), while atomic parts accept their own `class`.
-- After changing templates, stop; the user runs the renderer and inspects
-  `output/`.
 
 ## Styling
 
@@ -247,3 +293,36 @@ Do not choose silently. Record the decision here.
   `prettier-plugin-tailwindcss` sorts classes using `app.css`; its
   `tailwindFunctions` list is `cn` and `cva`, so classes inside `cm(...)` are
   not sorted automatically.
+
+## Self-learning
+
+Harvest hard-won workflows into reusable Agent Skills (a `SKILL.md` at the root
+of a named skill directory, project- or user-scoped). Do it when the moment
+arises, then tell the user the path and what it captured.
+
+- **Recognize the moment:** a task that only worked after several attempts; a
+  project fact discovered along the way (where credentials and env vars live, a
+  required order, a non-obvious command); a recurring operational workflow
+  (deploy, database access, migrations, live verification); or an explicit
+  "remember this".
+- **Skill, note, or skip:** a multi-step reusable procedure becomes a skill; a
+  single fact or one-line correction belongs in a lightweight note; anything
+  unlikely to recur is skipped.
+- **Promotion rule:** write a skill only when all three hold — a passing check
+  verified the path (record it), a named failure pattern it avoids, and at least
+  one ruled-out dead-end with the reason. Otherwise leave a tentative note
+  marked unverified, and say the path is not promotable.
+- **Procedure:** apply the promotion rule; choose project scope unless the path
+  generalizes, and pick a specific name; dedupe against existing skills and
+  notes, updating rather than duplicating; distill the golden path (commands,
+  paths, required order, and the dead-ends) while the conversation is fresh;
+  write it; report the path. Confine the write to the skills directory — no
+  project edits, builds, or resuming the original task.
+- **Gotchas:** never write secret values — record only where they live (env var
+  name, selector function, MCP tool, vault entry). `name` must equal the
+  directory name and use lowercase `a-z`/`0-9`/hyphens with no leading,
+  trailing, or doubled hyphen. Capture procedures, not one-off answers, and
+  keep the failures alongside the win. Keep `SKILL.md` under ~500 lines and
+  push detail into `references/` or `assets/`.
+- Read the installed `self-learning` skill's `references/skill-authoring.md` and
+  `assets/SKILL.template.md` before writing a new skill.
