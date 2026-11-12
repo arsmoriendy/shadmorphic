@@ -20,6 +20,19 @@ const longContent =
 export default function TooltipShowcase() {
   return (
     <div class="flex flex-col gap-8">
+      <section>
+        <h2 class="text-sm font-medium">Hover to open by default</h2>
+        <Tooltip
+          content={`Content`}
+          portalled={false}
+          trigger={(triggerProps) => (
+            <Button {...triggerProps()} scheme="outline" size="sm">
+              Hover
+            </Button>
+          )}
+        />
+      </section>
+
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Side</h2>
         <div class="flex flex-wrap gap-2 p-10">
@@ -29,7 +42,7 @@ export default function TooltipShowcase() {
                 content={`Tooltip on ${side}`}
                 contentProps={{ side }}
                 portalled={false}
-                defaultOpen
+                open={true}
                 trigger={(triggerProps) => (
                   <Button {...triggerProps()} scheme="outline" size="sm">
                     {side}
@@ -50,7 +63,7 @@ export default function TooltipShowcase() {
                 content={`align: ${align}`}
                 contentProps={{ side: "bottom", align }}
                 portalled={false}
-                defaultOpen
+                open={true}
                 trigger={(triggerProps) => (
                   <Button {...triggerProps()} scheme="outline" size="sm">
                     {align}
@@ -73,7 +86,7 @@ export default function TooltipShowcase() {
               </>
             }
             portalled={false}
-            defaultOpen
+            open={true}
             trigger={(triggerProps) => (
               <Button {...triggerProps()} scheme="outline" size="sm">
                 Save
@@ -83,7 +96,7 @@ export default function TooltipShowcase() {
           <Tooltip
             content="Search"
             portalled={false}
-            defaultOpen
+            open={true}
             trigger={(triggerProps) => (
               <Button
                 {...triggerProps()}
@@ -111,7 +124,7 @@ export default function TooltipShowcase() {
             content="No arrow"
             showArrow={false}
             portalled={false}
-            defaultOpen
+            open={true}
             trigger={(triggerProps) => (
               <Button {...triggerProps()} scheme="outline" size="sm">
                 No arrow
@@ -128,7 +141,7 @@ export default function TooltipShowcase() {
             content={longContent}
             contentProps={{ side: "bottom" }}
             portalled={false}
-            defaultOpen
+            open={true}
             trigger={(triggerProps) => (
               <Button {...triggerProps()} scheme="outline" size="sm">
                 Long text
@@ -156,7 +169,7 @@ export default function TooltipShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Parts</h2>
         <div class="flex flex-wrap gap-2 p-10">
-          <Tooltip.Root defaultOpen>
+          <Tooltip.Root open={true}>
             <Tooltip.Trigger
               asChild={(triggerProps) => (
                 <Button scheme="outline" size="sm" {...triggerProps()}>

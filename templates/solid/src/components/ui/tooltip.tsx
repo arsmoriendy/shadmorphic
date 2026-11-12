@@ -19,10 +19,6 @@ export const tooltipPositionerVariants = cva("<< cm_tooltip_positioner_cva >>")
 
 export const tooltipContentVariants = cva("<< cm_tooltip_content_cva >>")
 
-export const tooltipArrowVariants = cva("<< cm_tooltip_arrow_cva >>")
-
-export const tooltipArrowTipVariants = cva("<< cm_tooltip_arrow_tip_cva >>")
-
 export type TooltipSide = "top" | "right" | "bottom" | "left"
 
 export type TooltipAlign = "start" | "center" | "end"
@@ -109,15 +105,7 @@ export function TooltipPopup(props: TooltipPopupProps) {
 export type TooltipArrowProps = ComponentProps<typeof TooltipPrimitive.Arrow>
 
 export function TooltipArrow(props: TooltipArrowProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <TooltipPrimitive.Arrow
-      data-slot="tooltip-arrow"
-      class={cm(tooltipArrowVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
+  return <TooltipPrimitive.Arrow data-slot="tooltip-arrow" {...props} />
 }
 
 export type TooltipArrowTipProps = ComponentProps<
@@ -125,15 +113,7 @@ export type TooltipArrowTipProps = ComponentProps<
 >
 
 export function TooltipArrowTip(props: TooltipArrowTipProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <TooltipPrimitive.ArrowTip
-      data-slot="tooltip-arrow-tip"
-      class={cm(tooltipArrowTipVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
+  return <TooltipPrimitive.ArrowTip data-slot="tooltip-arrow-tip" {...props} />
 }
 
 function tooltipPlacement(side: TooltipSide, align: TooltipAlign) {
@@ -241,6 +221,7 @@ function TooltipField(props: TooltipProps) {
     <TooltipRoot disabled={lprops.disabled} {...rprops}>
       <TooltipTrigger asChild={lprops.trigger} />
       <TooltipContent
+        style="<< cm_tooltip_content_style >>"
         showArrow={lprops.showArrow ?? true}
         portalled={lprops.portalled ?? true}
         {...lprops.contentProps}
