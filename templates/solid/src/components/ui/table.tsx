@@ -1,25 +1,6 @@
 import { ark } from "@ark-ui/solid"
-import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
-
-export const tableContainerVariants = cva("<< cm_table_container_cva >>")
-
-export const tableVariants = cva("<< cm_table_cva >>")
-
-export const tableHeaderVariants = cva("<< cm_table_header_cva >>")
-
-export const tableBodyVariants = cva("<< cm_table_body_cva >>")
-
-export const tableFooterVariants = cva("<< cm_table_footer_cva >>")
-
-export const tableRowVariants = cva("<< cm_table_row_cva >>")
-
-export const tableHeadVariants = cva("<< cm_table_head_cva >>")
-
-export const tableCellVariants = cva("<< cm_table_cell_cva >>")
-
-export const tableCaptionVariants = cva("<< cm_table_caption_cva >>")
 
 export type TableProps = ComponentProps<typeof ark.table>
 
@@ -27,10 +8,10 @@ export function Table(props: TableProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
-    <div data-slot="table-container" class={tableContainerVariants()}>
+    <div data-slot="table-container" class="<< cm_table_container_cva >>">
       <ark.table
         data-slot="table"
-        class={cm(tableVariants(), lprops.class)}
+        class={cm("<< cm_table_cva >>", lprops.class)}
         {...rprops}
       />
     </div>
@@ -45,7 +26,7 @@ export function TableHeader(props: TableHeaderProps) {
   return (
     <ark.thead
       data-slot="table-header"
-      class={cm(tableHeaderVariants(), lprops.class)}
+      class={cm("<< cm_table_header_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -59,7 +40,7 @@ export function TableBody(props: TableBodyProps) {
   return (
     <ark.tbody
       data-slot="table-body"
-      class={cm(tableBodyVariants(), lprops.class)}
+      class={cm("<< cm_table_body_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -73,7 +54,7 @@ export function TableFooter(props: TableFooterProps) {
   return (
     <ark.tfoot
       data-slot="table-footer"
-      class={cm(tableFooterVariants(), lprops.class)}
+      class={cm("<< cm_table_footer_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -87,7 +68,7 @@ export function TableRow(props: TableRowProps) {
   return (
     <ark.tr
       data-slot="table-row"
-      class={cm(tableRowVariants(), lprops.class)}
+      class={cm("<< cm_table_row_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -101,7 +82,7 @@ export function TableHead(props: TableHeadProps) {
   return (
     <ark.th
       data-slot="table-head"
-      class={cm(tableHeadVariants(), lprops.class)}
+      class={cm("<< cm_table_head_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -115,7 +96,7 @@ export function TableCell(props: TableCellProps) {
   return (
     <ark.td
       data-slot="table-cell"
-      class={cm(tableCellVariants(), lprops.class)}
+      class={cm("<< cm_table_cell_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -129,7 +110,7 @@ export function TableCaption(props: TableCaptionProps) {
   return (
     <ark.caption
       data-slot="table-caption"
-      class={cm(tableCaptionVariants(), lprops.class)}
+      class={cm("<< cm_table_caption_cva >>", lprops.class)}
       {...rprops}
     />
   )
