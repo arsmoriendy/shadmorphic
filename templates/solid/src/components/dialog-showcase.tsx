@@ -95,38 +95,33 @@ export default function DialogShowcase() {
       </section>
 
       <section class="flex flex-col gap-2">
-        <h2 class="text-sm font-medium">Atomic composition</h2>
+        <h2 class="text-sm font-medium">Parts</h2>
         <Dialog.Root>
           <Dialog.Trigger
             asChild={(props) => <Button {...props()}>Open composed</Button>}
           />
-          <Dialog.Portal portalled={false}>
-            <Dialog.Overlay />
-            <Dialog.Positioner>
-              <Dialog.Popup>
-                <Dialog.Header>
-                  <Dialog.Title>Share this document</Dialog.Title>
-                  <Dialog.Description>
-                    Anyone with the link can view this document.
-                  </Dialog.Description>
-                </Dialog.Header>
-                <p class="text-sm text-muted-fg">
-                  The popup is a raw Ark content element without the bundled
-                  close button.
-                </p>
-                <Dialog.Footer>
-                  <Dialog.Close
-                    asChild={(props) => (
-                      <Button {...props()} scheme="outline">
-                        Cancel
-                      </Button>
-                    )}
-                  />
-                  <Button>Copy link</Button>
-                </Dialog.Footer>
-              </Dialog.Popup>
-            </Dialog.Positioner>
-          </Dialog.Portal>
+          <Dialog.Content portalled={false}>
+            <Dialog.Header>
+              <Dialog.Title>Share this document</Dialog.Title>
+              <Dialog.Description>
+                Anyone with the link can view this document.
+              </Dialog.Description>
+            </Dialog.Header>
+            <p class="text-sm text-muted-fg">
+              Compose the parts directly when you need full control over the
+              content.
+            </p>
+            <Dialog.Footer>
+              <Dialog.Close
+                asChild={(props) => (
+                  <Button {...props()} scheme="outline">
+                    Cancel
+                  </Button>
+                )}
+              />
+              <Button>Copy link</Button>
+            </Dialog.Footer>
+          </Dialog.Content>
         </Dialog.Root>
       </section>
 

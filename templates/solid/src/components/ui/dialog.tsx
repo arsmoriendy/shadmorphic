@@ -1,129 +1,17 @@
 import { Dialog as DialogPrimitive } from "@ark-ui/solid"
-import { cva } from "class-variance-authority"
 import { ComponentProps, JSX, Show, splitProps } from "solid-js"
-import { Portal } from "solid-js/web"
 import { Button } from "#/components/ui/button"
+import { MaybePortalled } from "#/lib/maybe-portalled"
 import { cm } from "#/utils/cm"
 
-export const dialogOverlayVariants = cva("<< cm_dialog_overlay_cva >>")
-
-export const dialogPositionerVariants = cva("<< cm_dialog_positioner_cva >>")
-
-export const dialogContentVariants = cva("<< cm_dialog_content_cva >>")
-
-export const dialogHeaderVariants = cva("<< cm_dialog_header_cva >>")
-
-export const dialogFooterVariants = cva("<< cm_dialog_footer_cva >>")
-
-export const dialogTitleVariants = cva("<< cm_dialog_title_cva >>")
-
-export const dialogDescriptionVariants = cva("<< cm_dialog_description_cva >>")
-
-export const dialogCloseVariants = cva("<< cm_dialog_close_cva >>")
-
-export type DialogRootProps = ComponentProps<typeof DialogPrimitive.Root>
-
-export function DialogRoot(props: DialogRootProps) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
-}
-
-export type DialogRootProviderProps = ComponentProps<
-  typeof DialogPrimitive.RootProvider
->
-
-export function DialogRootProvider(props: DialogRootProviderProps) {
-  return <DialogPrimitive.RootProvider data-slot="dialog" {...props} />
-}
-
-export type DialogTriggerProps = ComponentProps<typeof DialogPrimitive.Trigger>
-
-export function DialogTrigger(props: DialogTriggerProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <DialogPrimitive.Trigger
-      data-slot="dialog-trigger"
-      class={lprops.class}
-      {...rprops}
-    />
-  )
-}
-
-export type DialogPortalProps = ComponentProps<typeof Portal> & {
-  /** When `false`, renders the parts in place instead of a portal. */
-  portalled?: boolean
-}
-
-export function DialogPortal(props: DialogPortalProps) {
-  const [lprops, rprops] = splitProps(props, ["children", "portalled"])
-
-  return (
-    <Show
-      when={lprops.portalled ?? true}
-      fallback={<div data-slot="dialog-portal">{lprops.children}</div>}
-    >
-      <Portal {...rprops}>
-        <div data-slot="dialog-portal">{lprops.children}</div>
-      </Portal>
-    </Show>
-  )
-}
-
-export type DialogOverlayProps = ComponentProps<typeof DialogPrimitive.Backdrop>
+export type DialogOverlayProps = DialogPrimitive.BackdropProps
 
 export function DialogOverlay(props: DialogOverlayProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <DialogPrimitive.Backdrop
-      data-slot="dialog-overlay"
-      class={cm(dialogOverlayVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
-}
-
-export type DialogPositionerProps = ComponentProps<
-  typeof DialogPrimitive.Positioner
->
-
-export function DialogPositioner(props: DialogPositionerProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <DialogPrimitive.Positioner
-      data-slot="dialog-positioner"
-      class={cm(dialogPositionerVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
-}
-
-export type DialogPopupProps = ComponentProps<typeof DialogPrimitive.Content>
-
-export function DialogPopup(props: DialogPopupProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <DialogPrimitive.Content
-      data-slot="dialog-content"
-      class={cm(dialogContentVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
-}
-
-export type DialogCloseProps = ComponentProps<
-  typeof DialogPrimitive.CloseTrigger
->
-
-export function DialogClose(props: DialogCloseProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <DialogPrimitive.CloseTrigger
-      data-slot="dialog-close"
-      class={lprops.class}
+      class={cm("<< cm_dialog_overlay_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -135,11 +23,7 @@ export function DialogHeader(props: DialogHeaderProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
-    <div
-      data-slot="dialog-header"
-      class={cm(dialogHeaderVariants(), lprops.class)}
-      {...rprops}
-    />
+    <div class={cm("<< cm_dialog_header_cva >>", lprops.class)} {...rprops} />
   )
 }
 
@@ -156,14 +40,10 @@ export function DialogFooter(props: DialogFooterProps) {
   ])
 
   return (
-    <div
-      data-slot="dialog-footer"
-      class={cm(dialogFooterVariants(), lprops.class)}
-      {...rprops}
-    >
+    <div class={cm("<< cm_dialog_footer_cva >>", lprops.class)} {...rprops}>
       {lprops.children}
       <Show when={lprops.showCloseButton}>
-        <DialogClose
+        <DialogPrimitive.CloseTrigger
           asChild={(triggerProps) => (
             <Button {...triggerProps()} scheme="outline">
               Close
@@ -175,39 +55,33 @@ export function DialogFooter(props: DialogFooterProps) {
   )
 }
 
-export type DialogTitleProps = ComponentProps<typeof DialogPrimitive.Title>
+export type DialogTitleProps = DialogPrimitive.TitleProps
 
 export function DialogTitle(props: DialogTitleProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <DialogPrimitive.Title
-      data-slot="dialog-title"
-      class={cm(dialogTitleVariants(), lprops.class)}
+      class={cm("<< cm_dialog_title_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type DialogDescriptionProps = ComponentProps<
-  typeof DialogPrimitive.Description
->
+export type DialogDescriptionProps = DialogPrimitive.DescriptionProps
 
 export function DialogDescription(props: DialogDescriptionProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <DialogPrimitive.Description
-      data-slot="dialog-description"
-      class={cm(dialogDescriptionVariants(), lprops.class)}
+      class={cm("<< cm_dialog_description_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export const DialogContext = DialogPrimitive.Context
-
-export type DialogContentProps = DialogPopupProps & {
+export type DialogContentProps = DialogPrimitive.ContentProps & {
   /** Shows the top-right dismiss button. Defaults to `true`. */
   showCloseButton?: boolean
   /** Renders inside a portal. Defaults to `true`. */
@@ -223,19 +97,22 @@ export function DialogContent(props: DialogContentProps) {
   ])
 
   return (
-    <DialogPortal portalled={lprops.portalled}>
+    <MaybePortalled portalled={lprops.portalled}>
       <DialogOverlay />
-      <DialogPositioner>
-        <DialogPopup class={lprops.class} {...rprops}>
+      <DialogPrimitive.Positioner class="<< cm_dialog_positioner_cva >>">
+        <DialogPrimitive.Content
+          class={cm("<< cm_dialog_content_cva >>", lprops.class)}
+          {...rprops}
+        >
           {lprops.children}
           <Show when={lprops.showCloseButton ?? true}>
-            <DialogClose
+            <DialogPrimitive.CloseTrigger
               asChild={(triggerProps) => (
                 <Button
                   {...triggerProps()}
                   scheme="ghost"
                   size="icon-sm"
-                  class={cm(dialogCloseVariants())}
+                  class="<< cm_dialog_close_cva >>"
                 >
                   <CloseIcon />
                   <span class="sr-only">Close</span>
@@ -243,15 +120,19 @@ export function DialogContent(props: DialogContentProps) {
               )}
             />
           </Show>
-        </DialogPopup>
-      </DialogPositioner>
-    </DialogPortal>
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Positioner>
+    </MaybePortalled>
   )
 }
 
-export type DialogProps = DialogRootProps & {
+export type DialogWrapperProps = Omit<
+  DialogPrimitive.RootProps,
+  "children"
+> & {
+  children?: JSX.Element
   /** Ark trigger props applied through `asChild`. */
-  trigger?: DialogTriggerProps["asChild"]
+  trigger: NonNullable<DialogPrimitive.TriggerProps["asChild"]>
   title?: JSX.Element
   description?: JSX.Element
   footer?: JSX.Element
@@ -259,7 +140,7 @@ export type DialogProps = DialogRootProps & {
   portalled?: boolean
 }
 
-function DialogField(props: DialogProps) {
+function DialogWrapper(props: DialogWrapperProps) {
   const [lprops, rprops] = splitProps(props, [
     "children",
     "description",
@@ -271,10 +152,8 @@ function DialogField(props: DialogProps) {
   ])
 
   return (
-    <DialogRoot {...rprops}>
-      <Show when={lprops.trigger}>
-        {(trigger) => <DialogTrigger asChild={trigger()} />}
-      </Show>
+    <DialogPrimitive.Root {...rprops}>
+      <DialogPrimitive.Trigger asChild={lprops.trigger} />
       <DialogContent
         portalled={lprops.portalled}
         showCloseButton={lprops.showCloseButton}
@@ -294,7 +173,7 @@ function DialogField(props: DialogProps) {
           <DialogFooter>{lprops.footer}</DialogFooter>
         </Show>
       </DialogContent>
-    </DialogRoot>
+    </DialogPrimitive.Root>
   )
 }
 
@@ -316,19 +195,13 @@ function CloseIcon() {
   )
 }
 
-export const Dialog = Object.assign(DialogField, {
-  Root: DialogRoot,
-  RootProvider: DialogRootProvider,
-  Trigger: DialogTrigger,
-  Portal: DialogPortal,
+export const Dialog = Object.assign(DialogWrapper, {
+  ...DialogPrimitive,
   Overlay: DialogOverlay,
-  Positioner: DialogPositioner,
-  Popup: DialogPopup,
   Content: DialogContent,
   Header: DialogHeader,
   Footer: DialogFooter,
   Title: DialogTitle,
   Description: DialogDescription,
-  Close: DialogClose,
-  Context: DialogContext,
+  Close: DialogPrimitive.CloseTrigger,
 })
