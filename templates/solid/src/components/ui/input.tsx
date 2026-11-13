@@ -1,9 +1,6 @@
 import { ark } from "@ark-ui/solid"
-import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
-
-export const inputVariants = cva("<< cm_input_cva >>")
 
 export type InputProps = ComponentProps<typeof ark.input> & {
   /** Maps to `data-invalid`, matching Ark's invalid state attributes. */
@@ -17,7 +14,7 @@ export function Input(props: InputProps) {
     <ark.input
       data-slot="input"
       data-invalid={lprops.invalid ? "" : undefined}
-      class={cm(inputVariants(), lprops.class)}
+      class={cm("<< cm_input_cva >>", lprops.class)}
       {...rprops}
     />
   )
