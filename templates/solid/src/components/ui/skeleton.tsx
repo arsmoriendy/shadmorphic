@@ -1,9 +1,6 @@
 import { ark } from "@ark-ui/solid"
-import { cva } from "class-variance-authority"
 import { ComponentProps, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
-
-export const skeletonVariants = cva("<< cm_skeleton_cva >>")
 
 export type SkeletonProps = ComponentProps<typeof ark.div>
 
@@ -13,7 +10,7 @@ export function Skeleton(props: SkeletonProps) {
   return (
     <ark.div
       data-slot="skeleton"
-      class={cm(skeletonVariants(), lprops.class)}
+      class={cm("<< cm_skeleton_cva >>", lprops.class)}
       {...rprops}
     />
   )
