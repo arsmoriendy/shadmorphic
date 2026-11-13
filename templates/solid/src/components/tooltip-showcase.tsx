@@ -24,7 +24,6 @@ export default function TooltipShowcase() {
         <h2 class="text-sm font-medium">Hover to open by default</h2>
         <Tooltip
           content={`Content`}
-          portalled={false}
           positioning={{ placement: "top", offset: { mainAxis: 4 } }}
           trigger={(triggerProps) => (
             <Button {...triggerProps()} scheme="outline" size="sm">
@@ -41,7 +40,6 @@ export default function TooltipShowcase() {
             {(side) => (
               <Tooltip
                 content={`Tooltip on ${side}`}
-                portalled={false}
                 positioning={{ placement: side, offset: { mainAxis: 4 } }}
                 open={true}
                 trigger={(triggerProps) => (
@@ -62,7 +60,6 @@ export default function TooltipShowcase() {
             {(alignment) => (
               <Tooltip
                 content={`align: ${alignment.label}`}
-                portalled={false}
                 positioning={{
                   placement: alignment.placement,
                   offset: { mainAxis: 4 },
@@ -89,7 +86,6 @@ export default function TooltipShowcase() {
                 <Kbd>⌘S</Kbd>
               </>
             }
-            portalled={false}
             open={true}
             trigger={(triggerProps) => (
               <Button {...triggerProps()} scheme="outline" size="sm">
@@ -99,7 +95,6 @@ export default function TooltipShowcase() {
           />
           <Tooltip
             content="Search"
-            portalled={false}
             open={true}
             trigger={(triggerProps) => (
               <Button
@@ -127,7 +122,6 @@ export default function TooltipShowcase() {
           <Tooltip
             content="No arrow"
             showArrow={false}
-            portalled={false}
             open={true}
             trigger={(triggerProps) => (
               <Button {...triggerProps()} scheme="outline" size="sm">
@@ -143,7 +137,6 @@ export default function TooltipShowcase() {
         <div class="flex flex-wrap gap-8 p-10">
           <Tooltip
             content={longContent}
-            portalled={false}
             positioning={{ placement: "bottom", offset: { mainAxis: 4 } }}
             open={true}
             trigger={(triggerProps) => (
