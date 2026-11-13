@@ -58,36 +58,6 @@ export function TooltipPositioner(props: TooltipPositionerProps) {
   )
 }
 
-export type TooltipArrowProps = ComponentProps<typeof TooltipPrimitive.Arrow>
-
-export function TooltipArrow(props: TooltipArrowProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <TooltipPrimitive.Arrow
-      data-slot="tooltip-arrow"
-      class={cm(tooltipArrowVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
-}
-
-export type TooltipArrowTipProps = ComponentProps<
-  typeof TooltipPrimitive.ArrowTip
->
-
-export function TooltipArrowTip(props: TooltipArrowTipProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <TooltipPrimitive.ArrowTip
-      data-slot="tooltip-arrow-tip"
-      class={cm(tooltipArrowTipVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
-}
-
 export type TooltipContentProps = ComponentProps<
   typeof TooltipPrimitive.Content
 > & {
@@ -107,9 +77,15 @@ export function TooltipContent(props: TooltipContentProps) {
         >
           {lprops.children}
           <Show when={lprops.showArrow ?? true}>
-            <TooltipArrow>
-              <TooltipArrowTip />
-            </TooltipArrow>
+            <TooltipPrimitive.Arrow
+              data-slot="tooltip-arrow"
+              class={tooltipArrowVariants()}
+            >
+              <TooltipPrimitive.ArrowTip
+                data-slot="tooltip-arrow-tip"
+                class={tooltipArrowTipVariants()}
+              />
+            </TooltipPrimitive.Arrow>
           </Show>
         </TooltipPrimitive.Content>
       </TooltipPositioner>
@@ -164,7 +140,5 @@ export const Tooltip = Object.assign(TooltipField, {
   Trigger: TooltipTrigger,
   Positioner: TooltipPositioner,
   Content: TooltipContent,
-  Arrow: TooltipArrow,
-  ArrowTip: TooltipArrowTip,
   Context: TooltipPrimitive.Content,
 })
