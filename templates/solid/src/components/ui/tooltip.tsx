@@ -6,13 +6,7 @@ import { cm } from "#/utils/cm"
 export function TooltipTrigger(props: TooltipPrimitive.TriggerProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
-  return (
-    <TooltipPrimitive.Trigger
-      data-slot="tooltip-trigger"
-      class={lprops.class}
-      {...rprops}
-    />
-  )
+  return <TooltipPrimitive.Trigger class={lprops.class} {...rprops} />
 }
 
 export type TooltipContentProps = TooltipPrimitive.ContentProps & {
@@ -24,10 +18,7 @@ export function TooltipContent(props: TooltipContentProps) {
 
   return (
     <Portal>
-      <TooltipPrimitive.Positioner
-        data-slot="tooltip-positioner"
-        class="<< cm_tooltip_positioner_cva >>"
-      >
+      <TooltipPrimitive.Positioner class="<< cm_tooltip_positioner_cva >>">
         <TooltipPrimitive.Content
           data-slot="tooltip-content"
           class={cm("<< cm_tooltip_content_cva >>", lprops.class)}
@@ -35,14 +26,8 @@ export function TooltipContent(props: TooltipContentProps) {
         >
           {lprops.children}
           <Show when={lprops.showArrow ?? true}>
-            <TooltipPrimitive.Arrow
-              data-slot="tooltip-arrow"
-              class="<< cm_tooltip_arrow_cva >>"
-            >
-              <TooltipPrimitive.ArrowTip
-                data-slot="tooltip-arrow-tip"
-                class="<< cm_tooltip_arrow_tip_cva >>"
-              />
+            <TooltipPrimitive.Arrow class="<< cm_tooltip_arrow_cva >>">
+              <TooltipPrimitive.ArrowTip class="<< cm_tooltip_arrow_tip_cva >>" />
             </TooltipPrimitive.Arrow>
           </Show>
         </TooltipPrimitive.Content>
