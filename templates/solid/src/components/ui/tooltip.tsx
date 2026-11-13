@@ -85,7 +85,7 @@ export function TooltipContent(props: TooltipContentProps) {
  * example `{ placement: "right", offset: { mainAxis: 4 } }`. There are no
  * shadcn `side`/`align` props on the content.
  */
-export type TooltipProps = Omit<
+export type TooltipWrapperProps = Omit<
   ComponentProps<typeof TooltipPrimitive.Root>,
   "children"
 > & {
@@ -97,7 +97,7 @@ export type TooltipProps = Omit<
   showArrow?: boolean
 }
 
-function WrappedTooltip(props: TooltipProps) {
+function WrappedTooltip(props: TooltipWrapperProps) {
   const [lprops, rprops] = splitProps(props, [
     "content",
     "contentProps",
