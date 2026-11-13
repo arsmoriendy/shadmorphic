@@ -8,9 +8,9 @@ export const tooltipPositionerVariants = cva("<< cm_tooltip_positioner_cva >>")
 
 export const tooltipContentVariants = cva("<< cm_tooltip_content_cva >>")
 
-export type TooltipSide = "top" | "right" | "bottom" | "left"
+export const tooltipArrowVariants = cva("<< cm_tooltip_arrow_cva >>")
 
-export type TooltipAlign = "start" | "center" | "end"
+export const tooltipArrowTipVariants = cva("<< cm_tooltip_arrow_tip_cva >>")
 
 export type TooltipProviderProps = {
   children?: JSX.Element
@@ -94,7 +94,15 @@ export function TooltipPopup(props: TooltipPopupProps) {
 export type TooltipArrowProps = ComponentProps<typeof TooltipPrimitive.Arrow>
 
 export function TooltipArrow(props: TooltipArrowProps) {
-  return <TooltipPrimitive.Arrow data-slot="tooltip-arrow" {...props} />
+  const [lprops, rprops] = splitProps(props, ["class"])
+
+  return (
+    <TooltipPrimitive.Arrow
+      data-slot="tooltip-arrow"
+      class={cm(tooltipArrowVariants(), lprops.class)}
+      {...rprops}
+    />
+  )
 }
 
 export type TooltipArrowTipProps = ComponentProps<
@@ -102,16 +110,20 @@ export type TooltipArrowTipProps = ComponentProps<
 >
 
 export function TooltipArrowTip(props: TooltipArrowTipProps) {
-  return <TooltipPrimitive.ArrowTip data-slot="tooltip-arrow-tip" {...props} />
+  const [lprops, rprops] = splitProps(props, ["class"])
+
+  return (
+    <TooltipPrimitive.ArrowTip
+      data-slot="tooltip-arrow-tip"
+      class={cm(tooltipArrowTipVariants(), lprops.class)}
+      {...rprops}
+    />
+  )
 }
 
 export type TooltipContentProps = ComponentProps<
   typeof TooltipPrimitive.Content
 > & {
-  side?: TooltipSide
-  align?: TooltipAlign
-  sideOffset?: number
-  alignOffset?: number
   showArrow?: boolean
   portalled?: boolean
 }
@@ -120,10 +132,6 @@ export function TooltipContent(props: TooltipContentProps) {
   const [lprops, rprops] = splitProps(props, [
     "class",
     "children",
-    "side",
-    "align",
-    "sideOffset",
-    "alignOffset",
     "showArrow",
     "portalled",
   ])
@@ -154,6 +162,11 @@ export type TooltipContextProps = ComponentProps<
 
 export const TooltipContext = TooltipPrimitive.Context
 
+/**
+ * Positioning is Ark-native: pass `positioning` through the Root props, for
+ * example `{ placement: "right", offset: { mainAxis: 4 } }`. There are no
+ * shadcn `side`/`align` props on the content.
+ */
 export type TooltipProps = Omit<
   ComponentProps<typeof TooltipPrimitive.Root>,
   "children"
@@ -182,7 +195,6 @@ function TooltipField(props: TooltipProps) {
     <TooltipRoot disabled={lprops.disabled} {...rprops}>
       <TooltipTrigger asChild={lprops.trigger} />
       <TooltipContent
-        style="<< cm_tooltip_content_style >>"
         showArrow={lprops.showArrow ?? true}
         portalled={lprops.portalled ?? true}
         {...lprops.contentProps}
