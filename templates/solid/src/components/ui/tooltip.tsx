@@ -85,10 +85,7 @@ function WrappedTooltip(props: TooltipWrapperProps) {
   return (
     <TooltipRoot {...rprops}>
       <TooltipTrigger asChild={lprops.trigger} />
-      <TooltipContent
-        showArrow={lprops.showArrow ?? true}
-        {...lprops.contentProps}
-      >
+      <TooltipContent showArrow={lprops.showArrow} {...lprops.contentProps}>
         {lprops.content}
       </TooltipContent>
     </TooltipRoot>
