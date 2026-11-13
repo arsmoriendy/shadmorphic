@@ -1,6 +1,6 @@
 import { Tooltip as TooltipPrimitive } from "@ark-ui/solid"
 import { cva } from "class-variance-authority"
-import { ComponentProps, JSX, Show, splitProps } from "solid-js"
+import { JSX, Show, splitProps } from "solid-js"
 import { Portal } from "solid-js/web"
 import { cm } from "#/utils/cm"
 
@@ -12,25 +12,15 @@ export const tooltipArrowVariants = cva("<< cm_tooltip_arrow_cva >>")
 
 export const tooltipArrowTipVariants = cva("<< cm_tooltip_arrow_tip_cva >>")
 
-export type TooltipRootProps = ComponentProps<typeof TooltipPrimitive.Root>
-
-export function TooltipRoot(props: TooltipRootProps) {
+export function TooltipRoot(props: TooltipPrimitive.RootProps) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
 }
 
-export type TooltipRootProviderProps = ComponentProps<
-  typeof TooltipPrimitive.RootProvider
->
-
-export function TooltipRootProvider(props: TooltipRootProviderProps) {
+export function TooltipRootProvider(props: TooltipPrimitive.RootProviderProps) {
   return <TooltipPrimitive.RootProvider data-slot="tooltip" {...props} />
 }
 
-export type TooltipTriggerProps = ComponentProps<
-  typeof TooltipPrimitive.Trigger
->
-
-export function TooltipTrigger(props: TooltipTriggerProps) {
+export function TooltipTrigger(props: TooltipPrimitive.TriggerProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
@@ -42,9 +32,7 @@ export function TooltipTrigger(props: TooltipTriggerProps) {
   )
 }
 
-export type TooltipContentProps = ComponentProps<
-  typeof TooltipPrimitive.Content
-> & {
+export type TooltipContentProps = TooltipPrimitive.ContentProps & {
   showArrow?: boolean
 }
 
@@ -86,14 +74,12 @@ export function TooltipContent(props: TooltipContentProps) {
  * shadcn `side`/`align` props on the content.
  */
 export type TooltipWrapperProps = Omit<
-  ComponentProps<typeof TooltipPrimitive.Root>,
+  TooltipPrimitive.RootProps,
   "children"
 > & {
   content: JSX.Element | string
   contentProps?: TooltipContentProps
-  trigger: NonNullable<
-    ComponentProps<typeof TooltipPrimitive.Trigger>["asChild"]
-  >
+  trigger: NonNullable<TooltipPrimitive.TriggerProps["asChild"]>
   showArrow?: boolean
 }
 
