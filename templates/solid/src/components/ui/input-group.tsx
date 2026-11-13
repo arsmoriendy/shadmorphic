@@ -7,9 +7,7 @@ import { Textarea } from "#/components/ui/textarea"
 import { cm } from "#/utils/cm"
 import { defineCvaConfig } from "#/utils/cva-types"
 
-export const inputGroupVariants = cva("<< cm_input_group_cva >>")
-
-export const inputGroupAddonCva = defineCvaConfig({
+const inputGroupAddonCva = defineCvaConfig({
   variants: {
     align: {
       "inline-start": "<< cm_inline_start_input_group_addon_cva >>",
@@ -21,12 +19,12 @@ export const inputGroupAddonCva = defineCvaConfig({
   defaultVariants: { align: "inline-start" },
 })
 
-export const inputGroupAddonVariants = cva(
+const inputGroupAddonVariants = cva(
   "<< cm_input_group_addon_cva >>",
   inputGroupAddonCva
 )
 
-export const inputGroupButtonCva = defineCvaConfig({
+const inputGroupButtonCva = defineCvaConfig({
   variants: {
     size: {
       xs: "<< cm_xs_input_group_button_cva >>",
@@ -38,17 +36,9 @@ export const inputGroupButtonCva = defineCvaConfig({
   defaultVariants: { size: "xs" },
 })
 
-export const inputGroupButtonVariants = cva(
+const inputGroupButtonVariants = cva(
   "<< cm_input_group_button_cva >>",
   inputGroupButtonCva
-)
-
-export const inputGroupTextVariants = cva("<< cm_input_group_text_cva >>")
-
-export const inputGroupInputVariants = cva("<< cm_input_group_input_cva >>")
-
-export const inputGroupTextareaVariants = cva(
-  "<< cm_input_group_textarea_cva >>"
 )
 
 export type InputGroupProps = ComponentProps<typeof ark.div>
@@ -60,7 +50,7 @@ export function InputGroup(props: InputGroupProps) {
     <ark.div
       data-slot="input-group"
       role="group"
-      class={cm(inputGroupVariants(), lprops.class)}
+      class={cm("<< cm_input_group_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -136,7 +126,7 @@ export function InputGroupText(props: InputGroupTextProps) {
   return (
     <ark.span
       data-slot="input-group-text"
-      class={cm(inputGroupTextVariants(), lprops.class)}
+      class={cm("<< cm_input_group_text_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -150,7 +140,7 @@ export function InputGroupInput(props: InputGroupInputProps) {
   return (
     <Input
       data-slot="input-group-control"
-      class={cm(inputGroupInputVariants(), lprops.class)}
+      class={cm("<< cm_input_group_input_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -164,7 +154,7 @@ export function InputGroupTextarea(props: InputGroupTextareaProps) {
   return (
     <Textarea
       data-slot="input-group-control"
-      class={cm(inputGroupTextareaVariants(), lprops.class)}
+      class={cm("<< cm_input_group_textarea_cva >>", lprops.class)}
       {...rprops}
     />
   )
