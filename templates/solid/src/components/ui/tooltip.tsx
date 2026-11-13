@@ -106,34 +106,24 @@ export type TooltipContentProps = ComponentProps<
   typeof TooltipPrimitive.Content
 > & {
   showArrow?: boolean
-  portalled?: boolean
 }
 
 export function TooltipContent(props: TooltipContentProps) {
-  const [lprops, rprops] = splitProps(props, [
-    "class",
-    "children",
-    "showArrow",
-    "portalled",
-  ])
-
-  const positioner = () => (
-    <TooltipPositioner>
-      <TooltipPopup class={lprops.class} {...rprops}>
-        {lprops.children}
-        <Show when={lprops.showArrow ?? true}>
-          <TooltipArrow>
-            <TooltipArrowTip />
-          </TooltipArrow>
-        </Show>
-      </TooltipPopup>
-    </TooltipPositioner>
-  )
+  const [lprops, rprops] = splitProps(props, ["class", "children", "showArrow"])
 
   return (
-    <Show when={lprops.portalled ?? true} fallback={positioner()}>
-      <Portal>{positioner()}</Portal>
-    </Show>
+    <Portal>
+      <TooltipPositioner>
+        <TooltipPopup class={lprops.class} {...rprops}>
+          {lprops.children}
+          <Show when={lprops.showArrow ?? true}>
+            <TooltipArrow>
+              <TooltipArrowTip />
+            </TooltipArrow>
+          </Show>
+        </TooltipPopup>
+      </TooltipPositioner>
+    </Portal>
   )
 }
 
@@ -161,7 +151,6 @@ function TooltipField(props: TooltipProps) {
     "content",
     "trigger",
     "showArrow",
-    "portalled",
     "disabled",
     "contentProps",
   ])
@@ -171,7 +160,6 @@ function TooltipField(props: TooltipProps) {
       <TooltipTrigger asChild={lprops.trigger} />
       <TooltipContent
         showArrow={lprops.showArrow ?? true}
-        portalled={lprops.portalled ?? true}
         {...lprops.contentProps}
       >
         {lprops.content}
