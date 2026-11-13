@@ -1,4 +1,4 @@
-import { ark, Tooltip as TooltipPrimitive } from "@ark-ui/solid"
+import { Tooltip as TooltipPrimitive } from "@ark-ui/solid"
 import { cva } from "class-variance-authority"
 import { ComponentProps, JSX, Show, splitProps } from "solid-js"
 import { Portal } from "solid-js/web"
@@ -11,25 +11,6 @@ export const tooltipContentVariants = cva("<< cm_tooltip_content_cva >>")
 export const tooltipArrowVariants = cva("<< cm_tooltip_arrow_cva >>")
 
 export const tooltipArrowTipVariants = cva("<< cm_tooltip_arrow_tip_cva >>")
-
-export type TooltipProviderProps = {
-  children?: JSX.Element
-  /**
-   * Kept for shadcn API parity. Ark UI applies delays per root through
-   * `openDelay`/`closeDelay` instead.
-   */
-  delay?: number
-}
-
-export function TooltipProvider(props: TooltipProviderProps) {
-  const [lprops] = splitProps(props, ["children"])
-
-  return (
-    <ark.div data-slot="tooltip-provider" class="contents">
-      {lprops.children}
-    </ark.div>
-  )
-}
 
 export type TooltipRootProps = ComponentProps<typeof TooltipPrimitive.Root>
 
@@ -208,6 +189,5 @@ export const Tooltip = Object.assign(TooltipField, {
   Content: TooltipContent,
   Arrow: TooltipArrow,
   ArrowTip: TooltipArrowTip,
-  Provider: TooltipProvider,
   Context: TooltipPrimitive.Content,
 })
