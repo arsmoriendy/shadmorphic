@@ -80,9 +80,7 @@ function WrappedTooltip(props: TooltipWrapperProps) {
 }
 
 export const Tooltip = Object.assign(WrappedTooltip, {
+  ...TooltipPrimitive,
   Trigger: TooltipTrigger,
   Content: TooltipContent,
-  Root: TooltipPrimitive.Root,
-  RootProvider: TooltipPrimitive.RootProvider,
-  Context: TooltipPrimitive.Context,
 })
