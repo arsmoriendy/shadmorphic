@@ -319,7 +319,8 @@ Do not choose silently. Present them as the structured options described in
   the second `morph` row only when the config declares a `morph` variant.
 - Inline lucide icons as SVGs; do not add an icon dependency.
 - In hybrid components, the wrapper's `class` targets the visual part (for
-  example `Control`), while atomic parts accept their own `class`.
+  example `Control`), while atomic parts accept their own `class`. Re-export
+  the remaining Ark primitives on the wrapper when they exist.
 
 ## Floating components
 
@@ -330,8 +331,9 @@ sheet, and toast ports.
   `offset.mainAxis`, `offset.crossAxis`) to the Ark root. Never add
   content-level `side`/`align`/`sideOffset`/`alignOffset` props.
 - Build one callable wrapper and attach the raw Ark namespace:
-  `Object.assign(Wrapper, { ...Primitive, Trigger, Content })`. Override only
-  the parts that need styling or props.
+  `Object.assign(Wrapper, { ...Primitive, Trigger, Content })`. The spread
+  re-exports the rest of the primitives when available; override only the parts
+  that need styling or props.
 - Do not wrap renderless roots, and do not add API-parity stubs such as a
   provider or popup with no behavior.
 - Ark's `asChild` is a render prop. Wrappers forward `trigger` typed as
