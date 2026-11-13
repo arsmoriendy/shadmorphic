@@ -12,12 +12,6 @@ import { Separator } from "#/components/ui/separator"
 import { cm } from "#/utils/cm"
 import { defineCvaConfig } from "#/utils/cva-types"
 
-export const fieldSetVariants = cva("<< cm_field_set_cva >>")
-
-export const fieldLegendVariants = cva("<< cm_field_legend_cva >>")
-
-export const fieldGroupVariants = cva("<< cm_field_group_cva >>")
-
 export const fieldCva = defineCvaConfig({
   variants: {
     orientation: {
@@ -31,28 +25,6 @@ export const fieldCva = defineCvaConfig({
 
 export const fieldVariants = cva("<< cm_field_cva >>", fieldCva)
 
-export const fieldContentVariants = cva("<< cm_field_content_cva >>")
-
-export const fieldLabelVariants = cva("<< cm_field_label_cva >>")
-
-export const fieldTitleVariants = cva("<< cm_field_title_cva >>")
-
-export const fieldDescriptionVariants = cva("<< cm_field_description_cva >>")
-
-export const fieldSeparatorVariants = cva("<< cm_field_separator_cva >>")
-
-export const fieldSeparatorLineVariants = cva(
-  "<< cm_field_separator_line_cva >>"
-)
-
-export const fieldSeparatorContentVariants = cva(
-  "<< cm_field_separator_content_cva >>"
-)
-
-export const fieldErrorVariants = cva("<< cm_field_error_cva >>")
-
-export const fieldErrorListVariants = cva("<< cm_field_error_list_cva >>")
-
 export type FieldSetProps = ComponentProps<typeof ark.fieldset>
 
 export function FieldSet(props: FieldSetProps) {
@@ -61,7 +33,7 @@ export function FieldSet(props: FieldSetProps) {
   return (
     <ark.fieldset
       data-slot="field-set"
-      class={cm(fieldSetVariants(), lprops.class)}
+      class={cm("<< cm_field_set_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -78,7 +50,7 @@ export function FieldLegend(props: FieldLegendProps) {
     <ark.legend
       data-slot="field-legend"
       data-variant={lprops.variant ?? "legend"}
-      class={cm(fieldLegendVariants(), lprops.class)}
+      class={cm("<< cm_field_legend_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -92,13 +64,13 @@ export function FieldGroup(props: FieldGroupProps) {
   return (
     <ark.div
       data-slot="field-group"
-      class={cm(fieldGroupVariants(), lprops.class)}
+      class={cm("<< cm_field_group_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type FieldProps = ComponentProps<typeof FieldPrimitive.Root> &
+export type FieldProps = FieldPrimitive.RootProps &
   VariantProps<typeof fieldVariants>
 
 export function Field(props: FieldProps) {
@@ -125,13 +97,13 @@ export function FieldContent(props: FieldContentProps) {
   return (
     <ark.div
       data-slot="field-content"
-      class={cm(fieldContentVariants(), lprops.class)}
+      class={cm("<< cm_field_content_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type FieldLabelProps = ComponentProps<typeof FieldPrimitive.Label>
+export type FieldLabelProps = FieldPrimitive.LabelProps
 
 export function FieldLabel(props: FieldLabelProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
@@ -139,7 +111,7 @@ export function FieldLabel(props: FieldLabelProps) {
   return (
     <FieldPrimitive.Label
       data-slot="field-label"
-      class={cm(fieldLabelVariants(), lprops.class)}
+      class={cm("<< cm_field_label_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -153,15 +125,13 @@ export function FieldTitle(props: FieldTitleProps) {
   return (
     <ark.div
       data-slot="field-label"
-      class={cm(fieldTitleVariants(), lprops.class)}
+      class={cm("<< cm_field_title_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type FieldDescriptionProps = ComponentProps<
-  typeof FieldPrimitive.HelperText
->
+export type FieldDescriptionProps = FieldPrimitive.HelperTextProps
 
 export function FieldDescription(props: FieldDescriptionProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
@@ -171,8 +141,7 @@ export function FieldDescription(props: FieldDescriptionProps) {
       asChild={(helperProps) => (
         <p
           {...helperProps()}
-          data-slot="field-description"
-          class={cm(fieldDescriptionVariants(), lprops.class)}
+          class={cm("<< cm_field_description_cva >>", lprops.class)}
           {...rprops}
         />
       )}
@@ -191,15 +160,15 @@ export function FieldSeparator(props: FieldSeparatorProps) {
     <ark.div
       data-slot="field-separator"
       data-content={lprops.children ? "true" : "false"}
-      class={cm(fieldSeparatorVariants(), lprops.class)}
+      class={cm("<< cm_field_separator_cva >>", lprops.class)}
       {...rprops}
     >
-      <Separator class={fieldSeparatorLineVariants()} />
+      <Separator class="<< cm_field_separator_line_cva >>" />
       <Show when={lprops.children}>
         {(children) => (
           <span
             data-slot="field-separator-content"
-            class={fieldSeparatorContentVariants()}
+            class="<< cm_field_separator_content_cva >>"
           >
             {children()}
           </span>
@@ -210,7 +179,7 @@ export function FieldSeparator(props: FieldSeparatorProps) {
 }
 
 export type FieldErrorProps = Omit<
-  ComponentProps<typeof FieldPrimitive.ErrorText>,
+  FieldPrimitive.ErrorTextProps,
   "children"
 > & {
   children?: JSX.Element
@@ -240,11 +209,9 @@ export function FieldError(props: FieldErrorProps) {
     }
 
     return (
-      <ul class={fieldErrorListVariants()}>
+      <ul class="<< cm_field_error_list_cva >>">
         <For each={uniqueErrors}>
-          {(error) =>
-            error?.message ? <li>{error.message}</li> : null
-          }
+          {(error) => (error?.message ? <li>{error.message}</li> : null)}
         </For>
       </ul>
     )
@@ -257,8 +224,7 @@ export function FieldError(props: FieldErrorProps) {
           <ark.div
             {...errorProps()}
             role="alert"
-            data-slot="field-error"
-            class={cm(fieldErrorVariants(), lprops.class)}
+            class={cm("<< cm_field_error_cva >>", lprops.class)}
             {...rprops}
           >
             {content()}
@@ -268,7 +234,3 @@ export function FieldError(props: FieldErrorProps) {
     </Show>
   )
 }
-
-export type FieldContextProps = ComponentProps<typeof FieldPrimitive.Context>
-
-export const FieldContext = FieldPrimitive.Context
