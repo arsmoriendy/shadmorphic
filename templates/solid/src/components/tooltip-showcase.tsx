@@ -24,6 +24,7 @@ export default function TooltipShowcase() {
         <h2 class="text-sm font-medium">Hover to open by default</h2>
         <Tooltip
           content={`Content`}
+          portalled={false}
           positioning={{ placement: "top", offset: { mainAxis: 4 } }}
           trigger={(triggerProps) => (
             <Button {...triggerProps()} scheme="outline" size="sm">
@@ -40,6 +41,7 @@ export default function TooltipShowcase() {
             {(side) => (
               <Tooltip
                 content={`Tooltip on ${side}`}
+                portalled={false}
                 positioning={{ placement: side, offset: { mainAxis: 4 } }}
                 open={true}
                 trigger={(triggerProps) => (
@@ -60,6 +62,7 @@ export default function TooltipShowcase() {
             {(alignment) => (
               <Tooltip
                 content={`align: ${alignment.label}`}
+                portalled={false}
                 positioning={{
                   placement: alignment.placement,
                   offset: { mainAxis: 4 },
@@ -87,6 +90,7 @@ export default function TooltipShowcase() {
               </>
             }
             open={true}
+            portalled={false}
             trigger={(triggerProps) => (
               <Button {...triggerProps()} scheme="outline" size="sm">
                 Save
@@ -96,6 +100,7 @@ export default function TooltipShowcase() {
           <Tooltip
             content="Search"
             open={true}
+            portalled={false}
             trigger={(triggerProps) => (
               <Button
                 {...triggerProps()}
@@ -123,6 +128,7 @@ export default function TooltipShowcase() {
             content="No arrow"
             showArrow={false}
             open={true}
+            portalled={false}
             trigger={(triggerProps) => (
               <Button {...triggerProps()} scheme="outline" size="sm">
                 No arrow
@@ -137,6 +143,7 @@ export default function TooltipShowcase() {
         <div class="flex flex-wrap gap-8 p-10">
           <Tooltip
             content={longContent}
+            portalled={false}
             positioning={{ placement: "bottom", offset: { mainAxis: 4 } }}
             open={true}
             trigger={(triggerProps) => (
@@ -154,6 +161,7 @@ export default function TooltipShowcase() {
           <Tooltip
             content="This tooltip never opens"
             disabled
+            portalled={false}
             trigger={(triggerProps) => (
               <Button {...triggerProps()} scheme="outline" size="sm" disabled>
                 Disabled
@@ -177,7 +185,7 @@ export default function TooltipShowcase() {
                 </Button>
               )}
             />
-            <Tooltip.Content>Atomic tooltip</Tooltip.Content>
+            <Tooltip.Content portalled={false}>Atomic tooltip</Tooltip.Content>
           </Tooltip.Root>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import { Tooltip as TooltipPrimitive } from "@ark-ui/solid"
 import { JSX, Show, splitProps } from "solid-js"
-import { Portal } from "solid-js/web"
+import { MaybePortalled } from "#/lib/maybe-portalled"
 import { cm } from "#/utils/cm"
 
 export function TooltipTrigger(props: TooltipPrimitive.TriggerProps) {
@@ -11,13 +11,19 @@ export function TooltipTrigger(props: TooltipPrimitive.TriggerProps) {
 
 export type TooltipContentProps = TooltipPrimitive.ContentProps & {
   showArrow?: boolean
+  portalled?: boolean
 }
 
 export function TooltipContent(props: TooltipContentProps) {
-  const [lprops, rprops] = splitProps(props, ["class", "children", "showArrow"])
+  const [lprops, rprops] = splitProps(props, [
+    "class",
+    "children",
+    "showArrow",
+    "portalled",
+  ])
 
   return (
-    <Portal>
+    <MaybePortalled portalled={lprops.portalled}>
       <TooltipPrimitive.Positioner class="<< cm_tooltip_positioner_cva >>">
         <TooltipPrimitive.Content
           data-slot="tooltip-content"
@@ -32,7 +38,7 @@ export function TooltipContent(props: TooltipContentProps) {
           </Show>
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Positioner>
-    </Portal>
+    </MaybePortalled>
   )
 }
 
@@ -44,6 +50,7 @@ export type TooltipWrapperProps = Omit<
   contentProps?: TooltipContentProps
   trigger: NonNullable<TooltipPrimitive.TriggerProps["asChild"]>
   showArrow?: boolean
+  portalled?: boolean
 }
 
 function WrappedTooltip(props: TooltipWrapperProps) {
@@ -52,12 +59,17 @@ function WrappedTooltip(props: TooltipWrapperProps) {
     "contentProps",
     "trigger",
     "showArrow",
+    "portalled",
   ])
 
   return (
     <TooltipPrimitive.Root {...rprops}>
       <TooltipTrigger asChild={lprops.trigger} />
-      <TooltipContent showArrow={lprops.showArrow} {...lprops.contentProps}>
+      <TooltipContent
+        showArrow={lprops.showArrow}
+        portalled={lprops.portalled}
+        {...lprops.contentProps}
+      >
         {lprops.content}
       </TooltipContent>
     </TooltipPrimitive.Root>
