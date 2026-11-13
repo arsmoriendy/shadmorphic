@@ -156,12 +156,6 @@ export function TooltipContent(props: TooltipContentProps) {
   )
 }
 
-export type TooltipContextProps = ComponentProps<
-  typeof TooltipPrimitive.Context
->
-
-export const TooltipContext = TooltipPrimitive.Context
-
 /**
  * Positioning is Ark-native: pass `positioning` through the Root props, for
  * example `{ placement: "right", offset: { mainAxis: 4 } }`. There are no
@@ -215,5 +209,5 @@ export const Tooltip = Object.assign(TooltipField, {
   Arrow: TooltipArrow,
   ArrowTip: TooltipArrowTip,
   Provider: TooltipProvider,
-  Context: TooltipContext,
+  Context: TooltipPrimitive.Content,
 })
