@@ -42,22 +42,6 @@ export function TooltipTrigger(props: TooltipTriggerProps) {
   )
 }
 
-export type TooltipPositionerProps = ComponentProps<
-  typeof TooltipPrimitive.Positioner
->
-
-export function TooltipPositioner(props: TooltipPositionerProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <TooltipPrimitive.Positioner
-      data-slot="tooltip-positioner"
-      class={cm(tooltipPositionerVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
-}
-
 export type TooltipContentProps = ComponentProps<
   typeof TooltipPrimitive.Content
 > & {
@@ -69,7 +53,10 @@ export function TooltipContent(props: TooltipContentProps) {
 
   return (
     <Portal>
-      <TooltipPositioner>
+      <TooltipPrimitive.Positioner
+        data-slot="tooltip-positioner"
+        class={tooltipPositionerVariants()}
+      >
         <TooltipPrimitive.Content
           data-slot="tooltip-content"
           class={cm(tooltipContentVariants(), lprops.class)}
@@ -88,7 +75,7 @@ export function TooltipContent(props: TooltipContentProps) {
             </TooltipPrimitive.Arrow>
           </Show>
         </TooltipPrimitive.Content>
-      </TooltipPositioner>
+      </TooltipPrimitive.Positioner>
     </Portal>
   )
 }
@@ -135,7 +122,6 @@ export const Tooltip = Object.assign(WrappedTooltip, {
   Root: TooltipRoot,
   RootProvider: TooltipRootProvider,
   Trigger: TooltipTrigger,
-  Positioner: TooltipPositioner,
   Content: TooltipContent,
   Context: TooltipPrimitive.Context,
 })
