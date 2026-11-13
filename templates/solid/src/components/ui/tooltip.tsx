@@ -1,16 +1,7 @@
 import { Tooltip as TooltipPrimitive } from "@ark-ui/solid"
-import { cva } from "class-variance-authority"
 import { JSX, Show, splitProps } from "solid-js"
 import { Portal } from "solid-js/web"
 import { cm } from "#/utils/cm"
-
-export const tooltipPositionerVariants = cva("<< cm_tooltip_positioner_cva >>")
-
-export const tooltipContentVariants = cva("<< cm_tooltip_content_cva >>")
-
-export const tooltipArrowVariants = cva("<< cm_tooltip_arrow_cva >>")
-
-export const tooltipArrowTipVariants = cva("<< cm_tooltip_arrow_tip_cva >>")
 
 export function TooltipRoot(props: TooltipPrimitive.RootProps) {
   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
@@ -43,22 +34,22 @@ export function TooltipContent(props: TooltipContentProps) {
     <Portal>
       <TooltipPrimitive.Positioner
         data-slot="tooltip-positioner"
-        class={tooltipPositionerVariants()}
+        class="<< cm_tooltip_positioner_cva >>"
       >
         <TooltipPrimitive.Content
           data-slot="tooltip-content"
-          class={cm(tooltipContentVariants(), lprops.class)}
+          class={cm("<< cm_tooltip_content_cva >>", lprops.class)}
           {...rprops}
         >
           {lprops.children}
           <Show when={lprops.showArrow ?? true}>
             <TooltipPrimitive.Arrow
               data-slot="tooltip-arrow"
-              class={tooltipArrowVariants()}
+              class="<< cm_tooltip_arrow_cva >>"
             >
               <TooltipPrimitive.ArrowTip
                 data-slot="tooltip-arrow-tip"
-                class={tooltipArrowTipVariants()}
+                class="<< cm_tooltip_arrow_tip_cva >>"
               />
             </TooltipPrimitive.Arrow>
           </Show>
