@@ -5,10 +5,6 @@ import { Separator } from "#/components/ui/separator"
 import { cm } from "#/utils/cm"
 import { defineCvaConfig } from "#/utils/cva-types"
 
-export const itemGroupVariants = cva("<< cm_item_group_cva >>")
-
-export const itemSeparatorVariants = cva("<< cm_item_separator_cva >>")
-
 export const itemCva = defineCvaConfig({
   variants: {
     variant: {
@@ -48,7 +44,7 @@ export function Item(props: ItemProps) {
   )
 }
 
-export const itemMediaCva = defineCvaConfig({
+const itemMediaCva = defineCvaConfig({
   variants: {
     variant: {
       default: "<< cm_item_media_default_cva >>",
@@ -59,7 +55,7 @@ export const itemMediaCva = defineCvaConfig({
   defaultVariants: { variant: "default" },
 })
 
-export const itemMediaVariants = cva("<< cm_item_media_cva >>", itemMediaCva)
+const itemMediaVariants = cva("<< cm_item_media_cva >>", itemMediaCva)
 
 export type ItemMediaVariants = VariantProps<typeof itemMediaVariants>
 
@@ -78,8 +74,6 @@ export function ItemMedia(props: ItemMediaProps) {
   )
 }
 
-export const itemContentVariants = cva("<< cm_item_content_cva >>")
-
 export type ItemContentProps = ComponentProps<typeof ark.div>
 
 export function ItemContent(props: ItemContentProps) {
@@ -88,13 +82,11 @@ export function ItemContent(props: ItemContentProps) {
   return (
     <ark.div
       data-slot="item-content"
-      class={cm(itemContentVariants(), lprops.class)}
+      class={cm("<< cm_item_content_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
-
-export const itemTitleVariants = cva("<< cm_item_title_cva >>")
 
 export type ItemTitleProps = ComponentProps<typeof ark.div>
 
@@ -104,13 +96,11 @@ export function ItemTitle(props: ItemTitleProps) {
   return (
     <ark.div
       data-slot="item-title"
-      class={cm(itemTitleVariants(), lprops.class)}
+      class={cm("<< cm_item_title_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
-
-export const itemDescriptionVariants = cva("<< cm_item_description_cva >>")
 
 export type ItemDescriptionProps = ComponentProps<typeof ark.p>
 
@@ -120,13 +110,11 @@ export function ItemDescription(props: ItemDescriptionProps) {
   return (
     <ark.p
       data-slot="item-description"
-      class={cm(itemDescriptionVariants(), lprops.class)}
+      class={cm("<< cm_item_description_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
-
-export const itemActionsVariants = cva("<< cm_item_actions_cva >>")
 
 export type ItemActionsProps = ComponentProps<typeof ark.div>
 
@@ -136,13 +124,11 @@ export function ItemActions(props: ItemActionsProps) {
   return (
     <ark.div
       data-slot="item-actions"
-      class={cm(itemActionsVariants(), lprops.class)}
+      class={cm("<< cm_item_actions_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
-
-export const itemHeaderVariants = cva("<< cm_item_header_cva >>")
 
 export type ItemHeaderProps = ComponentProps<typeof ark.div>
 
@@ -152,13 +138,11 @@ export function ItemHeader(props: ItemHeaderProps) {
   return (
     <ark.div
       data-slot="item-header"
-      class={cm(itemHeaderVariants(), lprops.class)}
+      class={cm("<< cm_item_header_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
-
-export const itemFooterVariants = cva("<< cm_item_footer_cva >>")
 
 export type ItemFooterProps = ComponentProps<typeof ark.div>
 
@@ -168,7 +152,7 @@ export function ItemFooter(props: ItemFooterProps) {
   return (
     <ark.div
       data-slot="item-footer"
-      class={cm(itemFooterVariants(), lprops.class)}
+      class={cm("<< cm_item_footer_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -183,7 +167,7 @@ export function ItemGroup(props: ItemGroupProps) {
     <ark.div
       role="list"
       data-slot="item-group"
-      class={cm(itemGroupVariants(), lprops.class)}
+      class={cm("<< cm_item_group_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -198,7 +182,7 @@ export function ItemSeparator(props: ItemSeparatorProps) {
     <Separator
       data-slot="item-separator"
       orientation="horizontal"
-      class={cm(itemSeparatorVariants(), lprops.class)}
+      class={cm("<< cm_item_separator_cva >>", lprops.class)}
       {...rprops}
     />
   )
