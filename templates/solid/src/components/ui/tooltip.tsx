@@ -103,26 +103,23 @@ export type TooltipProps = Omit<
   "children"
 > & {
   content: JSX.Element | string
+  contentProps?: TooltipContentProps
   trigger: NonNullable<
     ComponentProps<typeof TooltipPrimitive.Trigger>["asChild"]
   >
   showArrow?: boolean
-  portalled?: boolean
-  disabled?: boolean
-  contentProps?: TooltipContentProps
 }
 
 function WrappedTooltip(props: TooltipProps) {
   const [lprops, rprops] = splitProps(props, [
     "content",
+    "contentProps",
     "trigger",
     "showArrow",
-    "disabled",
-    "contentProps",
   ])
 
   return (
-    <TooltipRoot disabled={lprops.disabled} {...rprops}>
+    <TooltipRoot {...rprops}>
       <TooltipTrigger asChild={lprops.trigger} />
       <TooltipContent
         showArrow={lprops.showArrow ?? true}
