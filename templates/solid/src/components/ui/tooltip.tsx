@@ -1,17 +1,6 @@
-import {
-  ark,
-  Tooltip as TooltipPrimitive,
-  useTooltipContext,
-} from "@ark-ui/solid"
+import { ark, Tooltip as TooltipPrimitive } from "@ark-ui/solid"
 import { cva } from "class-variance-authority"
-import {
-  ComponentProps,
-  createEffect,
-  JSX,
-  Show,
-  splitProps,
-  untrack,
-} from "solid-js"
+import { ComponentProps, JSX, Show, splitProps } from "solid-js"
 import { Portal } from "solid-js/web"
 import { cm } from "#/utils/cm"
 
@@ -116,10 +105,6 @@ export function TooltipArrowTip(props: TooltipArrowTipProps) {
   return <TooltipPrimitive.ArrowTip data-slot="tooltip-arrow-tip" {...props} />
 }
 
-function tooltipPlacement(side: TooltipSide, align: TooltipAlign) {
-  return align === "center" ? side : `${side}-${align}`
-}
-
 export type TooltipContentProps = ComponentProps<
   typeof TooltipPrimitive.Content
 > & {
@@ -142,30 +127,6 @@ export function TooltipContent(props: TooltipContentProps) {
     "showArrow",
     "portalled",
   ])
-  const tooltip = useTooltipContext()
-
-  createEffect(() => {
-    const hasPositioning =
-      lprops.side !== undefined ||
-      lprops.align !== undefined ||
-      lprops.sideOffset !== undefined ||
-      lprops.alignOffset !== undefined
-
-    if (!hasPositioning) return
-
-    const positioning = {
-      placement: tooltipPlacement(
-        lprops.side ?? "top",
-        lprops.align ?? "center"
-      ),
-      offset: {
-        mainAxis: lprops.sideOffset ?? 4,
-        crossAxis: lprops.alignOffset ?? 0,
-      },
-    }
-
-    untrack(() => tooltip().reposition(positioning))
-  })
 
   const positioner = () => (
     <TooltipPositioner>
@@ -181,7 +142,7 @@ export function TooltipContent(props: TooltipContentProps) {
   )
 
   return (
-    <Show when={lprops.portalled ?? true} fallback={positioner}>
+    <Show when={lprops.portalled ?? true} fallback={positioner()}>
       <Portal>{positioner()}</Portal>
     </Show>
   )
