@@ -112,7 +112,7 @@ export type TooltipProps = Omit<
   contentProps?: TooltipContentProps
 }
 
-function TooltipField(props: TooltipProps) {
+function WrappedTooltip(props: TooltipProps) {
   const [lprops, rprops] = splitProps(props, [
     "content",
     "trigger",
@@ -134,7 +134,7 @@ function TooltipField(props: TooltipProps) {
   )
 }
 
-export const Tooltip = Object.assign(TooltipField, {
+export const Tooltip = Object.assign(WrappedTooltip, {
   Root: TooltipRoot,
   RootProvider: TooltipRootProvider,
   Trigger: TooltipTrigger,
