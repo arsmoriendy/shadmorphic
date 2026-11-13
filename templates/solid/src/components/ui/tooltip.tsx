@@ -3,14 +3,6 @@ import { JSX, Show, splitProps } from "solid-js"
 import { Portal } from "solid-js/web"
 import { cm } from "#/utils/cm"
 
-export function TooltipRoot(props: TooltipPrimitive.RootProps) {
-  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
-}
-
-export function TooltipRootProvider(props: TooltipPrimitive.RootProviderProps) {
-  return <TooltipPrimitive.RootProvider data-slot="tooltip" {...props} />
-}
-
 export function TooltipTrigger(props: TooltipPrimitive.TriggerProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
@@ -78,19 +70,19 @@ function WrappedTooltip(props: TooltipWrapperProps) {
   ])
 
   return (
-    <TooltipRoot {...rprops}>
+    <TooltipPrimitive.Root {...rprops}>
       <TooltipTrigger asChild={lprops.trigger} />
       <TooltipContent showArrow={lprops.showArrow} {...lprops.contentProps}>
         {lprops.content}
       </TooltipContent>
-    </TooltipRoot>
+    </TooltipPrimitive.Root>
   )
 }
 
 export const Tooltip = Object.assign(WrappedTooltip, {
-  Root: TooltipRoot,
-  RootProvider: TooltipRootProvider,
   Trigger: TooltipTrigger,
   Content: TooltipContent,
+  Root: TooltipPrimitive.Root,
+  RootProvider: TooltipPrimitive.RootProvider,
   Context: TooltipPrimitive.Context,
 })
