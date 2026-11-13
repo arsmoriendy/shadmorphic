@@ -204,9 +204,12 @@ Two submodules are references, not runtime dependencies:
 ### Choosing a component API
 
 shadcn commonly exports one wrapper component. Park UI commonly exports atomic
-styled parts. When the references disagree on API shape or granularity, stop
-and ask the user which convention to use. Present these options with pros and
-cons:
+styled parts. For now, default to shadcn's composition structure: keep its part
+names, grouping, and call-site shape, and do not add extra atomic parts or new
+wrapper layers unless the user asks.
+
+When the references disagree on API shape or granularity, stop and ask the user
+which convention to use. Present these options with pros and cons:
 
 1. shadcn wrapper: closest to upstream, simple call sites, but hides Ark's
    parts and is less composable.
@@ -244,6 +247,8 @@ Do not choose silently. Present them as the structured options described in
      Solid/Ark and token mappings. Reference each key from the component as
      `<< cm_<part>_cva >>`; do not inline the class strings in the TSX.
    - Compose Ark UI primitives and style with CVA where variants exist.
+   - Mirror shadcn's part list, names, and grouping; do not invent extra atomic
+     parts or wrapper layers unless requested.
    - Use `defineCvaConfig` when variants need literal inference. Variant-less
      parts reference their context key directly in `class` instead of wrapping
      it in a base-only `cva`.
