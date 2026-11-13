@@ -137,5 +137,5 @@ export const Tooltip = Object.assign(WrappedTooltip, {
   Trigger: TooltipTrigger,
   Positioner: TooltipPositioner,
   Content: TooltipContent,
-  Context: TooltipPrimitive.Content,
+  Context: TooltipPrimitive.Context,
 })
