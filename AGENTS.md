@@ -170,6 +170,8 @@ cannot do.
   `src/components/*-showcase.tsx` renders demos; `src/routes/components/*.tsx`
   mounts a showcase. A new component normally touches all three places plus a
   `context/<name>.json5` file for its class strings.
+- `src/lib/` holds shared non-visual helpers. `maybe-portalled.tsx` provides
+  `MaybePortalled`, the portal switch for floating components.
 - `#/*` maps to `src/*` via `tsconfig.json`, and `vite.config.ts` enables
   `resolve.tsconfigPaths`. Use `#/...` imports, not relative chains.
 - `vite.config.ts` holds the SolidStart v2 and Tailwind plugins
@@ -230,6 +232,7 @@ Do not choose silently. Present them as the structured options described in
 | Separator   | shadcn wrapper | `<Separator />`; `orientation` is `horizontal` (default) or `vertical`                                                                                         |
 | Skeleton    | shadcn wrapper | `<Skeleton />`                                                                                                                                                 |
 | Spinner     | shadcn wrapper | `<Spinner />`; renders `role="status"`                                                                                                                         |
+| Tooltip     | hybrid         | `<Tooltip content trigger showArrow portalled />` plus `Tooltip.Root`, `.RootProvider`, `.Trigger`, `.Positioner`, `.Content`, `.Arrow`, `.ArrowTip`, `.Context`; positioning on Root; `Content` bundles portal + positioner + arrow |
 
 ### Porting checklist
 
@@ -240,11 +243,19 @@ Do not choose silently. Present them as the structured options described in
      preserving them verbatim where possible; adapt only the documented
      Solid/Ark and token mappings. Reference each key from the component as
      `<< cm_<part>_cva >>`; do not inline the class strings in the TSX.
-   - Compose Ark UI primitives and style with CVA.
-   - Use `defineCvaConfig` when variants need literal inference; for
-     variant-less ports, export a base-only `cva(...)`.
-   - Use `cm` for class merging and `splitProps` for prop forwarding.
-   - Put `data-slot` on each rendered part.
+   - Compose Ark UI primitives and style with CVA where variants exist.
+   - Use `defineCvaConfig` when variants need literal inference. Variant-less
+     parts reference their context key directly in `class` instead of wrapping
+     it in a base-only `cva`.
+   - Use `cm` only when merging two or more class sources (base, variants,
+     caller); a part with one class source uses its placeholder directly. Use
+     `splitProps` for prop forwarding.
+   - Add `data-slot` only when a shipped class references it (for example
+     `tooltip-content` used by Kbd) or Ark has no primitive for that element.
+     Confirm the part renders DOM before adding one, and never put slots on
+     renderless roots.
+   - For floating components, follow `## Floating components` (root
+     `positioning`, `MaybePortalled`, render-prop trigger, inline showcase).
    - Ignore `morph` unless explicitly requested.
    - Inline lucide icons as SVGs; do not add an icon dependency.
    - In hybrid components, the wrapper's `class` targets the visual part (for
@@ -263,30 +274,41 @@ Do not choose silently. Present them as the structured options described in
 - `className` -> `class`
 - Base UI `data-checked` / `data-unchecked` -> Ark
   `data-[state=checked]` / `data-[state=unchecked]`
+- Base UI `data-open` / `data-closed` -> Ark
+  `data-[state=open]` / `data-[state=closed]`
 - `aria-invalid:` -> `data-[invalid]:`, driven by the Ark `invalid` prop
 - `disabled:` -> `data-[disabled]:`
 - `focus-visible:` -> `data-[focus-visible]:` when styling an Ark control
+- Base UI `side` / `align` / `sideOffset` / `alignOffset` -> Ark `positioning`
+  on the root (`placement`, `offset.mainAxis`, `offset.crossAxis`)
+- Base UI `render` -> Ark `asChild` render prop
+- shadcn `Arrow` -> Ark `Arrow` (size/background vars) + `ArrowTip` (rotated
+  and colored by Ark)
 - `*-foreground` tokens -> `*-fg` tokens (`primary-fg`, `muted-fg`, ...)
 - `bg-background` / `text-foreground` -> `bg-bg` / `text-fg`
 
 ## Component conventions
 
-- Compose Ark UI primitives (`@ark-ui/solid`, or the `ark.*` namespace) and
-  style them with `class-variance-authority`. `Button` is the exception: it
-  renders a plain `<button>` but takes `ComponentProps<typeof ark.button>`.
+- Compose Ark UI primitives (`@ark-ui/solid`, or the `ark.*` namespace).
+  `Button` is the exception: it renders a plain `<button>` but takes
+  `ComponentProps<typeof ark.button>`.
 - Define CVA configs with `defineCvaConfig({...})` from `#/utils/cva-types` so
   variant literal types survive; derive prop types with `VariantProps` and
-  `ComponentProps<typeof ark.…>`. Variant-less components export a base-only
-  `cva` instead.
-- Keep CVA class strings in `context/<name>.json5` as `cm_<part>_cva` keys and
-  reference them from the component (for example `cva("<< cm_input_cva >>")`).
-  Do not inline the strings in the TSX. Keys from all context files merge into
-  one namespace, so keep them unique.
+  `ComponentProps<typeof ark.…>`. Variant-less parts reference their context
+  key directly in `class`; only variant-bearing components use `cva`.
+- Prefer Ark namespace prop types (`TooltipPrimitive.RootProps`,
+  `TriggerProps`, ...) when they exist; use `ComponentProps<typeof ark.x>` for
+  plain factory elements.
+- Keep class strings in `context/<name>.json5` as `cm_<part>_cva` keys and
+  reference them from the component, either as a `cva` base or directly in
+  `class`. Do not inline the strings in the TSX. Keys from all context files
+  merge into one namespace, so keep them unique.
 - Name class helpers `<part>Variants` (for example `buttonVariants` and
   `checkboxControlVariants`), and export the config as `<name>Cva` when a
   showcase needs it (for example `buttonCva`).
-- Use `cm` from `#/utils/cm` (not a `cn` helper) to merge base, variant, and
-  caller classes.
+- Use `cm` from `#/utils/cm` (not a `cn` helper) only when merging two or more
+  class sources (base, variants, caller); a part with one class source uses its
+  placeholder directly.
 - Use `splitProps` to peel off `class`/variant props before forwarding the rest.
   Name the tuple `[lprops, rprops]` as in `button.tsx`, and forward `rprops`.
   Do not destructure Solid props.
@@ -294,10 +316,38 @@ Do not choose silently. Present them as the structured options described in
   emit `data-invalid` (see `input.tsx` and `textarea.tsx`).
 - For a new component, do not add `morph` unless requested. Today only
   `Button` has it. `CvaShowcase` excludes it from the variant list and renders
-  every other variant value twice: flat and with `morph: true`.
+  the second `morph` row only when the config declares a `morph` variant.
 - Inline lucide icons as SVGs; do not add an icon dependency.
 - In hybrid components, the wrapper's `class` targets the visual part (for
   example `Control`), while atomic parts accept their own `class`.
+
+## Floating components
+
+Applies to tooltip, dialog, and the later popover, menu, select, combobox,
+sheet, and toast ports.
+
+- Position through Ark, not shadcn: pass `positioning` (`placement`,
+  `offset.mainAxis`, `offset.crossAxis`) to the Ark root. Never add
+  content-level `side`/`align`/`sideOffset`/`alignOffset` props.
+- Build one callable wrapper and attach the raw Ark namespace:
+  `Object.assign(Wrapper, { ...Primitive, Trigger, Content })`. Override only
+  the parts that need styling or props.
+- Do not wrap renderless roots, and do not add API-parity stubs such as a
+  provider or popup with no behavior.
+- Ark's `asChild` is a render prop. Wrappers forward `trigger` typed as
+  `NonNullable<TriggerProps["asChild"]>` instead of wrapping interactive
+  children in an extra element.
+- Portals go through `MaybePortalled` from `#/lib/maybe-portalled`; expose
+  `portalled?: boolean` (default `true`). Showcases pass `portalled={false}` so
+  `LightDarkShowcase`'s `.dark` wrapper applies. Ad-hoc portal logic should
+  migrate to the helper when the component is touched.
+- Keep Ark defaults (`placement: "bottom"`, zero offset); demos opt into
+  shadcn spacing with `offset: { mainAxis: 4 }`.
+- Arrow vars (`--arrow-size`, `--arrow-background`) belong on `Arrow`;
+  `ArrowTip` is rotated and colored by Ark. Do not copy shadcn's arrow offsets
+  or a second rotation.
+- Floating demos render inline and may use `open` to show both previews. Modal
+  demos must not use `defaultOpen`, because the showcase renders twice.
 
 ## Styling
 
@@ -310,6 +360,8 @@ Do not choose silently. Present them as the structured options described in
   exists but `--color-background` does not, so `bg-background` is not valid;
   `info`, `success`, `warning`, and `error` also have CSS vars but no utility
   mappings yet. Add the mapping in `app.css` before using a new token.
+- Floating placement animations use Ark's `data-[side=…]` attributes; do not
+  add side props just to drive them.
 - Emitted TSX follows `templates/solid/.prettierrc`: no semicolons, double
   quotes, 2 spaces, 80 columns, LF, and `trailingComma: "es5"`.
   `prettier-plugin-tailwindcss` sorts classes using `app.css`; its
