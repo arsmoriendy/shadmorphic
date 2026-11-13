@@ -59,11 +59,6 @@ export function TooltipContent(props: TooltipContentProps) {
   )
 }
 
-/**
- * Positioning is Ark-native: pass `positioning` through the Root props, for
- * example `{ placement: "right", offset: { mainAxis: 4 } }`. There are no
- * shadcn `side`/`align` props on the content.
- */
 export type TooltipWrapperProps = Omit<
   TooltipPrimitive.RootProps,
   "children"
