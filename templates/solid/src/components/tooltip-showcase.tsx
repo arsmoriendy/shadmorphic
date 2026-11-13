@@ -184,7 +184,7 @@ export default function TooltipShowcase() {
                 </Button>
               )}
             />
-            <Tooltip.Content portalled={false}>Atomic tooltip</Tooltip.Content>
+            <Tooltip.Content>Atomic tooltip</Tooltip.Content>
           </Tooltip.Root>
         </div>
       </section>

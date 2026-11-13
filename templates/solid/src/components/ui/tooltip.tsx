@@ -58,20 +58,6 @@ export function TooltipPositioner(props: TooltipPositionerProps) {
   )
 }
 
-export type TooltipPopupProps = ComponentProps<typeof TooltipPrimitive.Content>
-
-export function TooltipPopup(props: TooltipPopupProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
-
-  return (
-    <TooltipPrimitive.Content
-      data-slot="tooltip-content"
-      class={cm(tooltipContentVariants(), lprops.class)}
-      {...rprops}
-    />
-  )
-}
-
 export type TooltipArrowProps = ComponentProps<typeof TooltipPrimitive.Arrow>
 
 export function TooltipArrow(props: TooltipArrowProps) {
@@ -114,14 +100,18 @@ export function TooltipContent(props: TooltipContentProps) {
   return (
     <Portal>
       <TooltipPositioner>
-        <TooltipPopup class={lprops.class} {...rprops}>
+        <TooltipPrimitive.Content
+          data-slot="tooltip-content"
+          class={cm(tooltipContentVariants(), lprops.class)}
+          {...rprops}
+        >
           {lprops.children}
           <Show when={lprops.showArrow ?? true}>
             <TooltipArrow>
               <TooltipArrowTip />
             </TooltipArrow>
           </Show>
-        </TooltipPopup>
+        </TooltipPrimitive.Content>
       </TooltipPositioner>
     </Portal>
   )
@@ -173,7 +163,6 @@ export const Tooltip = Object.assign(TooltipField, {
   RootProvider: TooltipRootProvider,
   Trigger: TooltipTrigger,
   Positioner: TooltipPositioner,
-  Popup: TooltipPopup,
   Content: TooltipContent,
   Arrow: TooltipArrow,
   ArrowTip: TooltipArrowTip,
