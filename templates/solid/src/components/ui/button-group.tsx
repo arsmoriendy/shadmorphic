@@ -20,12 +20,6 @@ export const buttonGroupVariants = cva(
   buttonGroupCva
 )
 
-export const buttonGroupTextVariants = cva("<< cm_button_group_text_cva >>")
-
-export const buttonGroupSeparatorVariants = cva(
-  "<< cm_button_group_separator_cva >>"
-)
-
 export type ButtonGroupProps = ComponentProps<typeof ark.div> &
   VariantProps<typeof buttonGroupVariants>
 
@@ -55,7 +49,7 @@ export function ButtonGroupText(props: ButtonGroupTextProps) {
   return (
     <ark.div
       data-slot="button-group-text"
-      class={cm(buttonGroupTextVariants(), lprops.class)}
+      class={cm("<< cm_button_group_text_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -71,7 +65,7 @@ export function ButtonGroupSeparator(props: ButtonGroupSeparatorProps) {
     <Separator
       data-slot="button-group-separator"
       orientation={orientation()}
-      class={cm(buttonGroupSeparatorVariants(), lprops.class)}
+      class={cm("<< cm_button_group_separator_cva >>", lprops.class)}
       {...rprops}
     />
   )
