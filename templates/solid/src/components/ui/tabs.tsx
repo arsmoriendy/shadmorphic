@@ -1,10 +1,8 @@
 import { Tabs as TabsPrimitive } from "@ark-ui/solid"
 import { cva, VariantProps } from "class-variance-authority"
-import { ComponentProps, splitProps } from "solid-js"
+import { splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 import { defineCvaConfig } from "#/utils/cva-types"
-
-export const tabsRootVariants = cva("<< cm_tabs_root_cva >>")
 
 export const tabsListCva = defineCvaConfig({
   variants: {
@@ -18,43 +16,33 @@ export const tabsListCva = defineCvaConfig({
 
 export const tabsListVariants = cva("<< cm_tabs_list_cva >>", tabsListCva)
 
-export const tabsTriggerVariants = cva("<< cm_tabs_trigger_cva >>")
-
-export const tabsContentVariants = cva("<< cm_tabs_content_cva >>")
-
-export const tabsIndicatorVariants = cva("<< cm_tabs_indicator_cva >>")
-
-export type TabsRootProps = ComponentProps<typeof TabsPrimitive.Root>
+export type TabsRootProps = TabsPrimitive.RootProps
 
 export function TabsRoot(props: TabsRootProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <TabsPrimitive.Root
-      data-slot="tabs"
-      class={cm(tabsRootVariants(), lprops.class)}
+      class={cm("<< cm_tabs_root_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type TabsRootProviderProps = ComponentProps<
-  typeof TabsPrimitive.RootProvider
->
+export type TabsRootProviderProps = TabsPrimitive.RootProviderProps
 
 export function TabsRootProvider(props: TabsRootProviderProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <TabsPrimitive.RootProvider
-      data-slot="tabs"
-      class={cm(tabsRootVariants(), lprops.class)}
+      class={cm("<< cm_tabs_root_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type TabsListProps = ComponentProps<typeof TabsPrimitive.List> &
+export type TabsListProps = TabsPrimitive.ListProps &
   VariantProps<typeof tabsListVariants>
 
 export function TabsList(props: TabsListProps) {
@@ -62,7 +50,6 @@ export function TabsList(props: TabsListProps) {
 
   return (
     <TabsPrimitive.List
-      data-slot="tabs-list"
       data-variant={lprops.variant ?? "default"}
       class={cm(tabsListVariants({ variant: lprops.variant }), lprops.class)}
       {...rprops}
@@ -70,48 +57,45 @@ export function TabsList(props: TabsListProps) {
   )
 }
 
-export type TabsTriggerProps = ComponentProps<typeof TabsPrimitive.Trigger>
+export type TabsTriggerProps = TabsPrimitive.TriggerProps
 
 export function TabsTrigger(props: TabsTriggerProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <TabsPrimitive.Trigger
-      data-slot="tabs-trigger"
-      class={cm(tabsTriggerVariants(), lprops.class)}
+      class={cm("<< cm_tabs_trigger_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type TabsContentProps = ComponentProps<typeof TabsPrimitive.Content>
+export type TabsContentProps = TabsPrimitive.ContentProps
 
 export function TabsContent(props: TabsContentProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <TabsPrimitive.Content
-      data-slot="tabs-content"
-      class={cm(tabsContentVariants(), lprops.class)}
+      class={cm("<< cm_tabs_content_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type TabsIndicatorProps = ComponentProps<typeof TabsPrimitive.Indicator>
+export type TabsIndicatorProps = TabsPrimitive.IndicatorProps
 
 export function TabsIndicator(props: TabsIndicatorProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <TabsPrimitive.Indicator
-      data-slot="tabs-indicator"
-      class={cm(tabsIndicatorVariants(), lprops.class)}
+      class={cm("<< cm_tabs_indicator_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type TabsContextProps = ComponentProps<typeof TabsPrimitive.Context>
+export type TabsContextProps = TabsPrimitive.ContextProps
 
 export const TabsContext = TabsPrimitive.Context

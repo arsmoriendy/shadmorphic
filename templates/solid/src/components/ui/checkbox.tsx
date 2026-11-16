@@ -2,57 +2,43 @@ import {
   Checkbox as CheckboxPrimitive,
   useCheckboxContext,
 } from "@ark-ui/solid"
-import { cva } from "class-variance-authority"
 import { ComponentProps, JSX, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
-export const checkboxRootVariants = cva("<< cm_checkbox_root_cva >>")
-
-export const checkboxControlVariants = cva("<< cm_checkbox_control_cva >>")
-
-export const checkboxLabelVariants = cva("<< cm_checkbox_label_cva >>")
-
-export const checkboxIndicatorVariants = cva("<< cm_checkbox_indicator_cva >>")
-
-export type CheckboxRootProps = ComponentProps<typeof CheckboxPrimitive.Root>
+export type CheckboxRootProps = CheckboxPrimitive.RootProps
 
 export function CheckboxRoot(props: CheckboxRootProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <CheckboxPrimitive.Root
-      data-slot="checkbox"
-      class={cm(checkboxRootVariants(), lprops.class)}
+      class={cm("<< cm_checkbox_root_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type CheckboxControlProps = ComponentProps<
-  typeof CheckboxPrimitive.Control
->
+export type CheckboxControlProps = CheckboxPrimitive.ControlProps
 
 export function CheckboxControl(props: CheckboxControlProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <CheckboxPrimitive.Control
-      data-slot="checkbox-control"
-      class={cm(checkboxControlVariants(), lprops.class)}
+      class={cm("<< cm_checkbox_control_cva >>", lprops.class)}
       {...rprops}
     />
   )
 }
 
-export type CheckboxLabelProps = ComponentProps<typeof CheckboxPrimitive.Label>
+export type CheckboxLabelProps = CheckboxPrimitive.LabelProps
 
 export function CheckboxLabel(props: CheckboxLabelProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
   return (
     <CheckboxPrimitive.Label
-      data-slot="checkbox-label"
-      class={cm(checkboxLabelVariants(), lprops.class)}
+      class={cm("<< cm_checkbox_label_cva >>", lprops.class)}
       {...rprops}
     />
   )
@@ -73,7 +59,6 @@ export function CheckboxIndicator(props: CheckboxIndicatorProps) {
   return (
     <CheckboxPrimitive.Indicator
       indeterminate={checkbox().indeterminate}
-      data-slot="checkbox-indicator"
       class="grid place-content-center text-current transition-none"
     >
       <svg
@@ -85,7 +70,7 @@ export function CheckboxIndicator(props: CheckboxIndicatorProps) {
         stroke-linejoin="round"
         aria-hidden="true"
         {...rprops}
-        class={cm(checkboxIndicatorVariants(), lprops.class)}
+        class={cm("<< cm_checkbox_indicator_cva >>", lprops.class)}
       >
         {lprops.children ??
           (checkbox().indeterminate ? (
