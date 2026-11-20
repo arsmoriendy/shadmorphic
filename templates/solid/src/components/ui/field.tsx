@@ -178,11 +178,7 @@ export function FieldSeparator(props: FieldSeparatorProps) {
   )
 }
 
-export type FieldErrorProps = Omit<
-  FieldPrimitive.ErrorTextProps,
-  "children"
-> & {
-  children?: JSX.Element
+export type FieldErrorProps = FieldPrimitive.ErrorTextProps & {
   errors?: Array<{ message?: string } | undefined>
 }
 
@@ -220,12 +216,12 @@ export function FieldError(props: FieldErrorProps) {
   return (
     <Show when={content()}>
       <FieldPrimitive.ErrorText
+        {...rprops}
         asChild={(errorProps) => (
           <ark.div
             {...errorProps()}
             role="alert"
             class={cm("<< cm_field_error_cva >>", lprops.class)}
-            {...rprops}
           >
             {content()}
           </ark.div>
