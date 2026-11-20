@@ -24,11 +24,7 @@ export default function FieldShowcase() {
         <div class="w-full max-w-md">
           <Field id="field-email">
             <FieldLabel>Email</FieldLabel>
-            <Input
-              id="field-email"
-              type="email"
-              placeholder="me@example.com"
-            />
+            <Input id="field-email" type="email" placeholder="me@example.com" />
             <FieldDescription>
               We only use this address for account notifications.
             </FieldDescription>
