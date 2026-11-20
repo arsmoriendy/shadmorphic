@@ -129,3 +129,12 @@
   --font-heading: var(--font-heading);
   --font-display: var(--font-display);
 }
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-bg text-fg;
+  }
+}
