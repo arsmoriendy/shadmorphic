@@ -211,9 +211,7 @@ export default function ItemShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Compact rows</h2>
-        <div
-          class="w-full max-w-md rounded-lg border border-border bg-bg p-1"
-        >
+        <div class="w-full max-w-md rounded-lg border border-border bg-bg p-1">
           <Item size="xs">
             <ItemMedia variant="icon">
               <CopyIcon />
@@ -264,22 +262,25 @@ export default function ItemShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Link</h2>
-        <Item asChild class="w-full max-w-md">
-          <a href="#">
-            <ItemMedia variant="icon">
-              <ExternalLinkIcon />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>Read the documentation</ItemTitle>
-              <ItemDescription>
-                Rendered as an anchor through the asChild prop.
-              </ItemDescription>
-            </ItemContent>
-            <ItemActions>
-              <ChevronRightIcon />
-            </ItemActions>
-          </a>
-        </Item>
+        <Item
+          class="w-full max-w-md"
+          asChild={(itemProps) => (
+            <a {...itemProps()} href="#">
+              <ItemMedia variant="icon">
+                <ExternalLinkIcon />
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>Read the documentation</ItemTitle>
+                <ItemDescription>
+                  Rendered as an anchor through the asChild prop.
+                </ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                <ChevronRightIcon />
+              </ItemActions>
+            </a>
+          )}
+        />
       </section>
 
       <section class="flex flex-col gap-2">
