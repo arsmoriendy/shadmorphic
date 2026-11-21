@@ -1,5 +1,6 @@
 "use client"
 
+import { createUniqueId } from "solid-js"
 import { Button } from "#/components/ui/button"
 import { Checkbox } from "#/components/ui/checkbox"
 import {
@@ -15,6 +16,64 @@ import {
   FieldTitle,
 } from "#/components/ui/field"
 import { Input } from "#/components/ui/input"
+
+type CardCheckboxProps = {
+  id: string
+  labelId: string
+  descriptionId: string
+}
+
+/**
+ * Renders a non-label checkbox root: the card's outer `FieldLabel` is the only
+ * label, avoiding a label nested inside a label.
+ */
+function CardCheckbox(props: CardCheckboxProps) {
+  return (
+    <Checkbox.Root
+      ids={{ hiddenInput: props.id }}
+      asChild={(rootProps) => <span {...rootProps()} />}
+    >
+      <Checkbox.Control>
+        <Checkbox.Indicator />
+      </Checkbox.Control>
+      <Checkbox.HiddenInput
+        aria-labelledby={props.labelId}
+        aria-describedby={props.descriptionId}
+      />
+    </Checkbox.Root>
+  )
+}
+
+type CheckboxCardProps = {
+  title: string
+  description: string
+}
+
+function CheckboxCard(props: CheckboxCardProps) {
+  const id = createUniqueId()
+  const labelId = createUniqueId()
+  const descriptionId = createUniqueId()
+
+  return (
+    <Field ids={{ control: id }}>
+      <FieldLabel>
+        <Field orientation="horizontal">
+          <CardCheckbox
+            id={id}
+            labelId={labelId}
+            descriptionId={descriptionId}
+          />
+          <FieldContent>
+            <FieldTitle id={labelId}>{props.title}</FieldTitle>
+            <FieldDescription id={descriptionId}>
+              {props.description}
+            </FieldDescription>
+          </FieldContent>
+        </Field>
+      </FieldLabel>
+    </Field>
+  )
+}
 
 export default function FieldShowcase() {
   return (
@@ -211,32 +270,14 @@ export default function FieldShowcase() {
       <section class="flex flex-col gap-3">
         <h2 class="text-sm font-medium">Checkbox card</h2>
         <FieldGroup class="max-w-md">
-          <Field ids={{ control: "field-card-email" }}>
-            <FieldLabel>
-              <Field orientation="horizontal">
-                <Checkbox ids={{ hiddenInput: "field-card-email" }} />
-                <FieldContent>
-                  <FieldTitle>Email</FieldTitle>
-                  <FieldDescription>
-                    Receive order receipts by email.
-                  </FieldDescription>
-                </FieldContent>
-              </Field>
-            </FieldLabel>
-          </Field>
-          <Field ids={{ control: "field-card-sms" }}>
-            <FieldLabel>
-              <Field orientation="horizontal">
-                <Checkbox ids={{ hiddenInput: "field-card-sms" }} />
-                <FieldContent>
-                  <FieldTitle>SMS</FieldTitle>
-                  <FieldDescription>
-                    Receive delivery updates by text message.
-                  </FieldDescription>
-                </FieldContent>
-              </Field>
-            </FieldLabel>
-          </Field>
+          <CheckboxCard
+            title="Email"
+            description="Receive order receipts by email."
+          />
+          <CheckboxCard
+            title="SMS"
+            description="Receive delivery updates by text message."
+          />
         </FieldGroup>
       </section>
     </div>
