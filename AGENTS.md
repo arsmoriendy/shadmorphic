@@ -36,16 +36,16 @@ project-specific rule wins.
   SolidJS app, which still lives on `master` and in pre-`1b08d01` history. Use
   `master` as the reference for the target output; do not merge its code into
   this branch.
-- `templates/` holds the source tree; the emitted app lives under
-  `templates/solid/`. `output/` is generated and gitignored. With the default
-  glob, it mirrors each source path relative to `templates/`, so
-  `templates/solid/src/components/ui/button.tsx` writes
+- `templates/solid/` holds the source app; `output/` is generated and
+  gitignored. With the default glob, output mirrors each source path relative
+  to `templates/`, so `templates/solid/src/components/ui/button.tsx` writes
   `output/solid/src/components/ui/button.tsx`. Never edit `output/`.
 - `context/` holds the CVA class strings used by the templates; see
-  `## Component conventions`. `context/index.json5` has shared entries and the
-  other files are per-component.
-- `.ignore` hides `cn-4.23-nova/`, `park-ui/`, and `templates/` from ripgrep;
-  see `## Harness tools` before searching.
+  `## Component conventions`. Small components keep their strings in
+  `context/index.json5`; larger multi-part components get
+  `context/<name>.json5`.
+- `.ignore` hides `cn-4.23-nova/`, `park-ui/`, and `templates/` from `grep`
+  and `glob`; see `## Harness tools` before searching.
 - `.gitmodules` declares `cn-4.23-nova` and `park-ui` as reference-only
   submodules. They are not needed to build and may be checked out locally;
   treat them as read-only and do not run `git submodule update` unless asked.
@@ -57,9 +57,9 @@ cannot do.
 
 - Read files with `read`, not `cat`, `head`, `tail`, `less`, or `wc`.
 - List and find files with `glob`, not `ls`, `find`, or `tree`.
-- Search contents with `grep`, not the shell's `grep`, `rg`, or `ag`. The
-  `.ignore` file hides `templates/`, so pass an explicit path when searching
-  templates.
+- Search contents with `grep`, not the shell's `grep`, `rg`, or `ag`. `.ignore`
+  hides `templates/` from both `grep` and `glob`, so pass an explicit path
+  inside it when searching or listing templates.
 - Change files with `edit` (targeted) or `write` (full replacement), not `sed`,
   `awk`, `perl -i`, `tee`, redirection, or heredocs.
 - Run one operation per shell call; do not chain commands or insert separators
@@ -128,8 +128,9 @@ cannot do.
 - CVA class strings live in `context/*.json5` under `cm_<part>_cva` keys;
   components reference them as `<< cm_<part>_cva >>`. Add the key before
   referencing it, or rendering fails. Keys from all files share one namespace,
-  so keep names unique. `context/index.json5` holds shared entries and the
-  per-component files follow the component name.
+  so keep names unique. Small components keep their strings in
+  `context/index.json5`; larger multi-part components get
+  `context/<name>.json5`.
 - At startup, every template is rendered, then every non-template file is
   copied. The watcher then listens recursively on the templates directory.
   Excluded paths are skipped during template loading, copying, and event
@@ -171,7 +172,8 @@ cannot do.
 - `src/components/ui/` holds the ported components;
   `src/components/*-showcase.tsx` renders demos; `src/routes/components/*.tsx`
   mounts a showcase. A new component normally touches all three places plus a
-  `context/<name>.json5` file for its class strings.
+  context file: `context/<name>.json5` for larger multi-part components, or
+  `context/index.json5` for small ones.
 - `src/lib/` holds shared non-visual helpers. `maybe-portalled.tsx` provides
   `MaybePortalled`, the portal switch for floating components.
 - `#/*` maps to `src/*` via `tsconfig.json`, and `vite.config.ts` enables
@@ -190,11 +192,12 @@ Two submodules are references, not runtime dependencies:
   `packages/ui/src/components/<name>.tsx` for the public API, visual target,
   and behavior. It is React/Base UI.
 - Port shadcn's classes as literally as possible. Put the resulting strings in
-  `context/<name>.json5` and treat the upstream class strings as the styling
-  source of truth; keep them verbatim and change them only where Solid/Ark
-  markup or the token mappings below require it, or there are variable
-  deviations like shadcn's `background` to shadmorphic's `bg` (and the
-  `foreground` -> `fg` counterpart). Keep those deviations minimal and local.
+  `context/` (see `## Component conventions`) and treat the upstream class
+  strings as the styling source of truth; keep them verbatim and change them
+  only where Solid/Ark markup or the token mappings below require it, or there
+  are variable deviations like shadcn's `background` to shadmorphic's `bg`
+  (and the `foreground` -> `fg` counterpart). Keep those deviations minimal
+  and local.
 - `park-ui/` is the Ark UI reference. Use
   `components/solid/src/components/ui/<name>.tsx` for Solid/Ark composition,
   `components/solid/src/examples/<name>/` for usage patterns, and
@@ -223,32 +226,29 @@ which convention to use. Present these options with pros and cons:
 Do not choose silently. Present them as the structured options described in
 `## Agent conventions`, and record the decision here.
 
-| Component   | Convention     | API surface                                                                                                                                                    |
-| ----------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Button      | shadcn wrapper | `<Button />`; upstream `variant` is renamed `scheme`; `morph` is an opt-in boolean variant                                                                     |
-| Input       | shadcn wrapper | `<Input />`; `invalid` prop emits `data-invalid`                                                                                                               |
-| Textarea    | shadcn wrapper | `<Textarea />`; same `invalid` → `data-invalid` pattern                                                                                                        |
-| Checkbox    | hybrid         | `<Checkbox />` plus `Checkbox.Root`, `.Control`, `.Indicator`, `.Label`, `.HiddenInput`                                                                        |
-| Table       | shadcn atomic  | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, `TableCaption`; `Table` adds an overflow container                    |
-| Tabs        | park-ui atomic | `TabsRoot`, `TabsRootProvider`, `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, `TabsContext`; `default`/`line` on `TabsList`                       |
-| AspectRatio | shadcn wrapper | `<AspectRatio ratio={n} />`; sets `--ratio`                                                                                                                    |
-| Kbd         | shadcn wrapper | `Kbd` and `KbdGroup`                                                                                                                                           |
-| Label       | shadcn wrapper | `<Label />`                                                                                                                                                    |
-| Separator   | shadcn wrapper | `<Separator />`; `orientation` is `horizontal` (default) or `vertical`                                                                                         |
-| Skeleton    | shadcn wrapper | `<Skeleton />`                                                                                                                                                 |
-| Spinner     | shadcn wrapper | `<Spinner />`; renders `role="status"`                                                                                                                         |
-| Tooltip     | hybrid         | `<Tooltip content trigger showArrow portalled />` plus `Tooltip.Root`, `.RootProvider`, `.Trigger`, `.Positioner`, `.Content`, `.Arrow`, `.ArrowTip`, `.Context`; positioning on Root; `Content` bundles portal + positioner + arrow |
-| Dialog      | hybrid         | `<Dialog trigger title description footer showCloseButton portalled />` plus `Dialog.Root`, `.RootProvider`, `.Trigger`, `.Content`, `.Header`, `.Footer`, `.Title`, `.Description`, `.Close`, `.Overlay`, `.Context`; `Content` bundles portal + overlay + positioner + close button |
+Components not listed use shadcn's composition as-is. The ported component
+list is `templates/solid/src/components/ui/`; do not mirror it here. Rows below
+record non-default conventions and local API deviations.
+
+| Component | Convention     | API surface                                                                                                                                                    |
+| --------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button    | shadcn wrapper | `<Button />`; upstream `variant` is renamed `scheme`; `morph` is an opt-in boolean variant                                                                     |
+| Checkbox  | hybrid         | `<Checkbox />` plus `Checkbox.Root`, `.Control`, `.Indicator`, `.Label`, `.HiddenInput`                                                                        |
+| Table     | shadcn atomic  | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, `TableCaption`; `Table` adds an overflow container                    |
+| Tabs      | park-ui atomic | `TabsRoot`, `TabsRootProvider`, `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, `TabsContext`; `default`/`line` on `TabsList`                       |
+| Tooltip   | hybrid         | `<Tooltip content trigger showArrow portalled />` plus `Tooltip.Root`, `.RootProvider`, `.Trigger`, `.Positioner`, `.Content`, `.Arrow`, `.ArrowTip`, `.Context`; positioning on Root; `Content` bundles portal + positioner + arrow |
+| Dialog    | hybrid         | `<Dialog trigger title description footer showCloseButton portalled />` plus `Dialog.Root`, `.RootProvider`, `.Trigger`, `.Content`, `.Header`, `.Footer`, `.Title`, `.Description`, `.Close`, `.Overlay`, `.Context`; `Content` bundles portal + overlay + positioner + close button |
 
 ### Porting checklist
 
 1. Read both references for the component.
 2. Add or update `templates/solid/src/components/ui/<name>.tsx`.
-   - Add the component's class strings to `context/<name>.json5` as
-     `cm_<part>_cva` keys, starting from the upstream shadcn strings and
-     preserving them verbatim where possible; adapt only the documented
-     Solid/Ark and token mappings. Reference each key from the component as
-     `<< cm_<part>_cva >>`; do not inline the class strings in the TSX.
+   - Add the component's class strings to `context/<name>.json5` (small
+     components use `context/index.json5`) as `cm_<part>_cva` keys, starting
+     from the upstream shadcn strings and preserving them verbatim where
+     possible; adapt only the documented Solid/Ark and token mappings.
+     Reference each key from the component as `<< cm_<part>_cva >>`; do not
+     inline the class strings in the TSX.
    - Compose Ark UI primitives and style with CVA where variants exist.
    - Mirror shadcn's part list, names, and grouping; do not invent extra atomic
      parts or wrapper layers unless requested.
@@ -307,10 +307,11 @@ Do not choose silently. Present them as the structured options described in
 - Prefer Ark namespace prop types (`TooltipPrimitive.RootProps`,
   `TriggerProps`, ...) when they exist; use `ComponentProps<typeof ark.x>` for
   plain factory elements.
-- Keep class strings in `context/<name>.json5` as `cm_<part>_cva` keys and
-  reference them from the component, either as a `cva` base or directly in
-  `class`. Do not inline the strings in the TSX. Keys from all context files
-  merge into one namespace, so keep them unique.
+- Keep class strings in `context/` as `cm_<part>_cva` keys — small components
+  use `context/index.json5`, larger multi-part ones `context/<name>.json5` —
+  and reference them from the component, either as a `cva` base or directly
+  in `class`. Do not inline the strings in the TSX. Keys from all context
+  files merge into one namespace, so keep them unique.
 - Name class helpers `<part>Variants` (for example `buttonVariants` and
   `checkboxControlVariants`), and export the config as `<name>Cva` when a
   showcase needs it (for example `buttonCva`).
