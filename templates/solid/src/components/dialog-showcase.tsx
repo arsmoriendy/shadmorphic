@@ -86,9 +86,7 @@ export default function DialogShowcase() {
               </Dialog.Description>
             </Dialog.Header>
             <For each={paragraphs}>
-              {(paragraph) => (
-                <p class="text-sm text-muted-fg">{paragraph}</p>
-              )}
+              {(paragraph) => <p class="text-sm text-muted-fg">{paragraph}</p>}
             </For>
           </Dialog.Content>
         </Dialog.Root>

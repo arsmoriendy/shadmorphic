@@ -126,10 +126,7 @@ export function DialogContent(props: DialogContentProps) {
   )
 }
 
-export type DialogWrapperProps = Omit<
-  DialogPrimitive.RootProps,
-  "children"
-> & {
+export type DialogWrapperProps = Omit<DialogPrimitive.RootProps, "children"> & {
   children?: JSX.Element
   /** Ark trigger props applied through `asChild`. */
   trigger: NonNullable<DialogPrimitive.TriggerProps["asChild"]>
