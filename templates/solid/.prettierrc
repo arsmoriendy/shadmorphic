@@ -11,5 +11,5 @@
     "prettier-plugin-merge"
   ],
   "tailwindStylesheet": "src/app.css",
-  "tailwindFunctions": ["cn", "cva"]
+  "tailwindFunctions": ["cm", "cva"]
 }
