@@ -76,11 +76,10 @@ export type ToastActionProps = ToastPrimitive.ActionTriggerProps
 
 export function ToastAction(props: ToastActionProps) {
   const [lprops, rprops] = splitProps(props, ["asChild", "children", "class"])
-  const toast = useToastContext()
 
   const renderAction: ToastActionRender = (triggerProps) => (
     <Button {...triggerProps()} scheme="outline" size="sm">
-      {lprops.children ?? toast().action?.label}
+      {lprops.children}
     </Button>
   )
 
@@ -93,9 +92,7 @@ export function ToastAction(props: ToastActionProps) {
   )
 }
 
-type ToastCloseRender = NonNullable<
-  ToastPrimitive.CloseTriggerProps["asChild"]
->
+type ToastCloseRender = NonNullable<ToastPrimitive.CloseTriggerProps["asChild"]>
 
 export type ToastCloseProps = ToastPrimitive.CloseTriggerProps
 
@@ -164,10 +161,7 @@ function ToastWrapper(props: ToastProps) {
   )
 }
 
-export type ToasterProps = Omit<
-  ArkToasterProps,
-  "children" | "toaster"
-> & {
+export type ToasterProps = Omit<ArkToasterProps, "children" | "toaster"> & {
   children?: (toast: Accessor<ToastOptions>) => JSX.Element
   portalled?: boolean
   toaster?: CreateToasterReturn

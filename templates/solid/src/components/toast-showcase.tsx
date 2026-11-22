@@ -2,11 +2,7 @@
 
 import { For } from "solid-js"
 import { Button } from "#/components/ui/button"
-import {
-  createToastManager,
-  Toast,
-  Toaster,
-} from "#/components/ui/toast"
+import { createToastManager, Toast, Toaster } from "#/components/ui/toast"
 
 const toastExamples = [
   {
@@ -57,9 +53,7 @@ export default function ToastShowcase() {
     max: 4,
   })
 
-  const createDefaultToast = (
-    example: (typeof toastExamples)[number]
-  ) => {
+  const createDefaultToast = (example: (typeof toastExamples)[number]) => {
     defaultManager.create({
       title: example.title,
       description: example.description,
@@ -96,7 +90,11 @@ export default function ToastShowcase() {
           >
             action
           </Button>
-          <Button scheme="ghost" size="sm" onClick={() => defaultManager.dismiss()}>
+          <Button
+            scheme="ghost"
+            size="sm"
+            onClick={() => defaultManager.dismiss()}
+          >
             Dismiss all
           </Button>
         </div>
@@ -124,7 +122,11 @@ export default function ToastShowcase() {
           >
             custom
           </Button>
-          <Button scheme="ghost" size="sm" onClick={() => customManager.dismiss()}>
+          <Button
+            scheme="ghost"
+            size="sm"
+            onClick={() => customManager.dismiss()}
+          >
             Dismiss all
           </Button>
         </div>
