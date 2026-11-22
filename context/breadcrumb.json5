@@ -1,0 +1,8 @@
+{
+  "cm_breadcrumb_list_cva": "flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-muted-fg",
+  "cm_breadcrumb_item_cva": "inline-flex items-center gap-1",
+  "cm_breadcrumb_link_cva": "transition-colors hover:text-fg",
+  "cm_breadcrumb_page_cva": "font-normal text-fg",
+  "cm_breadcrumb_separator_cva": "[&>svg]:size-3.5",
+  "cm_breadcrumb_ellipsis_cva": "flex size-5 items-center justify-center [&>svg]:size-4"
+}
