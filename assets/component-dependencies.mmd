@@ -1,11 +1,13 @@
 flowchart LR
+  %% Derived from registryDependencies in shadcn's base-nova registry (cn-4.23-nova)
+
   button --> alert-dialog
   button --> attachment
   button --> calendar
   button --> carousel
   button --> code-block
-  button --> dialog
   button --> combobox
+  button --> dialog
   button --> input-group
   button --> message-scroller
   button --> pagination
@@ -31,6 +33,44 @@ flowchart LR
   skeleton --> sidebar
   tooltip --> sidebar
 
+  card --> chart
   toggle --> toggle-group
   collapsible --> trace
   dropdown-menu --> menubar
+
+  use-mobile --> sidebar
+  use-highlighted-code --> code-block
+
+  subgraph standalone["No registry dependencies"]
+    accordion
+    alert
+    aspect-ratio
+    avatar
+    badge
+    breadcrumb
+    bubble
+    checkbox
+    context-menu
+    direction
+    drawer
+    empty
+    hover-card
+    input-otp
+    kbd
+    marker
+    message
+    native-select
+    navigation-menu
+    popover
+    progress
+    radio-group
+    resizable
+    scroll-area
+    select
+    slider
+    sonner
+    spinner
+    switch
+    table
+    tabs
+  end
