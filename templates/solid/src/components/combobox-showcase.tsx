@@ -21,7 +21,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Basic</h2>
         <Combobox
-          open={true}
           collection={collection}
           positioning={{ offset: { mainAxis: 4 } }}
         >
@@ -43,7 +42,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Groups and separator</h2>
         <Combobox
-          open={true}
           collection={collection}
           positioning={{ offset: { mainAxis: 4 } }}
         >
@@ -79,7 +77,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Empty</h2>
         <Combobox
-          open={true}
           collection={emptyCollection}
           positioning={{ offset: { mainAxis: 4 } }}
         >
@@ -95,7 +92,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Clear</h2>
         <Combobox
-          open={true}
           collection={collection}
           positioning={{ offset: { mainAxis: 4 } }}
         >
@@ -117,7 +113,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Value and trigger</h2>
         <Combobox
-          open={true}
           collection={collection}
           positioning={{ offset: { mainAxis: 4 } }}
         >
@@ -143,7 +138,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Collection</h2>
         <Combobox
-          open={true}
           collection={collection}
           positioning={{ offset: { mainAxis: 4 } }}
         >
@@ -167,7 +161,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Disabled</h2>
         <Combobox
-          open={true}
           collection={collection}
           disabled
           positioning={{ offset: { mainAxis: 4 } }}
@@ -190,7 +183,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Invalid</h2>
         <Combobox
-          open={true}
           collection={collection}
           positioning={{ offset: { mainAxis: 4 } }}
         >
@@ -212,7 +204,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Positioning</h2>
         <Combobox
-          open={true}
           collection={collection}
           positioning={{ placement: "top-start", offset: { mainAxis: 4 } }}
         >
@@ -234,7 +225,6 @@ export default function ComboboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Atomic root</h2>
         <Combobox.Root
-          open={true}
           collection={collection}
           positioning={{ offset: { mainAxis: 4 } }}
         >
