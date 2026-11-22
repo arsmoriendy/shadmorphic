@@ -1,0 +1,7 @@
+{
+  "cm_pagination_cva": "mx-auto flex w-full justify-center",
+  "cm_pagination_content_cva": "flex items-center gap-0.5",
+  "cm_pagination_ellipsis_cva": "flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
+  "cm_pagination_previous_cva": "pl-1.5!",
+  "cm_pagination_next_cva": "pr-1.5!"
+}
