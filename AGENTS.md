@@ -9,9 +9,11 @@ project-specific rule wins.
   options — a concrete label and a one-line description each, recommended first
   — rather than an open-ended question. Keep open-ended questions for
   clarifying what to build.
-- **Running things:** the user runs the app, renderer, linter, and builds; do
-  not start them unless asked (see `## Commands`). Install dependencies in one
-  checkout only, never in a worktree; if they look missing there, ask.
+- **Running things:** the user runs the app, renderer, linter, and builds, and
+  verifies client behavior in the browser; do not start them or launch a
+  headless browser/client harness unless asked (see `## Commands`). Install
+  dependencies in one checkout only, never in a worktree; if they look missing
+  there, ask.
 - **Formatting:** run the project formatter after structural edits (moving,
   splitting, or renaming code) so diffs stay clean.
 - **Git:** commits are the user's call. Read-only git (`status`, `diff`, `log`)
@@ -227,7 +229,7 @@ Do not choose silently. Present them as the structured options described in
 | Input       | shadcn wrapper | `<Input />`; `invalid` prop emits `data-invalid`                                                                                                               |
 | Textarea    | shadcn wrapper | `<Textarea />`; same `invalid` → `data-invalid` pattern                                                                                                        |
 | Checkbox    | hybrid         | `<Checkbox />` plus `Checkbox.Root`, `.Control`, `.Indicator`, `.Label`, `.HiddenInput`                                                                        |
-| Table       | shadcn atomic  | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, `TableCaption`; base-only `cva`s; `Table` adds an overflow container |
+| Table       | shadcn atomic  | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, `TableCaption`; `Table` adds an overflow container                    |
 | Tabs        | park-ui atomic | `TabsRoot`, `TabsRootProvider`, `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, `TabsContext`; `default`/`line` on `TabsList`                       |
 | AspectRatio | shadcn wrapper | `<AspectRatio ratio={n} />`; sets `--ratio`                                                                                                                    |
 | Kbd         | shadcn wrapper | `Kbd` and `KbdGroup`                                                                                                                                           |
@@ -236,6 +238,7 @@ Do not choose silently. Present them as the structured options described in
 | Skeleton    | shadcn wrapper | `<Skeleton />`                                                                                                                                                 |
 | Spinner     | shadcn wrapper | `<Spinner />`; renders `role="status"`                                                                                                                         |
 | Tooltip     | hybrid         | `<Tooltip content trigger showArrow portalled />` plus `Tooltip.Root`, `.RootProvider`, `.Trigger`, `.Positioner`, `.Content`, `.Arrow`, `.ArrowTip`, `.Context`; positioning on Root; `Content` bundles portal + positioner + arrow |
+| Dialog      | hybrid         | `<Dialog trigger title description footer showCloseButton portalled />` plus `Dialog.Root`, `.RootProvider`, `.Trigger`, `.Content`, `.Header`, `.Footer`, `.Title`, `.Description`, `.Close`, `.Overlay`, `.Context`; `Content` bundles portal + overlay + positioner + close button |
 
 ### Porting checklist
 
@@ -317,6 +320,12 @@ Do not choose silently. Present them as the structured options described in
 - Use `splitProps` to peel off `class`/variant props before forwarding the rest.
   Name the tuple `[lprops, rprops]` as in `button.tsx`, and forward `rprops`.
   Do not destructure Solid props.
+- Solid JSX values are getters: every read creates the nodes again and burns an
+  SSR hydration key. Resolve each JSX-valued prop once before using it in more
+  than one place, for example `const footer = children(() => lprops.footer)`
+  and then `footer()`, or use `<Show when={...} keyed>{(value) => …}</Show>`.
+  Reading it once for a `Show` condition and again as children duplicates DOM
+  and causes hydration mismatches.
 - Where a component exposes an invalid state, accept an `invalid` prop and
   emit `data-invalid` (see `input.tsx` and `textarea.tsx`).
 - For a new component, do not add `morph` unless requested. Today only
@@ -355,6 +364,20 @@ sheet, and toast ports.
   or a second rotation.
 - Floating demos render inline and may use `open` to show both previews. Modal
   demos must not use `defaultOpen`, because the showcase renders twice.
+
+## Debugging
+
+- "Types pass but the client does not work" is usually a hydration or runtime
+  problem. Ask the user to reproduce and share the browser console instead of
+  re-reading the markup; do not launch a browser yourself.
+- Solid reports `Hydration Mismatch. Unable to find DOM nodes for hydration
+  key: …`. That key is the node the client tried to hydrate: compare it with
+  the `data-hk` attributes in the SSR HTML. A key that exists on the client but
+  not in the server output means the client created an extra element, commonly
+  by reading a JSX prop twice (see `## Component conventions`).
+- The SolidStart dev toolbar's `source-map-js` `SourceMapConsumer` import error
+  is dev-only dependency interop, not a component bug; it only breaks the
+  source-mapped error overlay.
 
 ## Styling
 
