@@ -70,7 +70,6 @@
   --accent-fg: var(--bg);
 
   --destructive: var(--faded-red);
-  --destructive-fg: var(--light0);
 
   --info: var(--faded-blue);
   --info-fg: var(--bright-blue);
@@ -120,6 +119,8 @@
 
   --accent: var(--bright-yellow);
   --accent-fg: var(--bg);
+
+  --destructive: var(--bright-red);
 
   --sidebar: var(--dark0Soft);
   --sidebar-fg: var(--light0);
