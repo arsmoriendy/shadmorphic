@@ -41,9 +41,8 @@ project-specific rule wins.
   to `templates/`, so `templates/solid/src/components/ui/button.tsx` writes
   `output/solid/src/components/ui/button.tsx`. Never edit `output/`.
 - `context/` holds the CVA class strings used by the templates; see
-  `## Component conventions`. Small components keep their strings in
-  `context/index.json5`; larger multi-part components get
-  `context/<name>.json5`.
+  `## Component conventions`. Each component gets its own
+  `context/<name>.json5` file; there is no shared index file.
 - `.ignore` hides `cn-4.23-nova/`, `park-ui/`, and `templates/` from `grep`
   and `glob`; see `## Harness tools` before searching.
 - `.gitmodules` declares `cn-4.23-nova` and `park-ui` as reference-only
@@ -128,9 +127,8 @@ cannot do.
 - CVA class strings live in `context/*.json5` under `cm_<part>_cva` keys;
   components reference them as `<< cm_<part>_cva >>`. Add the key before
   referencing it, or rendering fails. Keys from all files share one namespace,
-  so keep names unique. Small components keep their strings in
-  `context/index.json5`; larger multi-part components get
-  `context/<name>.json5`.
+  so keep names unique. Each component gets its own
+  `context/<name>.json5` file.
 - At startup, every template is rendered, then every non-template file is
   copied. The watcher then listens recursively on the templates directory.
   Excluded paths are skipped during template loading, copying, and event
@@ -172,8 +170,7 @@ cannot do.
 - `src/components/ui/` holds the ported components;
   `src/components/*-showcase.tsx` renders demos; `src/routes/components/*.tsx`
   mounts a showcase. A new component normally touches all three places plus a
-  context file: `context/<name>.json5` for larger multi-part components, or
-  `context/index.json5` for small ones.
+  `context/<name>.json5` file.
 - `src/lib/` holds shared non-visual helpers. `maybe-portalled.tsx` provides
   `MaybePortalled`, the portal switch for floating components.
 - `#/*` maps to `src/*` via `tsconfig.json`, and `vite.config.ts` enables
@@ -243,8 +240,8 @@ record non-default conventions and local API deviations.
 
 1. Read both references for the component.
 2. Add or update `templates/solid/src/components/ui/<name>.tsx`.
-   - Add the component's class strings to `context/<name>.json5` (small
-     components use `context/index.json5`) as `cm_<part>_cva` keys, starting
+   - Add the component's class strings to `context/<name>.json5` as
+     `cm_<part>_cva` keys, starting
      from the upstream shadcn strings and preserving them verbatim where
      possible; adapt only the documented Solid/Ark and token mappings.
      Reference each key from the component as `<< cm_<part>_cva >>`; do not
@@ -307,9 +304,8 @@ record non-default conventions and local API deviations.
 - Prefer Ark namespace prop types (`TooltipPrimitive.RootProps`,
   `TriggerProps`, ...) when they exist; use `ComponentProps<typeof ark.x>` for
   plain factory elements.
-- Keep class strings in `context/` as `cm_<part>_cva` keys — small components
-  use `context/index.json5`, larger multi-part ones `context/<name>.json5` —
-  and reference them from the component, either as a `cva` base or directly
+- Keep class strings in `context/<name>.json5` as `cm_<part>_cva` keys, and
+  reference them from the component, either as a `cva` base or directly
   in `class`. Do not inline the strings in the TSX. Keys from all context
   files merge into one namespace, so keep them unique.
 - Name class helpers `<part>Variants` (for example `buttonVariants` and
