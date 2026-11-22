@@ -1,0 +1,20 @@
+{
+  // Viewport / group. Ark's group inline style owns position, insets, and
+  // z-index; the shadcn viewport classes are reduced to width/centering.
+  cm_toast_viewport_cva: "mx-auto w-auto max-w-sm outline-none sm:mx-0 sm:w-full",
+
+  // Toast root. Base UI's --toast-* variables and data-* animation states are
+  // replaced by Ark's --x/--y/--scale/--opacity/--height/--z-index variables.
+  cm_toast_cva: "group/toast pointer-events-auto absolute w-full origin-bottom rounded-2xl border border-border bg-popover text-popover-fg shadow-lg will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 h-(--height) translate-x-(--x) translate-y-(--y) scale-(--scale) opacity-(--opacity) z-(--z-index) [transition:translate_500ms_cubic-bezier(0.22,1,0.36,1),scale_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]",
+
+  // Content. Base UI's data-behind/data-expanded become Ark's data-sibling and
+  // data-stack on the toast root, read through the named group.
+  cm_toast_content_cva: "flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[sibling]/toast:opacity-0 group-data-[stack]/toast:opacity-100",
+
+  cm_toast_title_cva: "text-sm font-medium",
+  cm_toast_description_cva: "text-sm text-muted-fg",
+  cm_toast_action_cva: "shrink-0",
+  cm_toast_close_cva: "relative shrink-0 text-muted-fg after:absolute after:-inset-2 after:content-[''] hover:text-fg",
+  cm_toast_icon_cva: "shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+  cm_toast_body_cva: "flex min-w-0 flex-1 flex-col gap-1"
+}
