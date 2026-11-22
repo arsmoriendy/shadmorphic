@@ -1,0 +1,16 @@
+{
+  "cm_combobox_positioner_cva": "isolate z-50",
+  "cm_combobox_content_cva": "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-lg bg-popover text-popover-fg shadow-md ring-1 ring-fg/10 duration-100 data-[chips=true]:min-w-(--anchor-width) data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-8 *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+  "cm_combobox_list_cva": "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
+  "cm_combobox_item_cva": "relative flex w-full cursor-default items-center gap-2 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-fg not-data-[variant=destructive]:data-[highlighted]:**:text-accent-fg data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "cm_combobox_item_indicator_cva": "pointer-events-none absolute right-2 flex size-4 items-center justify-center",
+  "cm_combobox_item_indicator_icon_cva": "pointer-events-none",
+  "cm_combobox_label_cva": "px-2 py-1.5 text-xs text-muted-fg",
+  "cm_combobox_empty_cva": "hidden w-full justify-center py-2 text-center text-sm text-muted-fg group-data-empty/combobox-content:flex",
+  "cm_combobox_separator_cva": "-mx-1 my-1 h-px bg-border",
+  "cm_combobox_trigger_cva": "[&_svg:not([class*='size-'])]:size-4",
+  "cm_combobox_trigger_icon_cva": "pointer-events-none size-4 text-muted-fg",
+  "cm_combobox_clear_icon_cva": "pointer-events-none",
+  "cm_combobox_input_group_cva": "w-auto",
+  "cm_combobox_trigger_button_cva": "group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+}
