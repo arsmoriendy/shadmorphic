@@ -14,64 +14,44 @@ import {
   FieldSeparator,
   FieldSet,
   FieldTitle,
+  fieldLabelClass,
 } from "#/components/ui/field"
 import { Input } from "#/components/ui/input"
+import { RadioGroup, RadioGroupItem } from "#/components/ui/radio-group"
 
-type CardCheckboxProps = {
-  id: string
-  labelId: string
-  descriptionId: string
-}
-
-/**
- * Renders a non-label checkbox root: the card's outer `FieldLabel` is the only
- * label, avoiding a label nested inside a label.
- */
-function CardCheckbox(props: CardCheckboxProps) {
-  return (
-    <Checkbox.Root
-      ids={{ hiddenInput: props.id }}
-      asChild={(rootProps) => <span {...rootProps()} />}
-    >
-      <Checkbox.Control>
-        <Checkbox.Indicator />
-      </Checkbox.Control>
-      <Checkbox.HiddenInput
-        aria-labelledby={props.labelId}
-        aria-describedby={props.descriptionId}
-      />
-    </Checkbox.Root>
-  )
-}
-
-type CheckboxCardProps = {
+type CardRadioProps = {
+  value: string
   title: string
   description: string
 }
 
-function CheckboxCard(props: CheckboxCardProps) {
-  const id = createUniqueId()
+/**
+ * The radio item is the card label, so the card has one label and Ark keeps its
+ * item markup valid. `fieldLabelClass` supplies the card chrome the `FieldLabel`
+ * wrapper would otherwise provide.
+ */
+function CardRadio(props: CardRadioProps) {
   const labelId = createUniqueId()
   const descriptionId = createUniqueId()
 
   return (
-    <Field ids={{ control: id }}>
-      <FieldLabel>
-        <Field orientation="horizontal">
-          <CardCheckbox
-            id={id}
-            labelId={labelId}
-            descriptionId={descriptionId}
-          />
-          <FieldContent>
-            <FieldTitle id={labelId}>{props.title}</FieldTitle>
-            <FieldDescription id={descriptionId}>
-              {props.description}
-            </FieldDescription>
-          </FieldContent>
-        </Field>
-      </FieldLabel>
-    </Field>
+    <RadioGroupItem.Root value={props.value} class={fieldLabelClass}>
+      <Field orientation="horizontal">
+        <FieldContent>
+          <FieldTitle id={labelId}>{props.title}</FieldTitle>
+          <FieldDescription id={descriptionId}>
+            {props.description}
+          </FieldDescription>
+        </FieldContent>
+        <RadioGroupItem.Control>
+          <RadioGroupItem.Indicator />
+        </RadioGroupItem.Control>
+        <RadioGroupItem.HiddenInput
+          aria-labelledby={labelId}
+          aria-describedby={descriptionId}
+        />
+      </Field>
+    </RadioGroupItem.Root>
   )
 }
 
@@ -268,16 +248,26 @@ export default function FieldShowcase() {
       </section>
 
       <section class="flex flex-col gap-3">
-        <h2 class="text-sm font-medium">Checkbox card</h2>
-        <FieldGroup class="max-w-md">
-          <CheckboxCard
-            title="Email"
-            description="Receive order receipts by email."
-          />
-          <CheckboxCard
-            title="SMS"
-            description="Receive delivery updates by text message."
-          />
+        <h2 class="text-sm font-medium">Choice card</h2>
+        <FieldGroup class="max-w-xs">
+          <FieldSet>
+            <FieldLegend variant="label">Compute Environment</FieldLegend>
+            <p class="text-sm text-muted-fg">
+              Select the compute environment for your cluster.
+            </p>
+            <RadioGroup defaultValue="kubernetes">
+              <CardRadio
+                value="kubernetes"
+                title="Kubernetes"
+                description="Run GPU workloads on a K8s cluster."
+              />
+              <CardRadio
+                value="vm"
+                title="Virtual Machine"
+                description="Access a cluster to run GPU workloads."
+              />
+            </RadioGroup>
+          </FieldSet>
         </FieldGroup>
       </section>
     </div>

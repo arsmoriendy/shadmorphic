@@ -38,6 +38,33 @@ export default function RadioGroupShowcase() {
         </RadioGroup>
         <p class="text-sm text-destructive">Please choose an option.</p>
       </section>
+
+      <section class="flex flex-col gap-2">
+        <h2 class="text-sm font-medium">Parts</h2>
+        <RadioGroup defaultValue="composed">
+          <RadioGroupItem.Root value="composed">
+            <RadioGroupItem.Control>
+              <RadioGroupItem.Indicator />
+            </RadioGroupItem.Control>
+            <RadioGroupItem.Text>Composed</RadioGroupItem.Text>
+            <RadioGroupItem.HiddenInput />
+          </RadioGroupItem.Root>
+          <RadioGroupItem.Root value="item">
+            <RadioGroupItem.Control>
+              <RadioGroupItem.Indicator />
+            </RadioGroupItem.Control>
+            <RadioGroupItem.Text>Something else</RadioGroupItem.Text>
+            <RadioGroupItem.HiddenInput />
+          </RadioGroupItem.Root>
+          <RadioGroupItem.Root value="composed">
+            <RadioGroupItem.Control>
+              <RadioGroupItem.Indicator />
+            </RadioGroupItem.Control>
+            <RadioGroupItem.Text>Also composed</RadioGroupItem.Text>
+            <RadioGroupItem.HiddenInput />
+          </RadioGroupItem.Root>
+        </RadioGroup>
+      </section>
     </div>
   )
 }

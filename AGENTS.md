@@ -231,6 +231,7 @@ record non-default conventions and local API deviations.
 | --------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Button    | shadcn wrapper | `<Button />`; upstream `variant` is renamed `scheme`; `morph` is an opt-in boolean variant                                                                     |
 | Checkbox  | hybrid         | `<Checkbox />` plus `Checkbox.Root`, `.Control`, `.Indicator`, `.Label`, `.HiddenInput`                                                                        |
+| RadioGroup | hybrid        | `<RadioGroup />`, `<RadioGroupItem />` plus `RadioGroupItem.Root`, `.Control`, `.Indicator`, `.HiddenInput`, `.Text`                                           |
 | Table     | shadcn atomic  | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, `TableCaption`; `Table` adds an overflow container                    |
 | Tabs      | park-ui atomic | `TabsRoot`, `TabsRootProvider`, `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, `TabsContext`; `default`/`line` on `TabsList`                       |
 | Tooltip   | hybrid         | `<Tooltip content trigger showArrow portalled />` plus `Tooltip.Root`, `.RootProvider`, `.Trigger`, `.Positioner`, `.Content`, `.Arrow`, `.ArrowTip`, `.Context`; positioning on Root; `Content` bundles portal + positioner + arrow |
@@ -278,7 +279,9 @@ record non-default conventions and local API deviations.
 
 - `className` -> `class`
 - Base UI `data-checked` / `data-unchecked` -> Ark
-  `data-[state=checked]` / `data-[state=unchecked]`
+  `data-[state=checked]` / `data-[state=unchecked]`. Ark radio's `data-active`
+  marks hover/press (`activeValue`), not selection; never use it for checked
+  styling.
 - Base UI `data-open` / `data-closed` -> Ark
   `data-[state=open]` / `data-[state=closed]`
 - `aria-invalid:` -> `data-[invalid]:`, driven by the Ark `invalid` prop
@@ -332,6 +335,10 @@ record non-default conventions and local API deviations.
 - In hybrid components, the wrapper's `class` targets the visual part (for
   example `Control`), while atomic parts accept their own `class`. Re-export
   the remaining Ark primitives on the wrapper when they exist.
+- Radio choice cards use `RadioGroupItem.Root` as the card label and apply
+  `fieldLabelClass` from `#/components/ui/field` for the card chrome. Do not
+  wrap a radio item in `FieldLabel`; Ark's item root must stay a label, and
+  nesting it inside `FieldLabel` produces a label inside a label.
 
 ## Floating components
 

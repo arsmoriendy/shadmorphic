@@ -25,6 +25,9 @@ export const fieldCva = defineCvaConfig({
 
 export const fieldVariants = cva("<< cm_field_cva >>", fieldCva)
 
+/** Shared with radio choice cards, which apply it to the item root. */
+export const fieldLabelClass = "<< cm_field_label_cva >>"
+
 export type FieldSetProps = ComponentProps<typeof ark.fieldset>
 
 export function FieldSet(props: FieldSetProps) {
@@ -111,7 +114,7 @@ export function FieldLabel(props: FieldLabelProps) {
   return (
     <FieldPrimitive.Label
       data-slot="field-label"
-      class={cm("<< cm_field_label_cva >>", lprops.class)}
+      class={cm(fieldLabelClass, lprops.class)}
       {...rprops}
     />
   )
