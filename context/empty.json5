@@ -1,0 +1,10 @@
+{
+  "cm_empty_cva": "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl border-dashed p-6 text-center text-balance",
+  "cm_empty_header_cva": "flex max-w-sm flex-col items-center gap-2",
+  "cm_empty_media_cva": "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "cm_default_empty_media_cva": "bg-transparent",
+  "cm_icon_empty_media_cva": "flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-fg [&_svg:not([class*='size-'])]:size-4",
+  "cm_empty_title_cva": "font-heading text-sm font-medium tracking-tight",
+  "cm_empty_description_cva": "text-sm/relaxed text-muted-fg [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+  "cm_empty_content_cva": "flex w-full max-w-sm min-w-0 flex-col items-center gap-2.5 text-sm text-balance"
+}
