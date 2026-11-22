@@ -41,7 +41,9 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
         {...rprops}
       >
         {lprops.children}
-        <AccordionPrimitive.ItemIndicator class="<< cm_accordion_indicator_cva >>">
+        <AccordionPrimitive.ItemIndicator
+          class="<< cm_accordion_indicator_cva >>"
+        >
           <ChevronDownIcon />
         </AccordionPrimitive.ItemIndicator>
       </AccordionPrimitive.ItemTrigger>
