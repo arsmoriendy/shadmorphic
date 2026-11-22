@@ -1,5 +1,5 @@
 import { Dialog as DialogPrimitive } from "@ark-ui/solid"
-import { ComponentProps, JSX, Show, splitProps } from "solid-js"
+import { children, ComponentProps, JSX, Show, splitProps } from "solid-js"
 import { Button } from "#/components/ui/button"
 import { MaybePortalled } from "#/lib/maybe-portalled"
 import { cm } from "#/utils/cm"
@@ -148,6 +148,10 @@ function DialogWrapper(props: DialogWrapperProps) {
     "trigger",
   ])
 
+  const title = children(() => lprops.title)
+  const description = children(() => lprops.description)
+  const footer = children(() => lprops.footer)
+
   return (
     <DialogPrimitive.Root {...rprops}>
       <DialogPrimitive.Trigger asChild={lprops.trigger} />
@@ -155,19 +159,19 @@ function DialogWrapper(props: DialogWrapperProps) {
         portalled={lprops.portalled}
         showCloseButton={lprops.showCloseButton}
       >
-        <Show when={lprops.title || lprops.description}>
+        <Show when={title() || description()}>
           <DialogHeader>
-            <Show when={lprops.title}>
-              <DialogTitle>{lprops.title}</DialogTitle>
+            <Show when={title()}>
+              <DialogTitle>{title()}</DialogTitle>
             </Show>
-            <Show when={lprops.description}>
-              <DialogDescription>{lprops.description}</DialogDescription>
+            <Show when={description()}>
+              <DialogDescription>{description()}</DialogDescription>
             </Show>
           </DialogHeader>
         </Show>
         {lprops.children}
-        <Show when={lprops.footer}>
-          <DialogFooter>{lprops.footer}</DialogFooter>
+        <Show when={footer()}>
+          <DialogFooter>{footer()}</DialogFooter>
         </Show>
       </DialogContent>
     </DialogPrimitive.Root>
