@@ -20,7 +20,8 @@ project-specific rule wins.
   is fine; never run `git add`, `commit`, `stash`, `reset`, or a file-changing
   `checkout`. Instead suggest one atomic conventional commit message with a
   subject of at most 50 characters, using `doc` (not `docs`) as the type. Give
-  at most one suggestion per response.
+  at most one suggestion per response. The exception is the branch-per-component
+  workflow in `## Component port workflow`, which commits and merges on request.
 - **Change discipline:** prefer small additive diffs and propose legacy cleanup
   separately. Reuse existing helpers and types instead of near-duplicates. Hoist
   inline handlers and nested helpers into named declarations before the
@@ -89,10 +90,38 @@ cannot do.
   has no Rust tests, CI, linter config, or formatter config; do not invent test
   or lint commands.
 - `cargo fmt` and `cargo clippy` are available for style/lint checks.
+- From `templates/solid/`, `bun format` runs Prettier over the app's TS, TSX,
+  CSS, and Markdown, and `bun tsc` type-checks the app. Run both after each
+  phase (see `## Component port workflow`); dependencies must be installed in
+  that checkout first.
 - The emitted app can be previewed from `output/solid` with Bun (`bun install`,
   `bun dev`); the user runs it. Dependencies may also be installed in
   `templates/solid`: `node_modules` is gitignored and excluded from copying, but
   `output/solid` still needs its own install to preview.
+
+## Component port workflow
+
+Ports are developed one component per branch-backed worktree, never directly on
+`tera`.
+
+1. Create a worktree on a new `port/<component>` branch named after the
+   component, and spawn the port subagent in that worktree so its edits land on
+   the branch. Do not install dependencies in the worktree; dependencies live in
+   the main checkout only.
+2. When the subagent finishes, merge the port branch into `tera`. Committing on
+   the port branch and merging it into `tera` are the Git exception noted in
+   `## Agent conventions`.
+3. Mark the matching Plane work item Done once the branch is merged.
+4. After every phase, run `bun format` and `bun tsc` in the main checkout and
+   fix any type errors. Run them in the main checkout, not a worktree, because
+   dependencies are installed there only.
+5. Leave the renderer, dev server, and browser checks to the user; do not start
+   them or a headless browser.
+6. If port files appear untracked on `tera`, move them onto a port branch before
+   continuing.
+
+Known gap: Ark UI has no `NavigationMenu` primitive (shadcn's is Base UI), so
+`navigation-menu` is backlogged until a custom or alternative approach is chosen.
 
 ## Rendering behavior (`src/main.rs`, `src/output.rs`, `src/watcher.rs`)
 
