@@ -36,7 +36,10 @@ export default function ScrollAreaShowcase() {
             <div class="flex w-max gap-3 p-4">
               <For each={cards}>
                 {(card) => (
-                  <div class="flex h-24 w-40 shrink-0 items-center justify-center rounded-lg bg-muted text-sm font-medium">
+                  <div
+                    class="flex h-24 w-40 shrink-0 items-center justify-center
+                      rounded-lg bg-muted text-sm font-medium"
+                  >
                     {card}
                   </div>
                 )}

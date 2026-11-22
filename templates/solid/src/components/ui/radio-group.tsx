@@ -42,11 +42,7 @@ export type RadioGroupItemProps = Omit<
 }
 
 export function RadioGroupItem(props: RadioGroupItemProps) {
-  const [lprops, rprops] = splitProps(props, [
-    "children",
-    "class",
-    "classList",
-  ])
+  const [lprops, rprops] = splitProps(props, ["children", "class", "classList"])
   const label = children(() => lprops.children)
 
   return (

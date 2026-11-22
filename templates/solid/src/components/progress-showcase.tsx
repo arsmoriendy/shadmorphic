@@ -15,8 +15,8 @@ export default function ProgressShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Values</h2>
         <table
-          class="w-full border-collapse [&_td,&_th]:border [&_td,&_th]:border-border
-            [&_td,&_th]:px-2 [&_td,&_th]:py-1"
+          class="w-full border-collapse [&_td,&_th]:border
+            [&_td,&_th]:border-border [&_td,&_th]:px-2 [&_td,&_th]:py-1"
         >
           <thead>
             <tr>
@@ -55,8 +55,8 @@ export default function ProgressShowcase() {
           <ProgressLabel>Loading</ProgressLabel>
         </Progress>
         <p class="text-xs text-muted-fg">
-          Ark leaves the range width unset when value is null, so only the
-          track is visible.
+          Ark leaves the range width unset when value is null, so only the track
+          is visible.
         </p>
       </section>
     </div>

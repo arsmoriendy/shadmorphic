@@ -14,10 +14,7 @@ export const emptyMediaCva = defineCvaConfig({
   defaultVariants: { variant: "default" },
 })
 
-export const emptyMediaVariants = cva(
-  "<< cm_empty_media_cva >>",
-  emptyMediaCva
-)
+export const emptyMediaVariants = cva("<< cm_empty_media_cva >>", emptyMediaCva)
 
 export type EmptyMediaVariants = VariantProps<typeof emptyMediaVariants>
 
