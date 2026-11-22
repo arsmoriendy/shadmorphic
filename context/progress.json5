@@ -1,0 +1,7 @@
+{
+  "cm_progress_cva": "flex flex-wrap gap-3",
+  "cm_progress_track_cva": "relative flex h-1 w-full items-center overflow-x-hidden rounded-full bg-muted",
+  "cm_progress_indicator_cva": "h-full bg-primary transition-all",
+  "cm_progress_label_cva": "text-sm font-medium",
+  "cm_progress_value_cva": "ml-auto text-sm text-muted-fg tabular-nums"
+}
