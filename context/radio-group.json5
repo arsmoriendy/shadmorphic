@@ -1,0 +1,8 @@
+{
+  "cm_radio_group_cva": "grid w-full gap-2",
+  "cm_radio_group_item_cva": "flex w-fit items-center gap-2 data-[disabled]:cursor-not-allowed",
+  "cm_radio_group_item_control_cva": "group/radio-group-item peer relative flex aspect-square size-4 shrink-0 rounded-full border border-input outline-none group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:data-[state=unchecked]:border-input after:absolute after:-inset-x-3 after:-inset-y-2 data-[focus-visible]:border-ring data-[focus-visible]:ring-3 data-[focus-visible]:ring-ring/50 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[invalid]:border-destructive data-[invalid]:ring-3 data-[invalid]:ring-destructive/20 data-[invalid]:data-[state=checked]:border-primary dark:bg-input/30 dark:data-[invalid]:border-destructive/50 dark:data-[invalid]:ring-destructive/40 data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-primary-fg group-has-[:focus-visible]/field-label:data-[state=checked]:border-primary dark:data-[state=checked]:bg-primary",
+  "cm_radio_group_indicator_cva": "flex size-4 items-center justify-center",
+  "cm_radio_group_indicator_dot_cva": "absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-fg",
+  "cm_radio_group_item_text_cva": "text-sm font-medium select-none data-[disabled]:opacity-50"
+}
