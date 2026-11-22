@@ -71,18 +71,6 @@
 
   --destructive: var(--faded-red);
 
-  --info: var(--faded-blue);
-  --info-fg: var(--bright-blue);
-
-  --success: var(--faded-aqua);
-  --success-fg: var(--bright-aqua);
-
-  --warning: var(--faded-orange);
-  --warning-fg: var(--bright-orange);
-
-  --error: var(--destructive);
-  --error-fg: var(--bright-red);
-
   --sidebar: var(--light0Soft);
   --sidebar-fg: var(--dark0);
   --sidebar-primary: var(--primary);

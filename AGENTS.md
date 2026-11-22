@@ -384,9 +384,8 @@ sheet, and toast ports.
   `text-primary-fg`, `border-border`, and `bg-muted`. Raw Tailwind palette
   colors bypass the gruvbox theme.
 - Only variables mapped under `@theme inline` become utilities. `--color-bg`
-  exists but `--color-background` does not, so `bg-background` is not valid;
-  `info`, `success`, `warning`, and `error` also have CSS vars but no utility
-  mappings yet. Add the mapping in `app.css` before using a new token.
+  exists but `--color-background` does not, so `bg-background` is not valid.
+  Add the mapping in `app.css` before using a new token.
 - Floating placement animations use Ark's `data-[side=…]` attributes; do not
   add side props just to drive them.
 - Emitted TSX follows `templates/solid/.prettierrc`: no semicolons, double
