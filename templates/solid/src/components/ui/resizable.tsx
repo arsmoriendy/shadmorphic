@@ -44,7 +44,9 @@ export function ResizableHandle(props: ResizableHandleProps) {
       {...rprops}
     >
       <Show when={lprops.withHandle}>
-        <SplitterPrimitive.ResizeTriggerIndicator class="<< cm_resizable_handle_indicator_cva >>" />
+        <SplitterPrimitive.ResizeTriggerIndicator
+          class="<< cm_resizable_handle_indicator_cva >>"
+        />
       </Show>
     </SplitterPrimitive.ResizeTrigger>
   )

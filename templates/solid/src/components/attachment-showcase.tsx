@@ -129,9 +129,7 @@ export default function AttachmentShowcase() {
             {(state) => (
               <div class="flex flex-col items-center gap-1.5">
                 <StateAttachment state={state} />
-                <code class="bg-muted px-1 text-xs text-muted-fg">
-                  {state}
-                </code>
+                <code class="bg-muted px-1 text-xs text-muted-fg">{state}</code>
               </div>
             )}
           </For>
@@ -193,7 +191,11 @@ export default function AttachmentShowcase() {
             </AttachmentContent>
             <AttachmentTrigger
               asChild={(triggerProps) => (
-                <a {...triggerProps()} href="#" aria-label="Open proposal.pdf" />
+                <a
+                  {...triggerProps()}
+                  href="#"
+                  aria-label="Open proposal.pdf"
+                />
               )}
             />
           </Attachment>

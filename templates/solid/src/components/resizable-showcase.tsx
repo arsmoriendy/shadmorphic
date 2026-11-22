@@ -13,7 +13,10 @@ export default function ResizableShowcase() {
     <div class="flex flex-col gap-8">
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Horizontal</h2>
-        <div class="h-64 w-full max-w-xl overflow-hidden rounded-lg border border-border">
+        <div
+          class="h-64 w-full max-w-xl overflow-hidden rounded-lg border
+            border-border"
+        >
           <ResizablePanelGroup panels={[{ id: "one" }, { id: "two" }]}>
             <ResizablePanel id="one" class={panelClass}>
               One
@@ -28,7 +31,10 @@ export default function ResizableShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Vertical</h2>
-        <div class="h-64 w-full max-w-xl overflow-hidden rounded-lg border border-border">
+        <div
+          class="h-64 w-full max-w-xl overflow-hidden rounded-lg border
+            border-border"
+        >
           <ResizablePanelGroup
             orientation="vertical"
             panels={[{ id: "one" }, { id: "two" }]}
@@ -46,7 +52,10 @@ export default function ResizableShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Without handle</h2>
-        <div class="h-64 w-full max-w-xl overflow-hidden rounded-lg border border-border">
+        <div
+          class="h-64 w-full max-w-xl overflow-hidden rounded-lg border
+            border-border"
+        >
           <ResizablePanelGroup panels={[{ id: "one" }, { id: "two" }]}>
             <ResizablePanel id="one" class={panelClass}>
               One
@@ -61,7 +70,10 @@ export default function ResizableShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Three panels</h2>
-        <div class="h-64 w-full max-w-xl overflow-hidden rounded-lg border border-border">
+        <div
+          class="h-64 w-full max-w-xl overflow-hidden rounded-lg border
+            border-border"
+        >
           <ResizablePanelGroup
             panels={[{ id: "one" }, { id: "two" }, { id: "three" }]}
           >

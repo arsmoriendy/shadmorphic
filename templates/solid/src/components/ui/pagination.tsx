@@ -38,9 +38,7 @@ export type PaginationItemProps = ComponentProps<typeof ark.li>
 export function PaginationItem(props: PaginationItemProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
-  return (
-    <ark.li data-slot="pagination-item" class={lprops.class} {...rprops} />
-  )
+  return <ark.li data-slot="pagination-item" class={lprops.class} {...rprops} />
 }
 
 export type PaginationLinkProps = {
