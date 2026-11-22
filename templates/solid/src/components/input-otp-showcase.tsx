@@ -2,11 +2,7 @@
 
 import { createSignal, For } from "solid-js"
 import { Button } from "#/components/ui/button"
-import {
-  Field,
-  FieldDescription,
-  FieldLabel,
-} from "#/components/ui/field"
+import { Field, FieldDescription, FieldLabel } from "#/components/ui/field"
 import {
   InputOTP,
   InputOTPGroup,

@@ -43,7 +43,7 @@ export function InputOTPSlot(props: InputOTPSlotProps) {
 
   return (
     <PinInput.Input
-      spellCheck={false}
+      spellcheck={false}
       class={cm("<< cm_input_otp_slot_cva >>", lprops.class)}
       {...rprops}
     />
