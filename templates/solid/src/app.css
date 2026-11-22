@@ -51,6 +51,9 @@
   --popover: var(--bg);
   --popover-fg: var(--fg);
 
+  --card: var(--bg);
+  --card-fg: var(--fg);
+
   --muted: var(--light0Soft);
   --muted-fg: var(--dark4);
 
@@ -100,6 +103,9 @@
   --popover: var(--dark0);
   --popover-fg: var(--fg);
 
+  --card: var(--dark0);
+  --card-fg: var(--fg);
+
   --muted: var(--dark0Soft);
   --muted-fg: var(--light4);
 
@@ -130,6 +136,8 @@
   --color-fg: var(--fg);
   --color-popover: var(--popover);
   --color-popover-fg: var(--popover-fg);
+  --color-card: var(--card);
+  --color-card-fg: var(--card-fg);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
