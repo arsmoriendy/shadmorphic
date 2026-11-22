@@ -19,11 +19,7 @@ export type DropdownMenuContentProps = MenuPrimitive.ContentProps & {
 }
 
 export function DropdownMenuContent(props: DropdownMenuContentProps) {
-  const [lprops, rprops] = splitProps(props, [
-    "children",
-    "class",
-    "portalled",
-  ])
+  const [lprops, rprops] = splitProps(props, ["children", "class", "portalled"])
 
   return (
     <MaybePortalled portalled={lprops.portalled}>

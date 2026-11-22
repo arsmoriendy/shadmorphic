@@ -22,6 +22,7 @@ import {
 export default function DropdownMenuShowcase() {
   const [showBookmarks, setShowBookmarks] = createSignal(true)
   const [showFullUrls, setShowFullUrls] = createSignal(false)
+  const [insetChecked, setInsetChecked] = createSignal(false)
   const [sort, setSort] = createSignal("name")
 
   return (
@@ -88,18 +89,23 @@ export default function DropdownMenuShowcase() {
             <DropdownMenuCheckboxItem
               value="bookmarks"
               checked={showBookmarks()}
-              onCheckedChange={(details) => setShowBookmarks(details.checked)}
+              onCheckedChange={(checked) => setShowBookmarks(checked)}
             >
               Show bookmarks
             </DropdownMenuCheckboxItem>
             <DropdownMenuCheckboxItem
               value="full-urls"
               checked={showFullUrls()}
-              onCheckedChange={(details) => setShowFullUrls(details.checked)}
+              onCheckedChange={(checked) => setShowFullUrls(checked)}
             >
               Show full URLs
             </DropdownMenuCheckboxItem>
-            <DropdownMenuCheckboxItem value="inset" inset>
+            <DropdownMenuCheckboxItem
+              value="inset"
+              inset
+              checked={insetChecked()}
+              onCheckedChange={(checked) => setInsetChecked(checked)}
+            >
               Inset checkbox
             </DropdownMenuCheckboxItem>
           </DropdownMenuContent>
@@ -121,9 +127,7 @@ export default function DropdownMenuShowcase() {
               value={sort()}
               onValueChange={(details) => setSort(details.value)}
             >
-              <DropdownMenuRadioItem value="name">
-                Name
-              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="name">Name</DropdownMenuRadioItem>
               <DropdownMenuRadioItem value="date">
                 Date modified
               </DropdownMenuRadioItem>

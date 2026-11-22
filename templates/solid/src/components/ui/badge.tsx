@@ -30,10 +30,7 @@ export function Badge(props: BadgeProps) {
   return (
     <ark.span
       data-slot="badge"
-      class={cm(
-        badgeVariants({ variant: lprops.variant }),
-        lprops.class
-      )}
+      class={cm(badgeVariants({ variant: lprops.variant }), lprops.class)}
       {...rprops}
     />
   )
