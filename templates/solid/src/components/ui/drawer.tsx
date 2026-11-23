@@ -155,6 +155,43 @@ export type DrawerWrapperProps = Omit<DrawerPrimitive.RootProps, "children"> & {
   portalled?: boolean
 }
 
+type DrawerBodyProps = {
+  children?: JSX.Element
+  title?: JSX.Element
+  description?: JSX.Element
+  footer?: JSX.Element
+}
+
+/**
+ * Resolves the JSX props inside the drawer provider. `children()` runs eagerly,
+ * so resolving them in the wrapper body would create drawer parts above
+ * `DrawerPrimitive.Root`, where the drawer context does not exist yet.
+ */
+function DrawerBody(props: DrawerBodyProps) {
+  const title = children(() => props.title)
+  const description = children(() => props.description)
+  const footer = children(() => props.footer)
+
+  return (
+    <>
+      <Show when={title() || description()}>
+        <DrawerHeader>
+          <Show when={title()}>
+            <DrawerTitle>{title()}</DrawerTitle>
+          </Show>
+          <Show when={description()}>
+            <DrawerDescription>{description()}</DrawerDescription>
+          </Show>
+        </DrawerHeader>
+      </Show>
+      {props.children}
+      <Show when={footer()}>
+        <DrawerFooter>{footer()}</DrawerFooter>
+      </Show>
+    </>
+  )
+}
+
 function DrawerWrapper(props: DrawerWrapperProps) {
   const [lprops, rprops] = splitProps(props, [
     "children",
@@ -167,10 +204,6 @@ function DrawerWrapper(props: DrawerWrapperProps) {
     "trigger",
   ])
 
-  const title = children(() => lprops.title)
-  const description = children(() => lprops.description)
-  const footer = children(() => lprops.footer)
-
   return (
     <DrawerPrimitive.Root {...rprops}>
       <DrawerPrimitive.Trigger asChild={lprops.trigger} />
@@ -179,20 +212,13 @@ function DrawerWrapper(props: DrawerWrapperProps) {
         portalled={lprops.portalled}
         showSwipeHandle={lprops.showSwipeHandle}
       >
-        <Show when={title() || description()}>
-          <DrawerHeader>
-            <Show when={title()}>
-              <DrawerTitle>{title()}</DrawerTitle>
-            </Show>
-            <Show when={description()}>
-              <DrawerDescription>{description()}</DrawerDescription>
-            </Show>
-          </DrawerHeader>
-        </Show>
-        {lprops.children}
-        <Show when={footer()}>
-          <DrawerFooter>{footer()}</DrawerFooter>
-        </Show>
+        <DrawerBody
+          title={lprops.title}
+          description={lprops.description}
+          footer={lprops.footer}
+        >
+          {lprops.children}
+        </DrawerBody>
       </DrawerContent>
     </DrawerPrimitive.Root>
   )

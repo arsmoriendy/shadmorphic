@@ -137,6 +137,43 @@ export type DialogWrapperProps = Omit<DialogPrimitive.RootProps, "children"> & {
   portalled?: boolean
 }
 
+type DialogBodyProps = {
+  children?: JSX.Element
+  title?: JSX.Element
+  description?: JSX.Element
+  footer?: JSX.Element
+}
+
+/**
+ * Resolves the JSX props inside the dialog provider. `children()` runs eagerly,
+ * so resolving them in the wrapper body would create dialog parts above
+ * `DialogPrimitive.Root`, where the dialog context does not exist yet.
+ */
+function DialogBody(props: DialogBodyProps) {
+  const title = children(() => props.title)
+  const description = children(() => props.description)
+  const footer = children(() => props.footer)
+
+  return (
+    <>
+      <Show when={title() || description()}>
+        <DialogHeader>
+          <Show when={title()}>
+            <DialogTitle>{title()}</DialogTitle>
+          </Show>
+          <Show when={description()}>
+            <DialogDescription>{description()}</DialogDescription>
+          </Show>
+        </DialogHeader>
+      </Show>
+      {props.children}
+      <Show when={footer()}>
+        <DialogFooter>{footer()}</DialogFooter>
+      </Show>
+    </>
+  )
+}
+
 function DialogWrapper(props: DialogWrapperProps) {
   const [lprops, rprops] = splitProps(props, [
     "children",
@@ -148,10 +185,6 @@ function DialogWrapper(props: DialogWrapperProps) {
     "trigger",
   ])
 
-  const title = children(() => lprops.title)
-  const description = children(() => lprops.description)
-  const footer = children(() => lprops.footer)
-
   return (
     <DialogPrimitive.Root {...rprops}>
       <DialogPrimitive.Trigger asChild={lprops.trigger} />
@@ -159,20 +192,13 @@ function DialogWrapper(props: DialogWrapperProps) {
         portalled={lprops.portalled}
         showCloseButton={lprops.showCloseButton}
       >
-        <Show when={title() || description()}>
-          <DialogHeader>
-            <Show when={title()}>
-              <DialogTitle>{title()}</DialogTitle>
-            </Show>
-            <Show when={description()}>
-              <DialogDescription>{description()}</DialogDescription>
-            </Show>
-          </DialogHeader>
-        </Show>
-        {lprops.children}
-        <Show when={footer()}>
-          <DialogFooter>{footer()}</DialogFooter>
-        </Show>
+        <DialogBody
+          title={lprops.title}
+          description={lprops.description}
+          footer={lprops.footer}
+        >
+          {lprops.children}
+        </DialogBody>
       </DialogContent>
     </DialogPrimitive.Root>
   )

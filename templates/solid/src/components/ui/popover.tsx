@@ -83,6 +83,38 @@ export type PopoverWrapperProps = Omit<
   portalled?: boolean
 }
 
+type PopoverBodyProps = {
+  children?: JSX.Element
+  title?: JSX.Element
+  description?: JSX.Element
+}
+
+/**
+ * Resolves the JSX props inside the popover provider. `children()` runs
+ * eagerly, so resolving them in the wrapper body would create popover parts
+ * above `PopoverPrimitive.Root`, where the popover context does not exist yet.
+ */
+function PopoverBody(props: PopoverBodyProps) {
+  const title = children(() => props.title)
+  const description = children(() => props.description)
+
+  return (
+    <>
+      <Show when={title() || description()}>
+        <PopoverHeader>
+          <Show when={title()}>
+            <PopoverTitle>{title()}</PopoverTitle>
+          </Show>
+          <Show when={description()}>
+            <PopoverDescription>{description()}</PopoverDescription>
+          </Show>
+        </PopoverHeader>
+      </Show>
+      {props.children}
+    </>
+  )
+}
+
 function PopoverWrapper(props: PopoverWrapperProps) {
   const [lprops, rprops] = splitProps(props, [
     "children",
@@ -93,24 +125,13 @@ function PopoverWrapper(props: PopoverWrapperProps) {
     "trigger",
   ])
 
-  const title = children(() => lprops.title)
-  const description = children(() => lprops.description)
-
   return (
     <PopoverPrimitive.Root {...rprops}>
       <PopoverPrimitive.Trigger asChild={lprops.trigger} />
       <PopoverContent portalled={lprops.portalled} {...lprops.contentProps}>
-        <Show when={title() || description()}>
-          <PopoverHeader>
-            <Show when={title()}>
-              <PopoverTitle>{title()}</PopoverTitle>
-            </Show>
-            <Show when={description()}>
-              <PopoverDescription>{description()}</PopoverDescription>
-            </Show>
-          </PopoverHeader>
-        </Show>
-        {lprops.children}
+        <PopoverBody title={lprops.title} description={lprops.description}>
+          {lprops.children}
+        </PopoverBody>
       </PopoverContent>
     </PopoverPrimitive.Root>
   )

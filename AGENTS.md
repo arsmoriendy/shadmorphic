@@ -352,9 +352,18 @@ record non-default conventions and local API deviations.
 - Solid JSX values are getters: every read creates the nodes again and burns an
   SSR hydration key. Resolve each JSX-valued prop once before using it in more
   than one place, for example `const footer = children(() => lprops.footer)`
-  and then `footer()`, or use `<Show when={...} keyed>{(value) => …}</Show>`.
-  Reading it once for a `Show` condition and again as children duplicates DOM
-  and causes hydration mismatches.
+  and then `footer()`. Reading it once for a `Show` condition and again as
+  children duplicates DOM and causes hydration mismatches. Do not switch to
+  `<Show keyed>` for this: on floating content it breaks the hydration template
+  lookup with `template is not a function`.
+- `children()` runs eagerly in the component body. A wrapper that renders its
+  own Ark `Root` therefore resolves its JSX props *above* that root's provider,
+  so any part that reads the root's context (for example a `CloseTrigger` in a
+  `footer`) throws when created. Extract an internal `<Name>Body` component and
+  render it as the content's child so the props resolve inside the provider; see
+  `alert-dialog.tsx`, `dialog.tsx`, `sheet.tsx`, `drawer.tsx`, `popover.tsx`,
+  and `command.tsx`. Parts that render inside a root the caller supplies are
+  safe to resolve in place.
 - Where a component exposes an invalid state, accept an `invalid` prop and
   emit `data-invalid` (see `input.tsx` and `textarea.tsx`).
 - For a new component, do not add `morph` unless requested. Today only

@@ -183,6 +183,34 @@ export type CommandDialogProps = Omit<DialogPrimitive.RootProps, "children"> & {
   portalled?: boolean
 }
 
+type CommandDialogBodyProps = {
+  children: JSX.Element
+  title?: JSX.Element
+  description?: JSX.Element
+}
+
+/**
+ * Resolves the JSX props inside the dialog provider. `children()` runs eagerly,
+ * so resolving them in the wrapper body would create dialog parts above
+ * `Dialog.Root`, where the dialog context does not exist yet.
+ */
+function CommandDialogBody(props: CommandDialogBodyProps) {
+  const title = children(() => props.title ?? "Command Palette")
+  const description = children(
+    () => props.description ?? "Search for a command to run..."
+  )
+
+  return (
+    <>
+      <Dialog.Header class="sr-only">
+        <Dialog.Title>{title()}</Dialog.Title>
+        <Dialog.Description>{description()}</Dialog.Description>
+      </Dialog.Header>
+      {props.children}
+    </>
+  )
+}
+
 export function CommandDialog(props: CommandDialogProps) {
   const [lprops, rprops] = splitProps(props, [
     "children",
@@ -193,11 +221,6 @@ export function CommandDialog(props: CommandDialogProps) {
     "title",
   ])
 
-  const title = children(() => lprops.title ?? "Command Palette")
-  const description = children(
-    () => lprops.description ?? "Search for a command to run..."
-  )
-
   return (
     <Dialog.Root {...rprops}>
       <Dialog.Content
@@ -206,11 +229,12 @@ export function CommandDialog(props: CommandDialogProps) {
         data-slot="dialog-content"
         class={cm("<< cm_command_dialog_cva >>", lprops.class)}
       >
-        <Dialog.Header class="sr-only">
-          <Dialog.Title>{title()}</Dialog.Title>
-          <Dialog.Description>{description()}</Dialog.Description>
-        </Dialog.Header>
-        {lprops.children}
+        <CommandDialogBody
+          title={lprops.title}
+          description={lprops.description}
+        >
+          {lprops.children}
+        </CommandDialogBody>
       </Dialog.Content>
     </Dialog.Root>
   )

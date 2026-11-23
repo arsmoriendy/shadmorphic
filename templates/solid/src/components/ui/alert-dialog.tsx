@@ -213,6 +213,47 @@ export type AlertDialogWrapperProps = Omit<
   portalled?: boolean
 }
 
+type AlertDialogBodyProps = {
+  children?: JSX.Element
+  title?: JSX.Element
+  description?: JSX.Element
+  media?: JSX.Element
+  footer?: JSX.Element
+}
+
+/**
+ * Resolves the JSX props inside the dialog provider. `children()` runs eagerly,
+ * so resolving them in the wrapper body would create parts such as
+ * `AlertDialogAction` above `DialogPrimitive.Root`, where the dialog context
+ * does not exist yet.
+ */
+function AlertDialogBody(props: AlertDialogBodyProps) {
+  const title = children(() => props.title)
+  const description = children(() => props.description)
+  const media = children(() => props.media)
+  const footer = children(() => props.footer)
+
+  return (
+    <>
+      <Show when={title() || description() || media()}>
+        <AlertDialogHeader>
+          <Show when={media()}>{media()}</Show>
+          <Show when={title()}>
+            <AlertDialogTitle>{title()}</AlertDialogTitle>
+          </Show>
+          <Show when={description()}>
+            <AlertDialogDescription>{description()}</AlertDialogDescription>
+          </Show>
+        </AlertDialogHeader>
+      </Show>
+      {props.children}
+      <Show when={footer()}>
+        <AlertDialogFooter>{footer()}</AlertDialogFooter>
+      </Show>
+    </>
+  )
+}
+
 function AlertDialogWrapper(props: AlertDialogWrapperProps) {
   const [lprops, rprops] = splitProps(props, [
     "children",
@@ -225,30 +266,18 @@ function AlertDialogWrapper(props: AlertDialogWrapperProps) {
     "trigger",
   ])
 
-  const title = children(() => lprops.title)
-  const description = children(() => lprops.description)
-  const media = children(() => lprops.media)
-  const footer = children(() => lprops.footer)
-
   return (
     <DialogPrimitive.Root {...rprops} role="alertdialog">
       <DialogPrimitive.Trigger asChild={lprops.trigger} />
       <AlertDialogContent portalled={lprops.portalled} size={lprops.size}>
-        <Show when={title() || description() || media()}>
-          <AlertDialogHeader>
-            <Show when={media()}>{media()}</Show>
-            <Show when={title()}>
-              <AlertDialogTitle>{title()}</AlertDialogTitle>
-            </Show>
-            <Show when={description()}>
-              <AlertDialogDescription>{description()}</AlertDialogDescription>
-            </Show>
-          </AlertDialogHeader>
-        </Show>
-        {lprops.children}
-        <Show when={footer()}>
-          <AlertDialogFooter>{footer()}</AlertDialogFooter>
-        </Show>
+        <AlertDialogBody
+          title={lprops.title}
+          description={lprops.description}
+          media={lprops.media}
+          footer={lprops.footer}
+        >
+          {lprops.children}
+        </AlertDialogBody>
       </AlertDialogContent>
     </DialogPrimitive.Root>
   )

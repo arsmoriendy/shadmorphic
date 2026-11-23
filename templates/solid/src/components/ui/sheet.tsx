@@ -138,6 +138,43 @@ export type SheetWrapperProps = Omit<DialogPrimitive.RootProps, "children"> & {
   portalled?: boolean
 }
 
+type SheetBodyProps = {
+  children?: JSX.Element
+  title?: JSX.Element
+  description?: JSX.Element
+  footer?: JSX.Element
+}
+
+/**
+ * Resolves the JSX props inside the dialog provider. `children()` runs eagerly,
+ * so resolving them in the wrapper body would create sheet parts above
+ * `DialogPrimitive.Root`, where the dialog context does not exist yet.
+ */
+function SheetBody(props: SheetBodyProps) {
+  const title = children(() => props.title)
+  const description = children(() => props.description)
+  const footer = children(() => props.footer)
+
+  return (
+    <>
+      <Show when={title() || description()}>
+        <SheetHeader>
+          <Show when={title()}>
+            <SheetTitle>{title()}</SheetTitle>
+          </Show>
+          <Show when={description()}>
+            <SheetDescription>{description()}</SheetDescription>
+          </Show>
+        </SheetHeader>
+      </Show>
+      {props.children}
+      <Show when={footer()}>
+        <SheetFooter>{footer()}</SheetFooter>
+      </Show>
+    </>
+  )
+}
+
 function SheetWrapper(props: SheetWrapperProps) {
   const [lprops, rprops] = splitProps(props, [
     "children",
@@ -150,10 +187,6 @@ function SheetWrapper(props: SheetWrapperProps) {
     "trigger",
   ])
 
-  const title = children(() => lprops.title)
-  const description = children(() => lprops.description)
-  const footer = children(() => lprops.footer)
-
   return (
     <DialogPrimitive.Root {...rprops}>
       <DialogPrimitive.Trigger asChild={lprops.trigger} />
@@ -162,20 +195,13 @@ function SheetWrapper(props: SheetWrapperProps) {
         showCloseButton={lprops.showCloseButton}
         side={lprops.side}
       >
-        <Show when={title() || description()}>
-          <SheetHeader>
-            <Show when={title()}>
-              <SheetTitle>{title()}</SheetTitle>
-            </Show>
-            <Show when={description()}>
-              <SheetDescription>{description()}</SheetDescription>
-            </Show>
-          </SheetHeader>
-        </Show>
-        {lprops.children}
-        <Show when={footer()}>
-          <SheetFooter>{footer()}</SheetFooter>
-        </Show>
+        <SheetBody
+          title={lprops.title}
+          description={lprops.description}
+          footer={lprops.footer}
+        >
+          {lprops.children}
+        </SheetBody>
       </SheetContent>
     </DialogPrimitive.Root>
   )
