@@ -58,6 +58,7 @@ export const componentList: ComponentListItem[] = [
   { name: "Textarea", slug: "textarea" },
   { name: "Toast", slug: "toast" },
   { name: "Toggle", slug: "toggle" },
+  { name: "Toggle Group", slug: "toggle-group" },
   { name: "Tooltip", slug: "tooltip" },
   { name: "Trace", slug: "trace" },
   { name: "Use Mobile", slug: "use-mobile" },
