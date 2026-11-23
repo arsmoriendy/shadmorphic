@@ -290,6 +290,7 @@ function AppSidebar(props: AppSidebarProps) {
     <Sidebar
       variant={props.variant}
       collapsible={props.collapsible}
+      portalled={false}
       class="h-full!"
     >
       <SidebarHeader>
