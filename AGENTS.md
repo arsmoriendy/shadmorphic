@@ -275,6 +275,9 @@ record non-default conventions and local API deviations.
 | Carousel  | shadcn wrapper | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`, `useCarousel` over Ark `Carousel`; root props are Ark's (`spacing`, `slidesPerPage`, `page`/`onPageChange`, `loop`, `autoplay`), embla's `opts`/`plugins`/`setApi`/`CarouselApi` are dropped, and `slideCount` plus a per-item `index` are required |
 | Questionnaire | shadcn flat parts | `Questionnaire`, `QuestionnaireProgress`, `QuestionnaireItem`, `QuestionnaireTitle`, `QuestionnaireDescription`, `QuestionnaireChoices`, `QuestionnaireChoice`, `QuestionnaireChoiceDescription`, `QuestionnaireInput`, `QuestionnaireError`, `QuestionnaireActions`, `QuestionnairePrevious`, `QuestionnaireSkip`, `QuestionnaireNext`, `QuestionnaireSubmit`; headless state lives in `src/lib/questionnaire.tsx`; nav buttons take `scheme`, not upstream `variant` |
 | Message Scroller | shadcn flat parts | `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton`, `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`; controller lives in `src/lib/message-scroller.tsx`; the button takes `scheme` and has no `render` prop |
+| Trace | shadcn flat parts | `Trace`, `TraceLine`, `TraceIcon`, `TraceTitle`, `TraceDescription`, `TraceCollapsible`, `TraceCollapsibleTrigger`, `TraceCollapsibleContent`; `TraceLine` takes `status`; Ark collapsible uses `--height` |
+| Toggle Group | shadcn wrapper | `ToggleGroup`, `ToggleGroupItem` over Ark `ToggleGroup`; root takes `spacing` plus toggle `variant`/`size`, items inherit them through context; `spacing={0}` joins the borders |
+| Sidebar | shadcn flat parts | full shadcn part list plus `useSidebar`; `SidebarMenuButton` keeps `isActive`/`tooltip` and `Sidebar` adds `portalled`; `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarMenuButton`, `SidebarMenuAction`, and `SidebarMenuSubButton` take both `as` and `asChild` (`asChild` wins) |
 
 ### Headless behavior ports
 
@@ -371,6 +374,11 @@ DOM-free.
 - Use `splitProps` to peel off `class`/variant props before forwarding the rest.
   Name the tuple `[lprops, rprops]` as in `button.tsx`, and forward `rprops`.
   Do not destructure Solid props.
+- Plain elements that upstream makes polymorphic with `render` accept both `as`
+  (tag or component via Solid `Dynamic`) and `asChild` (a render prop receiving
+  an accessor); `asChild` wins when both are set. Merge through a reactive
+  `mergeProps` proxy so event handlers and data attributes survive; see
+  `sidebar.tsx`.
 - Solid JSX values are getters: every read creates the nodes again and burns an
   SSR hydration key. Resolve each JSX-valued prop once before using it in more
   than one place, for example `const footer = children(() => lprops.footer)`
