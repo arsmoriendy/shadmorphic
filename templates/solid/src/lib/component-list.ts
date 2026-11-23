@@ -49,6 +49,7 @@ export const componentList: ComponentListItem[] = [
   { name: "Select", slug: "select" },
   { name: "Separator", slug: "separator" },
   { name: "Sheet", slug: "sheet" },
+  { name: "Sidebar", slug: "sidebar" },
   { name: "Skeleton", slug: "skeleton" },
   { name: "Slider", slug: "slider" },
   { name: "Spinner", slug: "spinner" },
