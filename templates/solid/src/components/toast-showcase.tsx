@@ -1,5 +1,6 @@
 "use client"
 
+import type { ToastOptions } from "@ark-ui/solid/toast"
 import { For } from "solid-js"
 import { Button } from "#/components/ui/button"
 import { createToastManager, Toast, Toaster } from "#/components/ui/toast"
@@ -32,6 +33,55 @@ const toastExamples = [
   },
 ] as const
 
+type ToastCase = {
+  label: string
+  options: ToastOptions
+}
+
+const toastCases: ToastCase[] = [
+  {
+    label: "Title only",
+    options: { title: "Changes saved", type: "success" },
+  },
+  {
+    label: "Description only",
+    options: { description: "No title on this one.", type: "info" },
+  },
+  {
+    label: "Title and description",
+    options: {
+      title: "New message",
+      description: "You have a new message from Alex.",
+      type: "info",
+    },
+  },
+  {
+    label: "Action only",
+    options: {
+      action: { label: "Undo", onClick: () => {} },
+      type: "warning",
+    },
+  },
+  {
+    label: "Title and action",
+    options: {
+      title: "File moved to trash",
+      action: { label: "Undo", onClick: () => {} },
+    },
+  },
+  {
+    label: "Description and action",
+    options: {
+      description: "Your message was sent.",
+      action: { label: "View", onClick: () => {} },
+    },
+  },
+  {
+    label: "Neither title nor description",
+    options: { type: "error" },
+  },
+]
+
 const inlineGroupStyle = {
   position: "relative",
   inset: "auto",
@@ -52,6 +102,15 @@ export default function ToastShowcase() {
     overlap: true,
     max: 4,
   })
+  const cases = toastCases.map((toastCase, index) => ({
+    ...toastCase,
+    id: `toast-case-${index}`,
+    manager: createToastManager({
+      placement: "bottom-end",
+      overlap: true,
+      max: 1,
+    }),
+  }))
 
   const createDefaultToast = (example: (typeof toastExamples)[number]) => {
     defaultManager.create({
@@ -104,6 +163,40 @@ export default function ToastShowcase() {
             toaster={defaultManager}
             style={inlineGroupStyle}
           />
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-3">
+        <h2 class="text-sm font-medium">Cases</h2>
+        <div class="flex flex-col gap-4">
+          <For each={cases}>
+            {(toastCase) => (
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
+                <div class="flex shrink-0 flex-col items-start gap-1 sm:w-56">
+                  <span class="text-sm text-muted-fg">{toastCase.label}</span>
+                  <Button
+                    scheme="outline"
+                    size="sm"
+                    onClick={() =>
+                      toastCase.manager.create({
+                        ...toastCase.options,
+                        id: toastCase.id,
+                      })
+                    }
+                  >
+                    Show
+                  </Button>
+                </div>
+                <div class="flex min-h-24 flex-1 flex-col justify-end">
+                  <Toaster
+                    portalled={false}
+                    toaster={toastCase.manager}
+                    style={inlineGroupStyle}
+                  />
+                </div>
+              </div>
+            )}
+          </For>
         </div>
       </section>
 

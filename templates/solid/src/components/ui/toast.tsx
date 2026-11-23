@@ -182,10 +182,16 @@ function ToasterWrapper(props: ToasterProps) {
       <ToastContent>
         <ToastIcon type={toast().type} />
         <div class="<< cm_toast_body_cva >>">
-          <ToastTitle />
-          <ToastDescription />
+          <Show when={toast().title}>
+            <ToastTitle />
+          </Show>
+          <Show when={toast().description}>
+            <ToastDescription />
+          </Show>
         </div>
-        <ToastAction />
+        <Show when={toast().action}>
+          {(action) => <ToastAction>{action().label}</ToastAction>}
+        </Show>
         <ToastClose />
       </ToastContent>
     </Toast>
