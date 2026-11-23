@@ -11,7 +11,7 @@ export default createHandler(() => (
           <link rel="icon" href="/favicon.ico" />
           {assets}
         </head>
-        <body class="h-screen bg-black text-fg">
+        <body class="min-h-screen">
           <div id="app">{children}</div>
           {scripts}
         </body>
