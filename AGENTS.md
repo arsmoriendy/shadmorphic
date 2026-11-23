@@ -301,8 +301,10 @@ record non-default conventions and local API deviations.
    - For hybrid components, demonstrate both the wrapper and the parts.
 4. Add `templates/solid/src/routes/components/<name>.tsx` wrapping the showcase
    in `LightDarkShowcase`.
-5. Stop after writing the component, its context keys, showcase, and route. The
-   user runs the renderer and inspects `output/`.
+5. Add the component to `templates/solid/src/lib/component-list.ts` so it
+   appears on the index route.
+6. Stop after writing the component, its context keys, showcase, route, and
+   list entry. The user runs the renderer and inspects `output/`.
 
 ### React/Base UI to Solid/Ark mappings
 
