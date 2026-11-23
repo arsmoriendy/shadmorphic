@@ -1,9 +1,6 @@
 import { DatePicker, useDatePickerContext } from "@ark-ui/solid"
 import { createMemo, For, Index, Show, splitProps } from "solid-js"
-import {
-  buttonVariants,
-  type ButtonVariants,
-} from "#/components/ui/button"
+import { buttonVariants, type ButtonVariants } from "#/components/ui/button"
 import { cm } from "#/utils/cm"
 
 export type CalendarProps = Omit<DatePicker.RootProps, "children"> & {
@@ -23,7 +20,7 @@ export function Calendar(props: CalendarProps) {
     "showOutsideDays",
   ])
   const monthIndexes = createMemo(() =>
-    Array.from({ length: rprops.numOfMonths ?? 1 }, (_, index) => index),
+    Array.from({ length: rprops.numOfMonths ?? 1 }, (_, index) => index)
   )
 
   return (
@@ -34,7 +31,7 @@ export function Calendar(props: CalendarProps) {
         lprops.showOutsideDays === false
           ? "<< cm_calendar_hidden_cva >>"
           : undefined,
-        lprops.class,
+        lprops.class
       )}
       {...rprops}
       inline={rprops.inline ?? true}
@@ -65,7 +62,7 @@ function CalendarControl(props: CalendarControlProps) {
       <DatePicker.PrevTrigger
         class={cm(
           buttonVariants({ scheme: props.buttonVariant ?? "ghost" }),
-          "<< cm_calendar_nav_button_cva >>",
+          "<< cm_calendar_nav_button_cva >>"
         )}
       >
         <ChevronLeftIcon />
@@ -79,7 +76,7 @@ function CalendarControl(props: CalendarControlProps) {
       <DatePicker.NextTrigger
         class={cm(
           buttonVariants({ scheme: props.buttonVariant ?? "ghost" }),
-          "<< cm_calendar_nav_button_cva >>",
+          "<< cm_calendar_nav_button_cva >>"
         )}
       >
         <ChevronRightIcon />
@@ -143,7 +140,7 @@ type CalendarMonthProps = {
 function CalendarMonth(props: CalendarMonthProps) {
   const datePicker = useDatePickerContext()
   const offset = createMemo(() =>
-    datePicker().getOffset({ months: props.monthIndex }),
+    datePicker().getOffset({ months: props.monthIndex })
   )
 
   return (
@@ -178,7 +175,7 @@ function CalendarMonth(props: CalendarMonthProps) {
                         "<< cm_calendar_range_end_cva >>",
                         "<< cm_calendar_today_cva >>",
                         "<< cm_calendar_outside_cva >>",
-                        "<< cm_calendar_disabled_cva >>",
+                        "<< cm_calendar_disabled_cva >>"
                       )}
                     >
                       <CalendarDayButton>{day().day}</CalendarDayButton>
@@ -204,7 +201,7 @@ export function CalendarDayButton(props: CalendarDayButtonProps) {
       class={cm(
         buttonVariants({ scheme: "ghost", size: "icon" }),
         "<< cm_calendar_day_button_cva >>",
-        lprops.class,
+        lprops.class
       )}
       {...rprops}
     />

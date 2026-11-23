@@ -99,14 +99,8 @@ export default function CarouselShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Multiple slides per page</h2>
         <div class="flex flex-col gap-12 px-12">
-          <DemoCarousel
-            slidesPerPage={2}
-            rootClass="mx-auto w-full max-w-md"
-          />
-          <DemoCarousel
-            slidesPerPage={3}
-            rootClass="mx-auto w-full max-w-lg"
-          />
+          <DemoCarousel slidesPerPage={2} rootClass="mx-auto w-full max-w-md" />
+          <DemoCarousel slidesPerPage={3} rootClass="mx-auto w-full max-w-lg" />
         </div>
       </section>
     </div>
