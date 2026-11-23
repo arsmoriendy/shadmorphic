@@ -190,14 +190,16 @@ export function MessageScrollerContent(props: MessageScrollerContentProps) {
     "spacerClassName",
   ])
   const content = children(() => lprops.children)
+  let contentElement: HTMLDivElement | null = null
 
   function setContentRef(element: HTMLDivElement | null) {
+    contentElement = element
     context.setContentElement(element)
     callRef(lprops.ref, element)
   }
 
   onMount(() => {
-    const element = context.contentRef.current
+    const element = contentElement
 
     if (!element) {
       return
