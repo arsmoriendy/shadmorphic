@@ -1,0 +1,12 @@
+{
+  "cm_trace_cva": "flex w-full min-w-0 flex-col gap-2 *:has-[>[data-slot=trace-line]]:flex *:has-[>[data-slot=trace-line]]:w-fit *:has-[>[data-slot=trace-line]]:max-w-full *:has-[>[data-slot=trace-line]]:min-w-0 *:has-[>[data-slot=trace-line]]:rounded-md *:has-[>[data-slot=trace-line]]:text-left *:has-[>[data-slot=trace-line]]:outline-none *:has-[>[data-slot=trace-line]]:focus-visible:ring-3 *:has-[>[data-slot=trace-line]]:focus-visible:ring-ring/50",
+  "cm_trace_line_cva": "flex w-fit max-w-full min-w-0 items-center gap-2 text-sm text-muted-fg transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-fg data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer",
+  "cm_trace_icon_cva": "flex size-4 shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [[data-slot=trace-title]~&]:-ml-1",
+  "cm_trace_title_cva": "min-w-0 truncate motion-reduce:shimmer-none",
+  "cm_trace_description_cva": "shrink-0 text-muted-fg/70 tabular-nums",
+  "cm_trace_collapsible_cva": "flex w-full min-w-0 flex-col",
+  "cm_trace_collapsible_trigger_cva": "group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-1 rounded-md text-left text-muted-fg transition-colors outline-none hover:text-fg focus-visible:ring-3 focus-visible:ring-ring/50 has-[[data-status=error]]:text-destructive",
+  "cm_trace_collapsible_trigger_icon_cva": "transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90",
+  "cm_trace_collapsible_content_cva": "h-(--height) min-w-0 overflow-hidden transition-[height] duration-200 data-[state=closed]:h-0",
+  "cm_trace_collapsible_content_inner_cva": "mt-2 mb-1 ml-[calc(--spacing(2)-1px)] min-w-0 border-l pr-1 pl-4 leading-relaxed wrap-break-word text-muted-fg"
+}
