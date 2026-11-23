@@ -120,8 +120,10 @@ Ports are developed one component per branch-backed worktree, never directly on
 6. If port files appear untracked on `tera`, move them onto a port branch before
    continuing.
 
-Known gap: Ark UI has no `NavigationMenu` primitive (shadcn's is Base UI), so
-`navigation-menu` is backlogged until a custom or alternative approach is chosen.
+`navigation-menu` is unblocked: Ark UI 5.40 ships `NavigationMenu` (`Root`,
+`List`, `Item`, `Trigger`, `Content`, `Link`, `Viewport`,
+`ViewportPositioner`, `Indicator`), so port it from shadcn's Base UI version
+when its phase comes up.
 
 ## Rendering behavior (`src/main.rs`, `src/output.rs`, `src/watcher.rs`)
 
@@ -195,11 +197,13 @@ Known gap: Ark UI has no `NavigationMenu` primitive (shadcn's is Base UI), so
   generated copy.
 - `src/app.tsx` mounts `Router` with `FileRoutes`; `src/routes/**` is the
   file-based router. `src/routes/components/button.tsx` serves
-  `/components/button`; there is no index route.
+  `/components/button`; `src/routes/index.tsx` lists every component from
+  `src/lib/component-list.ts`.
 - `src/components/ui/` holds the ported components;
   `src/components/*-showcase.tsx` renders demos; `src/routes/components/*.tsx`
-  mounts a showcase. A new component normally touches all three places plus a
-  `context/<name>.json5` file.
+  mounts a showcase. A new component normally touches all three places,
+  `src/lib/component-list.ts` (the index list), and a `context/<name>.json5`
+  file.
 - `src/lib/` holds shared non-visual helpers. `maybe-portalled.tsx` provides
   `MaybePortalled`, the portal switch for floating components.
 - `#/*` maps to `src/*` via `tsconfig.json`, and `vite.config.ts` enables
@@ -265,6 +269,8 @@ record non-default conventions and local API deviations.
 | Tabs      | park-ui atomic | `TabsRoot`, `TabsRootProvider`, `TabsList`, `TabsTrigger`, `TabsContent`, `TabsIndicator`, `TabsContext`; `default`/`line` on `TabsList`                       |
 | Tooltip   | hybrid         | `<Tooltip content trigger showArrow portalled />` plus `Tooltip.Root`, `.RootProvider`, `.Trigger`, `.Positioner`, `.Content`, `.Arrow`, `.ArrowTip`, `.Context`; positioning on Root; `Content` bundles portal + positioner + arrow |
 | Dialog    | hybrid         | `<Dialog trigger title description footer showCloseButton portalled />` plus `Dialog.Root`, `.RootProvider`, `.Trigger`, `.Content`, `.Header`, `.Footer`, `.Title`, `.Description`, `.Close`, `.Overlay`, `.Context`; `Content` bundles portal + overlay + positioner + close button |
+| Calendar  | shadcn wrapper | `<Calendar selectionMode value onValueChange numOfMonths buttonVariant captionLayout showOutsideDays />` over Ark `DatePicker`, plus `CalendarDayButton` (styled `TableCellTrigger`); Ark-native props replace `react-day-picker`'s `mode`/`selected`/`onSelect`, there is no `components` override, and week numbers are unsupported |
+| Carousel  | shadcn wrapper | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`, `useCarousel` over Ark `Carousel`; root props are Ark's (`spacing`, `slidesPerPage`, `page`/`onPageChange`, `loop`, `autoplay`), embla's `opts`/`plugins`/`setApi`/`CarouselApi` are dropped, and `slideCount` plus a per-item `index` are required |
 
 ### Porting checklist
 
