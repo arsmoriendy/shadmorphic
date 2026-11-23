@@ -205,7 +205,9 @@ when its phase comes up.
   `src/lib/component-list.ts` (the index list), and a `context/<name>.json5`
   file.
 - `src/lib/` holds shared non-visual helpers. `maybe-portalled.tsx` provides
-  `MaybePortalled`, the portal switch for floating components.
+  `MaybePortalled`, the portal switch for floating components. Ports whose
+  upstream primitive is React-only keep their headless behavior here too, for
+  example `questionnaire.tsx` and `message-scroller.tsx`.
 - `#/*` maps to `src/*` via `tsconfig.json`, and `vite.config.ts` enables
   `resolve.tsconfigPaths`. Use `#/...` imports, not relative chains.
 - `vite.config.ts` holds the SolidStart v2 and Tailwind plugins
@@ -271,6 +273,18 @@ record non-default conventions and local API deviations.
 | Dialog    | hybrid         | `<Dialog trigger title description footer showCloseButton portalled />` plus `Dialog.Root`, `.RootProvider`, `.Trigger`, `.Content`, `.Header`, `.Footer`, `.Title`, `.Description`, `.Close`, `.Overlay`, `.Context`; `Content` bundles portal + overlay + positioner + close button |
 | Calendar  | shadcn wrapper | `<Calendar selectionMode value onValueChange numOfMonths buttonVariant captionLayout showOutsideDays />` over Ark `DatePicker`, plus `CalendarDayButton` (styled `TableCellTrigger`); Ark-native props replace `react-day-picker`'s `mode`/`selected`/`onSelect`, there is no `components` override, and week numbers are unsupported |
 | Carousel  | shadcn wrapper | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`, `useCarousel` over Ark `Carousel`; root props are Ark's (`spacing`, `slidesPerPage`, `page`/`onPageChange`, `loop`, `autoplay`), embla's `opts`/`plugins`/`setApi`/`CarouselApi` are dropped, and `slideCount` plus a per-item `index` are required |
+| Questionnaire | shadcn flat parts | `Questionnaire`, `QuestionnaireProgress`, `QuestionnaireItem`, `QuestionnaireTitle`, `QuestionnaireDescription`, `QuestionnaireChoices`, `QuestionnaireChoice`, `QuestionnaireChoiceDescription`, `QuestionnaireInput`, `QuestionnaireError`, `QuestionnaireActions`, `QuestionnairePrevious`, `QuestionnaireSkip`, `QuestionnaireNext`, `QuestionnaireSubmit`; headless state lives in `src/lib/questionnaire.tsx`; nav buttons take `scheme`, not upstream `variant` |
+| Message Scroller | shadcn flat parts | `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton`, `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`; controller lives in `src/lib/message-scroller.tsx`; the button takes `scheme` and has no `render` prop |
+
+### Headless behavior ports
+
+Some Nova components are thin wrappers over React-only `@shadcn/react`
+primitives (`questionnaire`, `message-scroller`). Reimplement that behavior in
+`src/lib/<name>.tsx` with Solid state and native observers; the styled
+`src/components/ui/<name>.tsx` only composes it. Do not add `@shadcn/react`, do
+not add `render` props, and map upstream Button `variant` to `scheme`. Keep
+observers, rAF work, and timers in `onMount`/effects with cleanup so SSG remains
+DOM-free.
 
 ### Porting checklist
 
@@ -441,6 +455,11 @@ sheet, and toast ports.
   Add the mapping in `app.css` before using a new token.
 - Floating placement animations use Ark's `data-[side=…]` attributes; do not
   add side props just to drive them.
+- `app.css` defines the shadcn `data-checked`, `data-unchecked`,
+  `data-disabled`, and `data-active` variants plus the `scroll-fade-b` utility.
+  Keep those names when porting classes that rely on them. Upstream
+  `scrollbar-thin` and `scrollbar-thumb-*`/`scrollbar-track-*` have no local
+  utility; they are no-ops unless a scrollbar plugin is added.
 - Emitted TSX follows `templates/solid/.prettierrc`: no semicolons, double
   quotes, 2 spaces, 80 columns, LF, and `trailingComma: "es5"`.
   `prettier-plugin-tailwindcss` sorts classes using `app.css`; its
