@@ -8,7 +8,11 @@ import {
   onMount,
   splitProps,
 } from "solid-js"
-import { Button, buttonVariants, type ButtonProps } from "#/components/ui/button"
+import {
+  Button,
+  buttonVariants,
+  type ButtonProps,
+} from "#/components/ui/button"
 import {
   createQuestionnaireChoice,
   createQuestionnaireInput,
@@ -111,7 +115,9 @@ function QuestionnaireProgress(props: QuestionnaireProgressProps) {
       aria-live="polite"
       aria-valuemax={questionnaire.total() || undefined}
       aria-valuemin={questionnaire.total() ? 1 : undefined}
-      aria-valuenow={questionnaire.total() ? questionnaire.current() : undefined}
+      aria-valuenow={
+        questionnaire.total() ? questionnaire.current() : undefined
+      }
       aria-valuetext={label()}
       role="progressbar"
       class={cm("<< cm_questionnaire_progress_cva >>", lprops.class)}
@@ -357,10 +363,12 @@ function QuestionnaireChoiceShortcut(props: { children?: JSX.Element }) {
   )
 }
 
-export type QuestionnaireChoiceDescriptionProps = ComponentProps<typeof ark.span>
+export type QuestionnaireChoiceDescriptionProps = ComponentProps<
+  typeof ark.span
+>
 
 function QuestionnaireChoiceDescription(
-  props: QuestionnaireChoiceDescriptionProps,
+  props: QuestionnaireChoiceDescriptionProps
 ) {
   const [lprops, rprops] = splitProps(props, ["class"])
 
@@ -467,7 +475,7 @@ type QuestionnaireNavigationButtonProps = Omit<ButtonProps, "morph"> & {
 }
 
 function QuestionnaireNavigationButton(
-  props: QuestionnaireNavigationButtonProps,
+  props: QuestionnaireNavigationButtonProps
 ) {
   const [lprops, rprops] = splitProps(props, [
     "children",
@@ -500,7 +508,7 @@ function QuestionnaireNavigationButton(
     event: MouseEvent & {
       currentTarget: HTMLButtonElement
       target: Element
-    },
+    }
   ) {
     invokeEventHandler(lprops.onClick, event)
 
@@ -531,7 +539,7 @@ function QuestionnaireNavigationButton(
       class={cm(
         buttonVariants({ scheme: scheme(), size: size() }),
         lprops.layoutClass,
-        lprops.class,
+        lprops.class
       )}
       onClick={handleClick}
       {...rprops}

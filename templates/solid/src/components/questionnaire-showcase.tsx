@@ -104,7 +104,7 @@ export default function QuestionnaireShowcase() {
     event: SubmitEvent & {
       currentTarget: HTMLFormElement
       target: Element
-    },
+    }
   ) {
     event.preventDefault()
 

@@ -881,9 +881,7 @@ function createMessageScrollerCommands({
 // Orchestrator. Decides when to scroll and delegates the moves to the commands;
 // state and visibility commits are coalesced on a requestAnimationFrame and torn
 // down on cleanup.
-function createMessageScrollerController(
-  config: MessageScrollerProviderProps
-) {
+function createMessageScrollerController(config: MessageScrollerProviderProps) {
   const refs = createMessageScrollerRefs({
     autoScroll: config.autoScroll ?? false,
     scrollEdgeThreshold:
@@ -1190,10 +1188,7 @@ function createMessageScrollerController(
 
     // An empty transcript has no opening position to wait for; show the frame
     // instead of holding it hidden until rows arrive.
-    if (
-      items.length === 0 &&
-      !refs.defaultScrollPositionAppliedRef.current
-    ) {
+    if (items.length === 0 && !refs.defaultScrollPositionAppliedRef.current) {
       setPendingDefaultScroll(false)
     }
 
@@ -1332,8 +1327,7 @@ function createMessageScrollerController(
     // How far the reader has scrolled into the reserved spacer zone. When the
     // viewport bottom has not yet reached the content bottom the reader is
     // above the spacer zone entirely, so the spacer must be left untouched.
-    const overlap =
-      viewport.scrollTop + viewport.clientHeight - contentBottom
+    const overlap = viewport.scrollTop + viewport.clientHeight - contentBottom
 
     if (overlap <= 0) {
       return false
@@ -1436,7 +1430,8 @@ function createMessageScrollerController(
           // peeking in the scrollMargin + peek band is not reported as visible,
           // keeping visibleMessageIds consistent with currentAnchorId.
           rootMargin: `${-(
-            refs.scrollMarginRef.current + refs.scrollPreviousItemPeekRef.current
+            refs.scrollMarginRef.current +
+            refs.scrollPreviousItemPeekRef.current
           )}px 0px 0px 0px`,
           threshold: [0, 0.01, 0.5, 1],
         }
@@ -1579,8 +1574,7 @@ function createMessageScrollerController(
   createEffect(() => {
     refs.scrollEdgeThresholdRef.current =
       config.scrollEdgeThreshold ?? DEFAULT_SCROLL_EDGE_THRESHOLD
-    refs.scrollMarginRef.current =
-      config.scrollMargin ?? DEFAULT_SCROLL_MARGIN
+    refs.scrollMarginRef.current = config.scrollMargin ?? DEFAULT_SCROLL_MARGIN
     refs.scrollPreviousItemPeekRef.current =
       config.scrollPreviousItemPeek ?? DEFAULT_SCROLL_PREVIOUS_ITEM_PEEK
   })
