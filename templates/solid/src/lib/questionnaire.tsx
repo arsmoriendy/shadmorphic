@@ -65,14 +65,9 @@ export type ItemRegistration = {
   element: HTMLFieldSetElement
   focus: () => void
   focusInvalid: () => void
-  getAnswerByElement: (
-    element: Element
-  ) => AnswerControlRegistration | null
+  getAnswerByElement: (element: Element) => AnswerControlRegistration | null
   getAnswerByShortcut: (shortcut: string) => AnswerControlRegistration | null
-  moveAnswerFocus: (
-    element: Element,
-    direction: "next" | "previous"
-  ) => boolean
+  moveAnswerFocus: (element: Element, direction: "next" | "previous") => boolean
   name: string
   required: boolean
   reset: () => void
@@ -169,9 +164,10 @@ export type QuestionnaireContextValue = QuestionnaireRootState & {
   domVersion: Accessor<number>
   goNext: () => void
   goPrevious: () => void
-  itemDefinitionByName: Accessor<
-    ReadonlyMap<string, QuestionnaireItemDefinition> | null
-  >
+  itemDefinitionByName: Accessor<ReadonlyMap<
+    string,
+    QuestionnaireItemDefinition
+  > | null>
   nativeValidation: Accessor<boolean>
   registerItem: (registration: ItemRegistration) => () => void
   shortcuts: Accessor<QuestionnaireShortcutMode | null>
@@ -187,9 +183,7 @@ export type QuestionnaireItemContextValue = {
   invalid: Accessor<boolean>
   multiple: Accessor<boolean>
   name: Accessor<string>
-  registerAnswerControl: (
-    registration: AnswerControlRegistration
-  ) => () => void
+  registerAnswerControl: (registration: AnswerControlRegistration) => () => void
   registerAnswerSelection: (
     answerId: string,
     defaultSelected: boolean
@@ -208,10 +202,7 @@ export type QuestionnaireItemContextValue = {
   shortcutByChoiceValue: Accessor<ReadonlyMap<string, string> | null>
   shortcuts: Accessor<QuestionnaireShortcutMode | null>
   status: Accessor<QuestionnaireItemStatus>
-  syncControlledAnswerSelection: (
-    answerId: string,
-    selected: boolean
-  ) => void
+  syncControlledAnswerSelection: (answerId: string, selected: boolean) => void
 }
 
 type QuestionnaireChoiceInputBindings = {
@@ -253,19 +244,18 @@ type QuestionnaireInputBindings = {
 }
 
 const QuestionnaireContext = createContext<QuestionnaireContextValue>()
-const QuestionnaireItemContext =
-  createContext<QuestionnaireItemContextValue>()
+const QuestionnaireItemContext = createContext<QuestionnaireItemContextValue>()
 const QuestionnaireChoiceContext =
   createContext<QuestionnaireChoiceContextValue>()
 
 export function useQuestionnaireContext(
-  component: string,
+  component: string
 ): QuestionnaireContextValue {
   const context = useContext(QuestionnaireContext)
 
   if (!context) {
     throw new Error(
-      `${component} must be used within a Questionnaire component.`,
+      `${component} must be used within a Questionnaire component.`
     )
   }
 
@@ -273,13 +263,13 @@ export function useQuestionnaireContext(
 }
 
 export function useQuestionnaireItemContext(
-  component: string,
+  component: string
 ): QuestionnaireItemContextValue {
   const context = useContext(QuestionnaireItemContext)
 
   if (!context) {
     throw new Error(
-      `${component} must be used within a QuestionnaireItem component.`,
+      `${component} must be used within a QuestionnaireItem component.`
     )
   }
 
@@ -287,13 +277,13 @@ export function useQuestionnaireItemContext(
 }
 
 export function useQuestionnaireChoiceContext(
-  component: string,
+  component: string
 ): QuestionnaireChoiceContextValue {
   const context = useContext(QuestionnaireChoiceContext)
 
   if (!context) {
     throw new Error(
-      `${component} must be used within a QuestionnaireChoice component.`,
+      `${component} must be used within a QuestionnaireChoice component.`
     )
   }
 
@@ -313,7 +303,7 @@ function hasInputValue(value: unknown) {
 function getShortcutKeys(shortcuts: QuestionnaireShortcutMode | null) {
   if (shortcuts === "letters") {
     return Array.from({ length: 26 }, (_, index) =>
-      String.fromCharCode(65 + index),
+      String.fromCharCode(65 + index)
     )
   }
 
@@ -324,10 +314,7 @@ function getShortcutKeys(shortcuts: QuestionnaireShortcutMode | null) {
   return []
 }
 
-function getShortcutFromKey(
-  key: string,
-  shortcuts: QuestionnaireShortcutMode,
-) {
+function getShortcutFromKey(key: string, shortcuts: QuestionnaireShortcutMode) {
   const normalizedKey = shortcuts === "letters" ? key.toUpperCase() : key
 
   return getShortcutKeys(shortcuts).includes(normalizedKey)
@@ -355,7 +342,7 @@ function isEmptyNavigableInput(answer: AnswerControlRegistration | null) {
   return (
     answer?.type === "input" &&
     ["email", "password", "search", "tel", "text", "url"].includes(
-      answer.element.type,
+      answer.element.type
     ) &&
     !hasInputValue(answer.element.value)
   )
@@ -371,7 +358,7 @@ function isTextEntryTarget(element: Element) {
 
   if (element instanceof HTMLInputElement) {
     return !["button", "checkbox", "radio", "reset", "submit"].includes(
-      element.type,
+      element.type
     )
   }
 
@@ -384,15 +371,13 @@ function isRadioTarget(element: Element) {
 
 function compareItemOrder(
   firstItem: ItemRegistration,
-  secondItem: ItemRegistration,
+  secondItem: ItemRegistration
 ) {
   if (firstItem.element === secondItem.element) {
     return 0
   }
 
-  const position = firstItem.element.compareDocumentPosition(
-    secondItem.element,
-  )
+  const position = firstItem.element.compareDocumentPosition(secondItem.element)
 
   if (position & Node.DOCUMENT_POSITION_FOLLOWING) {
     return -1
@@ -407,14 +392,14 @@ function compareItemOrder(
 
 function compareAnswerOrder(
   firstAnswer: AnswerControlRegistration,
-  secondAnswer: AnswerControlRegistration,
+  secondAnswer: AnswerControlRegistration
 ) {
   if (firstAnswer.element === secondAnswer.element) {
     return 0
   }
 
   const position = firstAnswer.element.compareDocumentPosition(
-    secondAnswer.element,
+    secondAnswer.element
   )
 
   if (position & Node.DOCUMENT_POSITION_FOLLOWING) {
@@ -429,7 +414,7 @@ function compareAnswerOrder(
 }
 
 function createQuestionnaireCollection(
-  items: readonly QuestionnaireItemDefinition[] | undefined,
+  items: readonly QuestionnaireItemDefinition[] | undefined
 ): QuestionnaireCollection | null {
   if (items === undefined) {
     return null
@@ -441,7 +426,7 @@ function createQuestionnaireCollection(
       items.map((item): [string, QuestionnaireItemDefinition] => [
         item.name,
         item,
-      ]),
+      ])
     ),
     items,
   }
@@ -449,7 +434,7 @@ function createQuestionnaireCollection(
 
 function getInitialItemName(
   collection: QuestionnaireCollection | null,
-  defaultItem: string | undefined,
+  defaultItem: string | undefined
 ) {
   if (!collection) {
     return defaultItem ?? null
@@ -468,7 +453,7 @@ function getInitialItemName(
 
 function getShortcutByChoiceValue(
   item: QuestionnaireItemDefinition | undefined,
-  shortcuts: QuestionnaireShortcutMode | null,
+  shortcuts: QuestionnaireShortcutMode | null
 ) {
   const shortcutByChoiceValue = new Map<string, string>()
 
@@ -499,7 +484,7 @@ function getShortcutByChoiceValue(
 
 function getCollectionDefinitionWarnings(
   collection: QuestionnaireCollection,
-  defaultItem: string | undefined,
+  defaultItem: string | undefined
 ) {
   const warnings: string[] = []
   const itemNames = new Set<string>()
@@ -516,7 +501,7 @@ function getCollectionDefinitionWarnings(
     for (const choice of item.choices ?? []) {
       if (choiceValues.has(choice.value)) {
         warnings.push(
-          `Choice value "${choice.value}" is defined more than once in item "${item.name}".`,
+          `Choice value "${choice.value}" is defined more than once in item "${item.name}".`
         )
       }
 
@@ -529,7 +514,7 @@ function getCollectionDefinitionWarnings(
 
     if (!defaultDefinition || defaultDefinition.disabled) {
       warnings.push(
-        `defaultItem "${defaultItem}" does not identify an enabled item. The first enabled item will be used instead.`,
+        `defaultItem "${defaultItem}" does not identify an enabled item. The first enabled item will be used instead.`
       )
     }
   }
@@ -540,14 +525,14 @@ function getCollectionDefinitionWarnings(
 function getCollectionRegistrationWarnings(
   collection: QuestionnaireCollection,
   registrations: readonly ItemRegistration[],
-  shortcuts: QuestionnaireShortcutMode | null,
+  shortcuts: QuestionnaireShortcutMode | null
 ) {
   const warnings: string[] = []
   const registrationByName = new Map(
     registrations.map((registration): [string, ItemRegistration] => [
       registration.name,
       registration,
-    ]),
+    ])
   )
 
   for (const definition of collection.items) {
@@ -556,7 +541,7 @@ function getCollectionRegistrationWarnings(
     if (!registration) {
       if (!definition.disabled) {
         warnings.push(
-          `Item "${definition.name}" is defined but has no rendered QuestionnaireItem.`,
+          `Item "${definition.name}" is defined but has no rendered QuestionnaireItem.`
         )
       }
 
@@ -565,13 +550,13 @@ function getCollectionRegistrationWarnings(
 
     if (registration.disabled !== Boolean(definition.disabled)) {
       warnings.push(
-        `Item "${definition.name}" has different disabled values in Root.items and QuestionnaireItem.`,
+        `Item "${definition.name}" has different disabled values in Root.items and QuestionnaireItem.`
       )
     }
 
     if (registration.required !== Boolean(definition.required)) {
       warnings.push(
-        `Item "${definition.name}" has different required values in Root.items and QuestionnaireItem.`,
+        `Item "${definition.name}" has different required values in Root.items and QuestionnaireItem.`
       )
     }
 
@@ -580,13 +565,13 @@ function getCollectionRegistrationWarnings(
       definedChoices.map((choice): [string, QuestionnaireChoiceDefinition] => [
         choice.value,
         choice,
-      ]),
+      ])
     )
     const registeredChoiceByValue = new Map(
       registration.choices.map((choice): [string, ChoiceRegistration] => [
         choice.value,
         choice,
-      ]),
+      ])
     )
 
     for (const choice of definedChoices) {
@@ -594,14 +579,14 @@ function getCollectionRegistrationWarnings(
 
       if (!registeredChoice) {
         warnings.push(
-          `Choice "${choice.value}" is defined for item "${definition.name}" but has no rendered QuestionnaireChoice.`,
+          `Choice "${choice.value}" is defined for item "${definition.name}" but has no rendered QuestionnaireChoice.`
         )
         continue
       }
 
       if (registeredChoice.disabled !== Boolean(choice.disabled)) {
         warnings.push(
-          `Choice "${choice.value}" in item "${definition.name}" has different disabled values in Root.items and QuestionnaireChoice.`,
+          `Choice "${choice.value}" in item "${definition.name}" has different disabled values in Root.items and QuestionnaireChoice.`
         )
       }
     }
@@ -610,7 +595,7 @@ function getCollectionRegistrationWarnings(
       for (const choice of registration.choices) {
         if (!definedChoiceByValue.has(choice.value)) {
           warnings.push(
-            `Rendered choice "${choice.value}" in item "${definition.name}" is missing from Root.items and will not receive a shortcut.`,
+            `Rendered choice "${choice.value}" in item "${definition.name}" is missing from Root.items and will not receive a shortcut.`
           )
         }
       }
@@ -626,17 +611,17 @@ function getCollectionRegistrationWarnings(
         definedOrder.length > 0 &&
         definedOrder.length === registeredOrder.length &&
         definedOrder.every((choiceValue) =>
-          registeredOrder.includes(choiceValue),
+          registeredOrder.includes(choiceValue)
         )
 
       if (
         sameChoices &&
         definedOrder.some(
-          (choiceValue, index) => choiceValue !== registeredOrder[index],
+          (choiceValue, index) => choiceValue !== registeredOrder[index]
         )
       ) {
         warnings.push(
-          `Choice order for item "${definition.name}" differs between Root.items and the rendered QuestionnaireChoice elements.`,
+          `Choice order for item "${definition.name}" differs between Root.items and the rendered QuestionnaireChoice elements.`
         )
       }
     }
@@ -648,7 +633,7 @@ function getCollectionRegistrationWarnings(
       !collection.itemByName.has(registration.name)
     ) {
       warnings.push(
-        `Rendered item "${registration.name}" is missing from Root.items and is excluded from the questionnaire collection.`,
+        `Rendered item "${registration.name}" is missing from Root.items and is excluded from the questionnaire collection.`
       )
     }
   }
@@ -656,9 +641,7 @@ function getCollectionRegistrationWarnings(
   return warnings
 }
 
-type FormResetEvent = Parameters<
-  JSX.EventHandler<HTMLFormElement, Event>
->[0]
+type FormResetEvent = Parameters<JSX.EventHandler<HTMLFormElement, Event>>[0]
 type FormSubmitEvent = Parameters<
   JSX.EventHandler<HTMLFormElement, SubmitEvent>
 >[0]
@@ -671,7 +654,7 @@ type InputChangeEvent = Parameters<
 
 export function invokeEventHandler<T, E extends Event>(
   handler: JSX.EventHandlerUnion<T, E> | undefined,
-  event: E & { currentTarget: T; target: Element },
+  event: E & { currentTarget: T; target: Element }
 ) {
   if (!handler) {
     return
@@ -687,7 +670,7 @@ export function invokeEventHandler<T, E extends Event>(
 
 function invokeInputChangeHandler(
   handler: JSX.ChangeEventHandlerUnion<HTMLInputElement, Event> | undefined,
-  event: InputChangeEvent,
+  event: InputChangeEvent
 ) {
   if (!handler) {
     return
@@ -703,19 +686,17 @@ function invokeInputChangeHandler(
 
 export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
   const collection = createMemo(() =>
-    createQuestionnaireCollection(options.items),
+    createQuestionnaireCollection(options.items)
   )
-  const [registrations, setRegistrations] = createSignal<ItemRegistration[]>(
-    [],
-  )
+  const [registrations, setRegistrations] = createSignal<ItemRegistration[]>([])
   const [uncontrolledItem, setUncontrolledItem] = createSignal<string | null>(
     getInitialItemName(
       createQuestionnaireCollection(options.items),
-      options.defaultItem,
-    ),
+      options.defaultItem
+    )
   )
   const [rootElement, setRootElement] = createSignal<HTMLFormElement | null>(
-    null,
+    null
   )
   const [domVersion, setDomVersion] = createSignal(0)
   let pendingFocus: PendingFocus | null = null
@@ -754,7 +735,7 @@ export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
         ...getCollectionRegistrationWarnings(
           warningCollection,
           registrations(),
-          shortcutMode,
+          shortcutMode
         ),
       ]
       const nextWarnings = new Set(warnings)
@@ -798,11 +779,11 @@ export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
         runtimeItems().map((runtimeItem): [string, ItemRegistration] => [
           runtimeItem.name,
           runtimeItem,
-        ]),
-      ),
+        ])
+      )
   )
   const logicalItems = createMemo(
-    () => collection()?.enabledItems ?? runtimeItems(),
+    () => collection()?.enabledItems ?? runtimeItems()
   )
   const currentIndex = createMemo(() => {
     const name = activeItemName()
@@ -859,13 +840,15 @@ export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
     })
   })
   const total = createMemo(() => logicalItems().length)
-  const current = createMemo(() => (currentIndex() < 0 ? 0 : currentIndex() + 1))
+  const current = createMemo(() =>
+    currentIndex() < 0 ? 0 : currentIndex() + 1
+  )
   const first = createMemo(() => total() > 0 && currentIndex() === 0)
   const last = createMemo(() => total() > 0 && currentIndex() === total() - 1)
 
   function setItem(
     nextItem: string,
-    focusTarget: PendingFocus["target"] = "item",
+    focusTarget: PendingFocus["target"] = "item"
   ) {
     if (nextItem === activeItemName()) {
       return
@@ -923,7 +906,7 @@ export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
       ...currentRegistrations.filter(
         (currentRegistration) =>
           currentRegistration.element !== registration.element &&
-          currentRegistration.name !== registration.name,
+          currentRegistration.name !== registration.name
       ),
       registration,
     ])
@@ -931,8 +914,8 @@ export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
     return () => {
       setRegistrations((currentRegistrations) =>
         currentRegistrations.filter(
-          (currentRegistration) => currentRegistration !== registration,
-        ),
+          (currentRegistration) => currentRegistration !== registration
+        )
       )
     }
   }
@@ -1018,7 +1001,7 @@ export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
     const resetItemName = activeCollection
       ? getInitialItemName(activeCollection, options.defaultItem)
       : (runtimeItems().find(
-          (registration) => registration.name === options.defaultItem,
+          (registration) => registration.name === options.defaultItem
         )?.name ?? runtimeItems()[0]?.name)
 
     if (resetItemName) {
@@ -1028,7 +1011,7 @@ export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
 
   function handleSubmit(event: FormSubmitEvent) {
     const firstInvalidItem = orderedRegistrations().find(
-      (registration) => !registration.validate(),
+      (registration) => !registration.validate()
     )
 
     if (firstInvalidItem) {
@@ -1081,7 +1064,7 @@ export function createQuestionnaireRoot(options: QuestionnaireRootOptions) {
     if (event.key === "ArrowUp" || event.key === "ArrowDown") {
       const moved = item.moveAnswerFocus(
         event.target,
-        event.key === "ArrowDown" ? "next" : "previous",
+        event.key === "ArrowDown" ? "next" : "previous"
       )
 
       if (moved) {
@@ -1188,8 +1171,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
   const [element, setElement] = createSignal<HTMLFieldSetElement | null>(null)
   const [answerControlRegistrations, setAnswerControlRegistrations] =
     createSignal<AnswerControlRegistration[]>([])
-  const [validationAttempted, setValidationAttempted] =
-    createSignal(false)
+  const [validationAttempted, setValidationAttempted] = createSignal(false)
   const [selectedAnswerIds, setSelectedAnswerIds] = createSignal<string[]>([])
   const [skipped, setSkipped] = createSignal(false)
   const [resetVersion, setResetVersion] = createSignal(0)
@@ -1210,10 +1192,10 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     return [...answerControlRegistrations()].sort(compareAnswerOrder)
   })
   const answers = createMemo(() =>
-    answerControls().filter((registration) => !registration.disabled),
+    answerControls().filter((registration) => !registration.disabled)
   )
   const answered = createMemo(() =>
-    answers().some((answer) => selectedAnswerIds().includes(answer.id)),
+    answers().some((answer) => selectedAnswerIds().includes(answer.id))
   )
   const status = createMemo<QuestionnaireItemStatus>(() => {
     if (skipped()) {
@@ -1223,22 +1205,22 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     return answered() ? "answered" : "unanswered"
   })
   const intentionallySkipped = createMemo(
-    () => status() === "skipped" && !required(),
+    () => status() === "skipped" && !required()
   )
   const valid = createMemo(
     () =>
       disabled() ||
       intentionallySkipped() ||
-      (!externallyInvalid() && status() === "answered"),
+      (!externallyInvalid() && status() === "answered")
   )
   const invalid = createMemo(
     () =>
       !disabled() &&
       !intentionallySkipped() &&
-      (externallyInvalid() || (validationAttempted() && !valid())),
+      (externallyInvalid() || (validationAttempted() && !valid()))
   )
   const hasInputAnswer = createMemo(() =>
-    answers().some((answer) => answer.type === "input"),
+    answers().some((answer) => answer.type === "input")
   )
   const shortcutByChoiceValue = createMemo(() => {
     const itemDefinition = root.itemDefinitionByName()?.get(options.name)
@@ -1254,16 +1236,13 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
 
     const keys = getShortcutKeys(root.shortcuts())
     const shortcutAnswers = answers().filter(
-      (answer) => answer.type === "choice",
+      (answer) => answer.type === "choice"
     )
 
     return new Map(
       shortcutAnswers
         .slice(0, keys.length)
-        .map((answer, index): [string, string] => [
-          answer.id,
-          keys[index],
-        ]),
+        .map((answer, index): [string, string] => [answer.id, keys[index]])
     )
   })
   const describedBy = createMemo(
@@ -1274,7 +1253,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
         options["aria-describedby"],
       ]
         .filter(Boolean)
-        .join(" ") || undefined,
+        .join(" ") || undefined
   )
   const keyShortcuts = createMemo(
     () =>
@@ -1288,7 +1267,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
           : undefined,
       ]
         .filter(Boolean)
-        .join(" ") || undefined,
+        .join(" ") || undefined
   )
 
   createEffect(() => {
@@ -1308,7 +1287,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     setSelectedAnswerIds((currentAnswerIds) => {
       if (!selected) {
         return currentAnswerIds.filter(
-          (currentAnswerId) => currentAnswerId !== answerId,
+          (currentAnswerId) => currentAnswerId !== answerId
         )
       }
 
@@ -1324,16 +1303,13 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
 
   function setAnswerSelectionFromInteraction(
     answerId: string,
-    selected: boolean,
+    selected: boolean
   ) {
     setSkipped(false)
     updateAnswerSelected(answerId, selected)
   }
 
-  function syncControlledAnswerSelection(
-    answerId: string,
-    selected: boolean,
-  ) {
+  function syncControlledAnswerSelection(answerId: string, selected: boolean) {
     if (selected) {
       setSkipped(false)
     }
@@ -1341,14 +1317,11 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     updateAnswerSelected(answerId, selected)
   }
 
-  function registerAnswerSelection(
-    answerId: string,
-    defaultSelected: boolean,
-  ) {
+  function registerAnswerSelection(answerId: string, defaultSelected: boolean) {
     if (defaultSelected) {
       defaultSelectedAnswerIds = [
         ...defaultSelectedAnswerIds.filter(
-          (currentAnswerId) => currentAnswerId !== answerId,
+          (currentAnswerId) => currentAnswerId !== answerId
         ),
         answerId,
       ]
@@ -1368,12 +1341,12 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
 
     return () => {
       defaultSelectedAnswerIds = defaultSelectedAnswerIds.filter(
-        (currentAnswerId) => currentAnswerId !== answerId,
+        (currentAnswerId) => currentAnswerId !== answerId
       )
       setSelectedAnswerIds((currentAnswerIds) =>
         currentAnswerIds.filter(
-          (currentAnswerId) => currentAnswerId !== answerId,
-        ),
+          (currentAnswerId) => currentAnswerId !== answerId
+        )
       )
     }
   }
@@ -1388,7 +1361,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     }
 
     defaultSelectedAnswerIds = defaultSelectedAnswerIds.filter(
-      (currentAnswerId) => currentAnswerId !== answerId,
+      (currentAnswerId) => currentAnswerId !== answerId
     )
   }
 
@@ -1397,7 +1370,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
       ...currentRegistrations.filter(
         (currentRegistration) =>
           currentRegistration.element !== registration.element &&
-          currentRegistration.id !== registration.id,
+          currentRegistration.id !== registration.id
       ),
       registration,
     ])
@@ -1405,8 +1378,8 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     return () => {
       setAnswerControlRegistrations((currentRegistrations) =>
         currentRegistrations.filter(
-          (currentRegistration) => currentRegistration !== registration,
-        ),
+          (currentRegistration) => currentRegistration !== registration
+        )
       )
     }
   }
@@ -1415,14 +1388,14 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     setDescriptionIds((currentDescriptionIds) =>
       currentDescriptionIds.includes(descriptionId)
         ? currentDescriptionIds
-        : [...currentDescriptionIds, descriptionId],
+        : [...currentDescriptionIds, descriptionId]
     )
 
     return () => {
       setDescriptionIds((currentDescriptionIds) =>
         currentDescriptionIds.filter(
-          (currentDescriptionId) => currentDescriptionId !== descriptionId,
-        ),
+          (currentDescriptionId) => currentDescriptionId !== descriptionId
+        )
       )
     }
   }
@@ -1431,14 +1404,12 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     setErrorIds((currentErrorIds) =>
       currentErrorIds.includes(errorId)
         ? currentErrorIds
-        : [...currentErrorIds, errorId],
+        : [...currentErrorIds, errorId]
     )
 
     return () => {
       setErrorIds((currentErrorIds) =>
-        currentErrorIds.filter(
-          (currentErrorId) => currentErrorId !== errorId,
-        ),
+        currentErrorIds.filter((currentErrorId) => currentErrorId !== errorId)
       )
     }
   }
@@ -1458,7 +1429,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
       (answer) =>
         isAnswerFilled(answer) &&
         answer.element.willValidate &&
-        !answer.element.validity.valid,
+        !answer.element.validity.valid
     )
 
     if (!invalidAnswer) {
@@ -1478,10 +1449,10 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
   function focusInvalid() {
     const fieldset = element()
     const selectedInput = fieldset?.querySelector<HTMLInputElement>(
-      "input[data-filled][name]:not(:disabled)",
+      "input[data-filled][name]:not(:disabled)"
     )
     const firstControl = fieldset?.querySelector<HTMLElement>(
-      "input:not([type=hidden]):not(:disabled), textarea:not(:disabled)",
+      "input:not([type=hidden]):not(:disabled), textarea:not(:disabled)"
     )
     const target = selectedInput ?? firstControl ?? fieldset
 
@@ -1494,7 +1465,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
     setSelectedAnswerIds(
       multiple()
         ? [...defaultSelectedAnswerIds]
-        : defaultSelectedAnswerIds.slice(0, 1),
+        : defaultSelectedAnswerIds.slice(0, 1)
     )
     setResetVersion((version) => version + 1)
   }
@@ -1520,7 +1491,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
 
     setSelectedAnswerIds((currentAnswerIds) => {
       const selectedAnswer = answers().find((answer) =>
-        currentAnswerIds.includes(answer.id),
+        currentAnswerIds.includes(answer.id)
       )
 
       return selectedAnswer ? [selectedAnswer.id] : []
@@ -1528,9 +1499,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
   })
 
   function getAnswerByElement(answerElement: Element) {
-    return (
-      answers().find((answer) => answer.element === answerElement) ?? null
-    )
+    return answers().find((answer) => answer.element === answerElement) ?? null
   }
 
   function getAnswerByShortcut(shortcut: string) {
@@ -1538,19 +1507,18 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
 
     if (choiceShortcuts) {
       const choiceValue = Array.from(choiceShortcuts.entries()).find(
-        ([, choiceShortcut]) => choiceShortcut === shortcut,
+        ([, choiceShortcut]) => choiceShortcut === shortcut
       )?.[0]
 
       return (
         answers().find(
-          (answer) =>
-            answer.type === "choice" && answer.value === choiceValue,
+          (answer) => answer.type === "choice" && answer.value === choiceValue
         ) ?? null
       )
     }
 
     const answerId = Array.from(shortcutByAnswerId().entries()).find(
-      ([, answerShortcut]) => answerShortcut === shortcut,
+      ([, answerShortcut]) => answerShortcut === shortcut
     )?.[0]
 
     return answers().find((answer) => answer.id === answerId) ?? null
@@ -1558,11 +1526,11 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
 
   function moveAnswerFocus(
     currentElement: Element,
-    direction: "next" | "previous",
+    direction: "next" | "previous"
   ) {
     const registeredAnswers = answers()
     const currentIndex = registeredAnswers.findIndex(
-      (answer) => answer.element === currentElement,
+      (answer) => answer.element === currentElement
     )
     const currentAnswer =
       currentIndex < 0 ? null : (registeredAnswers[currentIndex] ?? null)
@@ -1621,7 +1589,7 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
       choices: answerControls().flatMap((answer) =>
         answer.type === "choice"
           ? [{ disabled: answer.ownDisabled, value: answer.value }]
-          : [],
+          : []
       ),
       disabled: disabled(),
       element: fieldset,
@@ -1681,13 +1649,12 @@ export function createQuestionnaireItem(options: QuestionnaireItemOptions) {
   }
 }
 
-export function createQuestionnaireChoice(
-  options: QuestionnaireChoiceOptions,
-) {
+export function createQuestionnaireChoice(options: QuestionnaireChoiceOptions) {
   const item = useQuestionnaireItemContext("Questionnaire.Choice")
   const answerId = createUniqueId()
-  const [inputElement, setInputElement] =
-    createSignal<HTMLInputElement | null>(null)
+  const [inputElement, setInputElement] = createSignal<HTMLInputElement | null>(
+    null
+  )
   const initialDefaultChecked = Boolean(options.defaultChecked)
   const controlled = () => options.checked !== undefined
   const disabled = () => item.disabled() || Boolean(options.disabled)
@@ -1715,7 +1682,7 @@ export function createQuestionnaireChoice(
     if (!controlled()) {
       item.setAnswerSelectionFromInteraction(
         answerId,
-        event.currentTarget.checked,
+        event.currentTarget.checked
       )
       return
     }
@@ -1724,10 +1691,7 @@ export function createQuestionnaireChoice(
       item.status() === "skipped" &&
       Boolean(options.checked) === event.currentTarget.checked
     ) {
-      item.setAnswerSelectionFromInteraction(
-        answerId,
-        Boolean(options.checked),
-      )
+      item.setAnswerSelectionFromInteraction(answerId, Boolean(options.checked))
       return
     }
 
@@ -1738,7 +1702,7 @@ export function createQuestionnaireChoice(
   createEffect(() => {
     const unregister = item.registerAnswerSelection(
       answerId,
-      initialDefaultChecked,
+      initialDefaultChecked
     )
 
     onCleanup(unregister)
@@ -1773,10 +1737,7 @@ export function createQuestionnaireChoice(
     }
 
     item.resetVersion()
-    item.syncControlledAnswerSelection(
-      answerId,
-      Boolean(options.checked),
-    )
+    item.syncControlledAnswerSelection(answerId, Boolean(options.checked))
   })
 
   createEffect(() => {
@@ -1845,22 +1806,21 @@ export function createQuestionnaireChoice(
   }
 }
 
-export function createQuestionnaireInput(
-  options: QuestionnaireInputOptions,
-) {
+export function createQuestionnaireInput(options: QuestionnaireInputOptions) {
   const item = useQuestionnaireItemContext("Questionnaire.Input")
   const answerId = createUniqueId()
-  const [inputElement, setInputElement] =
-    createSignal<HTMLInputElement | null>(null)
+  const [inputElement, setInputElement] = createSignal<HTMLInputElement | null>(
+    null
+  )
   const initialDefaultFilled = hasInputValue(options.defaultValue)
   const controlled = () => options.value !== undefined
   const defaultFilled = () => hasInputValue(options.defaultValue)
   const controlledFilled = () => hasInputValue(options.value)
-  const [uncontrolledFilled, setUncontrolledFilled] = createSignal(
-    initialDefaultFilled,
-  )
+  const [uncontrolledFilled, setUncontrolledFilled] =
+    createSignal(initialDefaultFilled)
   const disabled = () => item.disabled() || Boolean(options.disabled)
-  const filled = () => (controlled() ? controlledFilled() : uncontrolledFilled())
+  const filled = () =>
+    controlled() ? controlledFilled() : uncontrolledFilled()
   const selected = () => item.selectedAnswerIds().includes(answerId)
 
   function handleChange(event: InputChangeEvent) {
@@ -1896,7 +1856,7 @@ export function createQuestionnaireInput(
   createEffect(() => {
     const unregister = item.registerAnswerSelection(
       answerId,
-      initialDefaultFilled,
+      initialDefaultFilled
     )
 
     onCleanup(unregister)
@@ -1924,12 +1884,14 @@ export function createQuestionnaireInput(
   })
 
   createEffect(() => {
+    const resetVersion = item.resetVersion()
+
     if (controlled()) {
       item.syncControlledAnswerSelection(answerId, controlledFilled())
       return
     }
 
-    if (item.resetVersion() > 0) {
+    if (resetVersion > 0) {
       setUncontrolledFilled(defaultFilled())
     }
   })
@@ -1962,10 +1924,7 @@ export function createQuestionnaireInput(
       return item.invalid() || undefined
     },
     get "aria-keyshortcuts"() {
-      return getAnswerKeyShortcuts(
-        null,
-        !disabled() && filled() && selected(),
-      )
+      return getAnswerKeyShortcuts(null, !disabled() && filled() && selected())
     },
     get "data-disabled"() {
       return disabled() ? "" : undefined
@@ -2009,4 +1968,8 @@ export function createQuestionnaireInput(
   return { inputProps, state }
 }
 
-export { QuestionnaireChoiceContext, QuestionnaireContext, QuestionnaireItemContext }
+export {
+  QuestionnaireChoiceContext,
+  QuestionnaireContext,
+  QuestionnaireItemContext,
+}
