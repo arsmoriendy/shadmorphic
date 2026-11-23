@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { CvaShowcase } from "#/components/cva-showcase"
 import {

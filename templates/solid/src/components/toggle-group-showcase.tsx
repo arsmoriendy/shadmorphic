@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { ToggleGroup, ToggleGroupItem } from "#/components/ui/toggle-group"
 

@@ -1,5 +1,3 @@
-"use client"
-
 import { Show } from "solid-js"
 import { MOBILE_BREAKPOINT, useIsMobile } from "#/lib/use-mobile"
 

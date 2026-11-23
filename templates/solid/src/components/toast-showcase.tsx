@@ -1,5 +1,3 @@
-"use client"
-
 import type { ToastOptions } from "@ark-ui/solid/toast"
 import { For } from "solid-js"
 import { Button } from "#/components/ui/button"

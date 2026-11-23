@@ -1,5 +1,3 @@
-"use client"
-
 import { Button } from "#/components/ui/button"
 import { CvaShowcase } from "#/components/cva-showcase"
 import {

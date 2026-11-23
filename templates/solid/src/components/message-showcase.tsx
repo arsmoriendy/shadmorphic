@@ -1,5 +1,3 @@
-"use client"
-
 import { ParentProps } from "solid-js"
 import { Avatar, AvatarFallback } from "#/components/ui/avatar"
 import {

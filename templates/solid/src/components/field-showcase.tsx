@@ -1,5 +1,3 @@
-"use client"
-
 import { createUniqueId } from "solid-js"
 import { Button } from "#/components/ui/button"
 import { Checkbox } from "#/components/ui/checkbox"

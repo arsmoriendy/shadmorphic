@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { Textarea, type TextareaProps } from "#/components/ui/textarea"
 

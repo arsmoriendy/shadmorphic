@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { Switch, type SwitchProps } from "#/components/ui/switch"
 

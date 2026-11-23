@@ -1,5 +1,3 @@
-"use client"
-
 import { CvaShowcase } from "#/components/cva-showcase"
 import { Toggle, toggleCva } from "#/components/ui/toggle"
 

@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { AspectRatio } from "#/components/ui/aspect-ratio"
 

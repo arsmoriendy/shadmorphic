@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { Button } from "#/components/ui/button"
 import { Drawer } from "#/components/ui/drawer"

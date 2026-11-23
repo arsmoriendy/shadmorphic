@@ -1,5 +1,3 @@
-"use client"
-
 import { createSignal } from "solid-js"
 import { Button } from "#/components/ui/button"
 import type { Direction } from "#/components/ui/direction"

@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { Checkbox, type CheckboxProps } from "#/components/ui/checkbox"
 

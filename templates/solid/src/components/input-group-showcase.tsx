@@ -1,5 +1,3 @@
-"use client"
-
 import { For, Show } from "solid-js"
 import {
   InputGroup,

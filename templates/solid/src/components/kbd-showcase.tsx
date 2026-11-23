@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { Kbd, KbdGroup } from "#/components/ui/kbd"
 

@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { RadioGroup, RadioGroupItem } from "#/components/ui/radio-group"
 

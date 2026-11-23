@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { Input, type InputProps } from "#/components/ui/input"
 

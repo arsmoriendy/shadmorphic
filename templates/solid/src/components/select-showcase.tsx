@@ -1,5 +1,3 @@
-"use client"
-
 import { createListCollection } from "@ark-ui/solid"
 import { createSignal, For } from "solid-js"
 import {

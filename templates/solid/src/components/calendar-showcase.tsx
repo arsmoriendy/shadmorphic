@@ -1,5 +1,3 @@
-"use client"
-
 import { type DateValue, parseDate } from "@ark-ui/solid"
 import { createSignal } from "solid-js"
 import { Calendar } from "#/components/ui/calendar"

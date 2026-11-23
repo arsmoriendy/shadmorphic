@@ -1,5 +1,3 @@
-"use client"
-
 import { For } from "solid-js"
 import { Avatar, AvatarFallback } from "#/components/ui/avatar"
 import { Button } from "#/components/ui/button"

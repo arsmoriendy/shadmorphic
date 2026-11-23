@@ -1,5 +1,3 @@
-"use client"
-
 import { createListCollection } from "@ark-ui/solid"
 import { For } from "solid-js"
 import { Combobox } from "#/components/ui/combobox"
