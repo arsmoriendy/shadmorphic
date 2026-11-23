@@ -61,13 +61,13 @@ export function useSidebar() {
 
 type PolymorphicElement = string | Component<any>
 type PolymorphicRender = (
-  props: Accessor<Record<string, unknown>>,
+  props: Accessor<Record<string, unknown>>
 ) => JSX.Element
 
 function renderPolymorphic(
   props: { as?: PolymorphicElement; asChild?: PolymorphicRender },
   defaultTag: PolymorphicElement,
-  mergedProps: Record<string, unknown>,
+  mergedProps: Record<string, unknown>
 ) {
   if (props.asChild) return props.asChild(() => mergedProps)
   return <Dynamic component={props.as ?? defaultTag} {...mergedProps} />
@@ -109,7 +109,7 @@ export function SidebarProvider(props: SidebarProviderProps) {
   const isMobile = useIsMobile()
   const [openMobile, setOpenMobile] = createSignal(false)
   const [internalOpen, setInternalOpen] = createSignal(
-    lprops.defaultOpen ?? true,
+    lprops.defaultOpen ?? true
   )
 
   const open = () => lprops.open ?? internalOpen()
@@ -210,7 +210,7 @@ function SidebarGap(props: SidebarGapProps) {
         "<< cm_sidebar_gap_cva >>",
         floating()
           ? "<< cm_sidebar_gap_floating_cva >>"
-          : "<< cm_sidebar_gap_default_cva >>",
+          : "<< cm_sidebar_gap_default_cva >>"
       )}
     />
   )
@@ -240,7 +240,7 @@ function SidebarContainer(props: SidebarContainerProps) {
         floating()
           ? "<< cm_sidebar_container_floating_cva >>"
           : "<< cm_sidebar_container_default_cva >>",
-        lprops.class,
+        lprops.class
       )}
       {...rprops}
     >
@@ -410,7 +410,7 @@ type SidebarClickEvent = MouseEvent & {
 
 function callClickHandler(
   handler: SidebarClickHandler | undefined,
-  event: SidebarClickEvent,
+  event: SidebarClickEvent
 ) {
   if (typeof handler === "function") {
     handler(event)
@@ -669,7 +669,7 @@ export const sidebarMenuButtonCva = defineCvaConfig({
 
 export const sidebarMenuButtonVariants = cva(
   "<< cm_sidebar_menu_button_cva >>",
-  sidebarMenuButtonCva,
+  sidebarMenuButtonCva
 )
 
 export type SidebarMenuButtonVariants = VariantProps<
@@ -691,7 +691,7 @@ type ResolvedTooltip = {
 }
 
 function resolveTooltip(
-  tooltip: string | TooltipContentProps,
+  tooltip: string | TooltipContentProps
 ): ResolvedTooltip {
   if (typeof tooltip === "string") {
     return { content: tooltip }
@@ -719,7 +719,7 @@ function SidebarMenuButtonTooltip(props: SidebarMenuButtonTooltipProps) {
         renderPolymorphic(
           props.polymorphic,
           "button",
-          mergeProps(triggerProps(), props.mergedProps),
+          mergeProps(triggerProps(), props.mergedProps)
         )
       }
     />
@@ -744,7 +744,7 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
           variant: lprops.variant,
           size: lprops.size,
         }),
-        lprops.class,
+        lprops.class
       )
     },
     get "data-active"() {
@@ -757,9 +757,7 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
     "data-sidebar": "menu-button",
   })
   const showTooltip = () =>
-    lprops.tooltip !== undefined &&
-    state() === "collapsed" &&
-    !isMobile()
+    lprops.tooltip !== undefined && state() === "collapsed" && !isMobile()
 
   return (
     <Show
@@ -796,7 +794,7 @@ export function SidebarMenuAction(props: SidebarMenuActionProps) {
         lprops.showOnHover
           ? "<< cm_sidebar_menu_action_hover_cva >>"
           : undefined,
-        lprops.class,
+        lprops.class
       )
     },
     "data-slot": "sidebar-menu-action",

@@ -190,7 +190,10 @@ function TeamSwitcher() {
       <DropdownMenuTrigger
         asChild={(triggerProps) => (
           <SidebarMenuButton size="lg" {...triggerProps()}>
-            <div class="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-fg">
+            <div
+              class="flex aspect-square size-8 items-center justify-center
+                rounded-lg bg-sidebar-primary text-sidebar-primary-fg"
+            >
               <CommandIcon />
             </div>
             <div class="grid flex-1 text-left text-sm leading-tight">
@@ -220,7 +223,10 @@ function NavUser() {
       <DropdownMenuTrigger
         asChild={(triggerProps) => (
           <SidebarMenuButton size="lg" {...triggerProps()}>
-            <div class="flex aspect-square size-8 items-center justify-center rounded-lg bg-muted text-muted-fg">
+            <div
+              class="flex aspect-square size-8 items-center justify-center
+                rounded-lg bg-muted text-muted-fg"
+            >
               <UserIcon />
             </div>
             <div class="grid flex-1 text-left text-sm leading-tight">
@@ -364,7 +370,9 @@ function AppSidebar(props: AppSidebarProps) {
 
 function InsetHeader(props: { title: string }) {
   return (
-    <header class="flex h-14 shrink-0 items-center gap-2 border-b border-border px-4">
+    <header
+      class="flex h-14 shrink-0 items-center gap-2 border-b border-border px-4"
+    >
       <SidebarTrigger />
       <SidebarSeparator orientation="vertical" class="mr-1 h-4!" />
       <h1 class="text-sm font-medium">{props.title}</h1>
@@ -392,7 +400,10 @@ function InsetContent(props: { title: string }) {
             )}
           </For>
         </div>
-        <div class="flex min-h-40 flex-1 flex-col rounded-xl border border-border bg-muted/40 p-4">
+        <div
+          class="flex min-h-40 flex-1 flex-col rounded-xl border border-border
+            bg-muted/40 p-4"
+        >
           <div class="text-sm font-medium">Recent activity</div>
           <p class="mt-2 text-sm text-muted-fg">
             The sidebar keeps its state, remembers the last selection, and
