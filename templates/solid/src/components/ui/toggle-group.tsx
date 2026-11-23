@@ -14,7 +14,7 @@ const ToggleGroupContext = createContext<ToggleGroupContextValue>({
   variant: () => undefined,
   size: () => undefined,
   spacing: () => 2,
-  orientation: () => "horizontal",
+  orientation: () => "horizontal" as const,
 })
 
 export type ToggleGroupProps = ToggleGroupPrimitive.RootProps &
