@@ -59,5 +59,6 @@ export const componentList: ComponentListItem[] = [
   { name: "Toast", slug: "toast" },
   { name: "Toggle", slug: "toggle" },
   { name: "Tooltip", slug: "tooltip" },
+  { name: "Trace", slug: "trace" },
   { name: "Use Mobile", slug: "use-mobile" },
 ]
