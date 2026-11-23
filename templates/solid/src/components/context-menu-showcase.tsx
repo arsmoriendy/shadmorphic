@@ -19,7 +19,7 @@ import {
 } from "#/components/ui/context-menu"
 
 const triggerClass =
-  "flex h-32 w-full cursor-context-menu items-center justify-center " +
+  "flex h-32 w-full items-center justify-center " +
   "rounded-md border border-dashed border-border text-sm text-muted-fg"
 
 function TriggerArea(props: { children: string }) {
@@ -40,7 +40,7 @@ export default function ContextMenuShowcase() {
     <div class="flex flex-col gap-8">
       <section class="flex min-h-64 flex-col gap-2">
         <h2 class="text-sm font-medium">Basic</h2>
-        <ContextMenu open={true} positioning={{ offset: { mainAxis: 4 } }}>
+        <ContextMenu positioning={{ offset: { mainAxis: 4 } }}>
           <TriggerArea>Right-click here</TriggerArea>
           <ContextMenuContent portalled={false}>
             <ContextMenuItem value="new-file">New file</ContextMenuItem>
@@ -53,7 +53,7 @@ export default function ContextMenuShowcase() {
 
       <section class="flex min-h-64 flex-col gap-2">
         <h2 class="text-sm font-medium">Label and group</h2>
-        <ContextMenu open={true} positioning={{ offset: { mainAxis: 4 } }}>
+        <ContextMenu positioning={{ offset: { mainAxis: 4 } }}>
           <TriggerArea>Right-click for groups</TriggerArea>
           <ContextMenuContent portalled={false}>
             <ContextMenuGroup>
@@ -76,7 +76,7 @@ export default function ContextMenuShowcase() {
 
       <section class="flex min-h-64 flex-col gap-2">
         <h2 class="text-sm font-medium">Checkbox items</h2>
-        <ContextMenu open={true} positioning={{ offset: { mainAxis: 4 } }}>
+        <ContextMenu positioning={{ offset: { mainAxis: 4 } }}>
           <TriggerArea>Right-click for checkboxes</TriggerArea>
           <ContextMenuContent portalled={false}>
             <ContextMenuCheckboxItem
@@ -107,7 +107,7 @@ export default function ContextMenuShowcase() {
 
       <section class="flex min-h-64 flex-col gap-2">
         <h2 class="text-sm font-medium">Radio group</h2>
-        <ContextMenu open={true} positioning={{ offset: { mainAxis: 4 } }}>
+        <ContextMenu positioning={{ offset: { mainAxis: 4 } }}>
           <TriggerArea>Right-click for radio items</TriggerArea>
           <ContextMenuContent portalled={false}>
             <ContextMenuRadioGroup
@@ -126,7 +126,7 @@ export default function ContextMenuShowcase() {
 
       <section class="flex min-h-64 flex-col gap-2">
         <h2 class="text-sm font-medium">Shortcut and separator</h2>
-        <ContextMenu open={true} positioning={{ offset: { mainAxis: 4 } }}>
+        <ContextMenu positioning={{ offset: { mainAxis: 4 } }}>
           <TriggerArea>Right-click for shortcuts</TriggerArea>
           <ContextMenuContent portalled={false}>
             <ContextMenuItem value="undo">
@@ -152,11 +152,11 @@ export default function ContextMenuShowcase() {
 
       <section class="flex min-h-64 flex-col gap-2 pr-64">
         <h2 class="text-sm font-medium">Submenu</h2>
-        <ContextMenu open={true} positioning={{ offset: { mainAxis: 4 } }}>
+        <ContextMenu positioning={{ offset: { mainAxis: 4 } }}>
           <TriggerArea>Right-click for a submenu</TriggerArea>
           <ContextMenuContent portalled={false}>
             <ContextMenuItem value="new-file">New file</ContextMenuItem>
-            <ContextMenuSub open={true}>
+            <ContextMenuSub>
               <ContextMenuSubTrigger>Share</ContextMenuSubTrigger>
               <ContextMenuSubContent portalled={false}>
                 <ContextMenuItem value="email">Email</ContextMenuItem>
@@ -171,7 +171,7 @@ export default function ContextMenuShowcase() {
 
       <section class="flex min-h-64 flex-col gap-2">
         <h2 class="text-sm font-medium">Destructive and disabled</h2>
-        <ContextMenu open={true} positioning={{ offset: { mainAxis: 4 } }}>
+        <ContextMenu positioning={{ offset: { mainAxis: 4 } }}>
           <TriggerArea>Right-click for destructive items</TriggerArea>
           <ContextMenuContent portalled={false}>
             <ContextMenuItem value="rename">Rename</ContextMenuItem>
@@ -191,7 +191,7 @@ export default function ContextMenuShowcase() {
 
       <section class="flex min-h-64 flex-col gap-2">
         <h2 class="text-sm font-medium">Atomic parts</h2>
-        <ContextMenu.Root open={true} positioning={{ offset: { mainAxis: 4 } }}>
+        <ContextMenu.Root positioning={{ offset: { mainAxis: 4 } }}>
           <ContextMenu.Trigger class={triggerClass}>
             Right-click atomic
           </ContextMenu.Trigger>
