@@ -54,7 +54,10 @@ type HighlightedCodeBlockProps = {
 }
 
 function HighlightedCodeBlock(props: HighlightedCodeBlockProps) {
-  const lines = useHighlightedCode(() => props.code, () => props.language)
+  const lines = useHighlightedCode(
+    () => props.code,
+    () => props.language
+  )
 
   return (
     <CodeBlock variant={props.variant} size={props.size} class={props.class}>
