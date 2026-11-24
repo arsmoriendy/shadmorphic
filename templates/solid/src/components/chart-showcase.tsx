@@ -175,9 +175,7 @@ export default function ChartShowcase() {
       <Card>
         <CardHeader>
           <CardTitle>Line</CardTitle>
-          <CardDescription>
-            Performance across two periods.
-          </CardDescription>
+          <CardDescription>Performance across two periods.</CardDescription>
         </CardHeader>
         <CardContent class="h-64 w-full">
           <LineChart data={lineData} />
@@ -187,9 +185,7 @@ export default function ChartShowcase() {
       <Card>
         <CardHeader>
           <CardTitle>Pie</CardTitle>
-          <CardDescription>
-            Browser share by percentage.
-          </CardDescription>
+          <CardDescription>Browser share by percentage.</CardDescription>
         </CardHeader>
         <CardContent class="h-64 w-full">
           <PieChart data={pieData} />
@@ -211,9 +207,7 @@ export default function ChartShowcase() {
       <Card>
         <CardHeader>
           <CardTitle>Polar Area</CardTitle>
-          <CardDescription>
-            Votes by category.
-          </CardDescription>
+          <CardDescription>Votes by category.</CardDescription>
         </CardHeader>
         <CardContent class="h-64 w-full">
           <PolarAreaChart data={polarData} />
