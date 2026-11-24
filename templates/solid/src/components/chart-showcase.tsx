@@ -77,6 +77,24 @@ const lineData: ChartData<"line"> = {
   ],
 }
 
+const customColorsData: ChartData<"bar"> = {
+  labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+  datasets: [
+    {
+      label: "Revenue",
+      data: [180, 240, 210, 290, 250, 310],
+      borderColor: "hsl(27 99% 55%)",
+      backgroundColor: "hsla(27, 99%, 55%, 0.4)",
+    },
+    {
+      label: "Costs",
+      data: [120, 140, 130, 170, 160, 180],
+      borderColor: "hsl(344 47% 68%)",
+      backgroundColor: "hsla(344, 47%, 68%, 0.4)",
+    },
+  ],
+}
+
 const pieData: ChartData<"pie"> = {
   labels: ["Chrome", "Safari", "Firefox", "Edge", "Other"],
   datasets: [
@@ -137,6 +155,18 @@ export default function ChartShowcase() {
         </CardHeader>
         <CardContent class="h-64 w-full">
           <BarChart data={barData} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Custom colors</CardTitle>
+          <CardDescription>
+            Explicit dataset colors override the default palette.
+          </CardDescription>
+        </CardHeader>
+        <CardContent class="h-64 w-full">
+          <BarChart data={customColorsData} />
         </CardContent>
       </Card>
 
