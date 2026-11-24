@@ -254,7 +254,7 @@ function createTypedChart(
   type: ChartType,
   components: ChartComponent[]
 ): Component<TypedChartProps> {
-  const chartsWithScales: ChartType[] = ["bar", "line", "scatter"]
+  const chartsWithScales: ChartType[] = ["bar", "line", "scatter", "bubble"]
   const chartsWithRadial: ChartType[] = ["radar", "polarArea"]
   const chartsWithLegends: ChartType[] = ["bar", "line"]
 

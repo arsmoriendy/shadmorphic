@@ -1,10 +1,13 @@
 import type { ChartData } from "chart.js"
 import {
   BarChart,
+  BubbleChart,
+  DonutChart,
   LineChart,
   PieChart,
   PolarAreaChart,
   RadarChart,
+  ScatterChart,
 } from "#/components/ui/chart"
 import {
   Card,
@@ -77,6 +80,54 @@ const lineData: ChartData<"line"> = {
   ],
 }
 
+const scatterData: ChartData<"scatter"> = {
+  datasets: [
+    {
+      label: "Dataset 1",
+      data: [
+        { x: -10, y: 0 },
+        { x: 0, y: 10 },
+        { x: 10, y: 5 },
+        { x: 20, y: 15 },
+        { x: 30, y: 25 },
+      ],
+    },
+    {
+      label: "Dataset 2",
+      data: [
+        { x: -5, y: 15 },
+        { x: 5, y: 5 },
+        { x: 15, y: 20 },
+        { x: 25, y: 10 },
+        { x: 35, y: 30 },
+      ],
+    },
+  ],
+}
+
+const bubbleData: ChartData<"bubble"> = {
+  datasets: [
+    {
+      label: "Dataset 1",
+      data: [
+        { x: 10, y: 20, r: 8 },
+        { x: 20, y: 15, r: 12 },
+        { x: 30, y: 25, r: 6 },
+        { x: 40, y: 10, r: 10 },
+      ],
+    },
+    {
+      label: "Dataset 2",
+      data: [
+        { x: 12, y: 8, r: 10 },
+        { x: 22, y: 22, r: 7 },
+        { x: 32, y: 14, r: 9 },
+        { x: 42, y: 28, r: 5 },
+      ],
+    },
+  ],
+}
+
 const customColorsData: ChartData<"bar"> = {
   labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
   datasets: [
@@ -101,6 +152,16 @@ const pieData: ChartData<"pie"> = {
     {
       label: "Browsers",
       data: [48, 22, 12, 10, 8],
+    },
+  ],
+}
+
+const donutData: ChartData<"doughnut"> = {
+  labels: ["Chrome", "Safari", "Firefox", "Edge"],
+  datasets: [
+    {
+      label: "Browsers",
+      data: [54, 24, 12, 10],
     },
   ],
 }
@@ -182,11 +243,43 @@ export default function ChartShowcase() {
 
       <Card>
         <CardHeader>
+          <CardTitle>Scatter</CardTitle>
+          <CardDescription>Correlation across two point sets.</CardDescription>
+        </CardHeader>
+        <CardContent class="h-64 w-full">
+          <ScatterChart data={scatterData} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Bubble</CardTitle>
+          <CardDescription>
+            Three dimensions shown through point radius.
+          </CardDescription>
+        </CardHeader>
+        <CardContent class="h-64 w-full">
+          <BubbleChart data={bubbleData} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Pie</CardTitle>
           <CardDescription>Browser share by percentage.</CardDescription>
         </CardHeader>
         <CardContent class="h-64 w-full">
           <PieChart data={pieData} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Donut</CardTitle>
+          <CardDescription>Ring view of browser share.</CardDescription>
+        </CardHeader>
+        <CardContent class="h-64 w-full">
+          <DonutChart data={donutData} />
         </CardContent>
       </Card>
 
