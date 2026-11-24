@@ -35,15 +35,11 @@ const areaData: ChartData<"line"> = {
     {
       label: "Desktop",
       data: [186, 305, 237, 73, 209, 214, 182, 290, 190, 320, 280, 350],
-      borderColor: "var(--chart-1)",
-      backgroundColor: "var(--chart-1)",
       fill: true,
     },
     {
       label: "Mobile",
       data: [80, 200, 120, 190, 130, 90, 170, 120, 220, 150, 80, 190],
-      borderColor: "var(--chart-2)",
-      backgroundColor: "var(--chart-2)",
       fill: true,
     },
   ],
@@ -55,20 +51,14 @@ const barData: ChartData<"bar"> = {
     {
       label: "Desktop",
       data: [186, 305, 237, 73, 209, 214],
-      borderColor: "var(--chart-1)",
-      backgroundColor: "var(--chart-1)",
     },
     {
       label: "Mobile",
       data: [80, 200, 120, 190, 130, 90],
-      borderColor: "var(--chart-2)",
-      backgroundColor: "var(--chart-2)",
     },
     {
       label: "Tablet",
       data: [50, 120, 80, 60, 100, 70],
-      borderColor: "var(--chart-3)",
-      backgroundColor: "var(--chart-3)",
     },
   ],
 }
@@ -79,14 +69,10 @@ const lineData: ChartData<"line"> = {
     {
       label: "This year",
       data: [120, 190, 160, 240, 210, 280],
-      borderColor: "var(--chart-3)",
-      backgroundColor: "var(--chart-3)",
     },
     {
       label: "Last year",
       data: [90, 140, 130, 180, 170, 220],
-      borderColor: "var(--chart-4)",
-      backgroundColor: "var(--chart-4)",
     },
   ],
 }
@@ -97,13 +83,6 @@ const pieData: ChartData<"pie"> = {
     {
       label: "Browsers",
       data: [48, 22, 12, 10, 8],
-      backgroundColor: [
-        "var(--chart-1)",
-        "var(--chart-2)",
-        "var(--chart-3)",
-        "var(--chart-4)",
-        "var(--chart-5)",
-      ],
     },
   ],
 }
@@ -114,15 +93,11 @@ const radarData: ChartData<"radar"> = {
     {
       label: "Player one",
       data: [80, 65, 90, 70, 85],
-      borderColor: "var(--chart-1)",
-      backgroundColor: "var(--chart-1)",
       fill: true,
     },
     {
       label: "Player two",
       data: [70, 85, 60, 90, 75],
-      borderColor: "var(--chart-2)",
-      backgroundColor: "var(--chart-2)",
       fill: true,
     },
   ],
@@ -134,13 +109,6 @@ const polarData: ChartData<"polarArea"> = {
     {
       label: "Votes",
       data: [11, 16, 7, 14, 10],
-      backgroundColor: [
-        "var(--chart-1)",
-        "var(--chart-2)",
-        "var(--chart-3)",
-        "var(--chart-4)",
-        "var(--chart-5)",
-      ],
     },
   ],
 }
