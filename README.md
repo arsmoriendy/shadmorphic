@@ -11,5 +11,6 @@ shadcn/ui v4.23.0 nova port for ark-ui
 ###### Acknowledgements
 
 - `shadcn/ui` for starting it all
+- `solid-ui` for inspiring the solid.js port
 - `vuzeno` for skeuomorphic styles
 - `park-ui` for inspiring ark-ui based styled components
