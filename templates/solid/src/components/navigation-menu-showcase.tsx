@@ -147,14 +147,20 @@ function FullMenu(props: { defaultValue?: string }) {
         <NavigationMenuItem value="components">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul class="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+            <ul
+              class="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2
+                lg:w-[600px]"
+            >
               <For each={components}>
                 {(item) => (
                   <li>
                     <NavigationMenuLink href={item.href}>
                       <div class="flex flex-col gap-1 text-sm">
                         <div class="leading-none font-medium">{item.title}</div>
-                        <p class="line-clamp-2 text-sm leading-snug text-muted-fg">
+                        <p
+                          class="line-clamp-2 text-sm leading-snug
+                            text-muted-fg"
+                        >
                           {item.description}
                         </p>
                       </div>
@@ -189,10 +195,7 @@ function FullMenu(props: { defaultValue?: string }) {
         </NavigationMenuItem>
 
         <NavigationMenuItem value="docs">
-          <NavigationMenuLink
-            href="#docs"
-            class={navigationMenuTriggerStyle()}
-          >
+          <NavigationMenuLink href="#docs" class={navigationMenuTriggerStyle()}>
             Docs
           </NavigationMenuLink>
         </NavigationMenuItem>

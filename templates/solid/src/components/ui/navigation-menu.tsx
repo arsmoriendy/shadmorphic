@@ -1,4 +1,4 @@
-import { NavigationMenu as NavigationMenuPrimitive } from "@ark-ui/solid"
+import { NavigationMenu as NavigationMenuPrimitive } from "@ark-ui/solid/navigation-menu"
 import { splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
@@ -126,7 +126,9 @@ export function NavigationMenuPositioner(props: NavigationMenuPositionerProps) {
       class={cm("<< cm_navigation_menu_positioner_cva >>", lprops.class)}
       {...rprops}
     >
-      <NavigationMenuPrimitive.Viewport class="<< cm_navigation_menu_viewport_cva >>" />
+      <NavigationMenuPrimitive.Viewport
+        class="<< cm_navigation_menu_viewport_cva >>"
+      />
     </NavigationMenuPrimitive.ViewportPositioner>
   )
 }
