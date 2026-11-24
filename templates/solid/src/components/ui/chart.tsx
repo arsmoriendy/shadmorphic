@@ -220,6 +220,7 @@ function showTooltip(context: ChartContext) {
   }
 
   el.className = `<< cm_chart_tooltip_cva >> ${model.yAlign ?? `no-transform`}`
+  el.classList.toggle("dark", context.chart.canvas.closest(".dark") !== null)
 
   let content = ""
 
