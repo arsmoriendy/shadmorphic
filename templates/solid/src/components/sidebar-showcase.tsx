@@ -3,6 +3,7 @@ import { Button } from "#/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -205,9 +206,11 @@ function TeamSwitcher() {
         )}
       />
       <DropdownMenuContent class="w-56">
-        <DropdownMenuLabel>Teams</DropdownMenuLabel>
-        <DropdownMenuItem value="acme">Acme Inc</DropdownMenuItem>
-        <DropdownMenuItem value="beta">Beta Labs</DropdownMenuItem>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>Teams</DropdownMenuLabel>
+          <DropdownMenuItem value="acme">Acme Inc</DropdownMenuItem>
+          <DropdownMenuItem value="beta">Beta Labs</DropdownMenuItem>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem value="add-team">Add team</DropdownMenuItem>
       </DropdownMenuContent>
@@ -240,9 +243,11 @@ function NavUser() {
         )}
       />
       <DropdownMenuContent class="w-56">
-        <DropdownMenuLabel>My account</DropdownMenuLabel>
-        <DropdownMenuItem value="account">Account</DropdownMenuItem>
-        <DropdownMenuItem value="billing">Billing</DropdownMenuItem>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>My account</DropdownMenuLabel>
+          <DropdownMenuItem value="account">Account</DropdownMenuItem>
+          <DropdownMenuItem value="billing">Billing</DropdownMenuItem>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem value="sign-out">
           <LogOutIcon />
