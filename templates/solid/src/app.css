@@ -109,6 +109,12 @@
   --sidebar-ring: var(--ring);
 
   --ring: var(--accent);
+
+  --chart-1: var(--faded-red);
+  --chart-2: var(--faded-green);
+  --chart-3: var(--faded-yellow);
+  --chart-4: var(--faded-blue);
+  --chart-5: var(--faded-purple);
 }
 
 .dark {
@@ -146,6 +152,12 @@
   --sidebar-accent-fg: var(--light0);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+
+  --chart-1: var(--bright-red);
+  --chart-2: var(--bright-green);
+  --chart-3: var(--bright-yellow);
+  --chart-4: var(--bright-blue);
+  --chart-5: var(--bright-purple);
 }
 
 @theme inline {
@@ -167,6 +179,11 @@
   --color-secondary: var(--secondary);
   --color-primary-fg: var(--primary-fg);
   --color-primary: var(--primary);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
   --color-sidebar: var(--sidebar);
   --color-sidebar-fg: var(--sidebar-fg);
   --color-sidebar-primary: var(--sidebar-primary);

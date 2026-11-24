@@ -18,6 +18,7 @@ export const componentList: ComponentListItem[] = [
   { name: "Calendar", slug: "calendar" },
   { name: "Card", slug: "card" },
   { name: "Carousel", slug: "carousel" },
+  { name: "Chart", slug: "chart" },
   { name: "Checkbox", slug: "checkbox" },
   { name: "Collapsible", slug: "collapsible" },
   { name: "Combobox", slug: "combobox" },
