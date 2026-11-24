@@ -28,7 +28,6 @@ import {
   BubbleController,
   CategoryScale,
   Chart,
-  Colors,
   DoughnutController,
   Filler,
   Legend,
@@ -62,6 +61,62 @@ type ChartContext = {
   tooltip: TooltipModel<keyof ChartTypeRegistry>
 }
 
+const chartPalette = [
+  "--chart-1",
+  "--chart-2",
+  "--chart-3",
+  "--chart-4",
+  "--chart-5",
+]
+
+const gridColor = "hsla(30, 12%, 51%, 0.4)"
+const textColor = "hsl(30, 12%, 51%)"
+
+function translucent(color: string) {
+  return color.includes("(") ? color.replace(/\)\s*$/, " / 0.5)") : color
+}
+
+const AppColors: ChartPlugin = {
+  id: "app-colors",
+  beforeLayout(chart) {
+    const styles = getComputedStyle(chart.canvas)
+    const colors = chartPalette.map((token) =>
+      styles.getPropertyValue(token).trim()
+    )
+    const type = "type" in chart.config ? chart.config.type : undefined
+    const isArc = type === "pie" || type === "doughnut"
+    const isPolar = type === "polarArea"
+    let slice = 0
+
+    chart.data.datasets.forEach((dataset, index) => {
+      const color = colors[index % colors.length]
+
+      if (isArc || isPolar) {
+        if (dataset.backgroundColor) return
+
+        dataset.backgroundColor = dataset.data.map(() => {
+          const sliceColor = colors[slice++ % colors.length]
+          return isPolar ? translucent(sliceColor) : sliceColor
+        })
+        return
+      }
+
+      if (!color) return
+      if (!dataset.borderColor) dataset.borderColor = color
+      if (!dataset.backgroundColor) {
+        dataset.backgroundColor = translucent(color)
+      }
+    })
+  },
+}
+
+function cloneChartData(data: ChartData): ChartData {
+  return {
+    ...data,
+    datasets: data.datasets.map((dataset) => ({ ...dataset })),
+  }
+}
+
 const BaseChart: Component<ChartProps> = (rawProps) => {
   const [canvasRef, setCanvasRef] = createSignal<HTMLCanvasElement | null>()
   const [chart, setChart] = createSignal<Chart>()
@@ -81,7 +136,7 @@ const BaseChart: Component<ChartProps> = (rawProps) => {
     const config = unwrap(props)
     const chart = new Chart(ctx, {
       type: config.type,
-      data: config.data,
+      data: cloneChartData(config.data),
       options: config.options,
       plugins: config.plugins,
     })
@@ -94,7 +149,7 @@ const BaseChart: Component<ChartProps> = (rawProps) => {
     on(
       () => props.data,
       () => {
-        chart()!.data = props.data
+        chart()!.data = cloneChartData(props.data)
         chart()!.update()
       },
       { defer: true }
@@ -140,7 +195,7 @@ const BaseChart: Component<ChartProps> = (rawProps) => {
     mergeRefs(props.ref, null)
   })
 
-  Chart.register(Colors, Filler, Legend, Tooltip)
+  Chart.register(AppColors, Filler, Legend, Tooltip)
   return (
     <canvas
       ref={mergeRefs(props.ref, (el) => setCanvasRef(el))}
@@ -164,9 +219,7 @@ function showTooltip(context: ChartContext) {
     return
   }
 
-  el.className = `p-2 bg-card text-card-foreground rounded-lg border shadow-sm text-sm ${
-    model.yAlign ?? `no-transform`
-  }`
+  el.className = `<< cm_chart_tooltip_cva >> ${model.yAlign ?? `no-transform`}`
 
   let content = ""
 
@@ -174,7 +227,7 @@ function showTooltip(context: ChartContext) {
     content += `<h3 class="font-semibold leading-none tracking-tight">${title}</h3>`
   })
 
-  content += `<div class="mt-1 text-muted-foreground">`
+  content += `<div class="mt-1 text-muted-fg">`
   const body = model.body.flatMap((body) => body.lines)
   body.forEach((line, i) => {
     const colors = model.labelColors[i]
@@ -201,11 +254,13 @@ function createTypedChart(
   components: ChartComponent[]
 ): Component<TypedChartProps> {
   const chartsWithScales: ChartType[] = ["bar", "line", "scatter"]
+  const chartsWithRadial: ChartType[] = ["radar", "polarArea"]
   const chartsWithLegends: ChartType[] = ["bar", "line"]
 
   const options: ChartOptions = {
     responsive: true,
     maintainAspectRatio: false,
+    color: textColor,
     scales: chartsWithScales.includes(type)
       ? {
           x: {
@@ -219,11 +274,18 @@ function createTypedChart(
               display: false,
             },
             grid: {
-              color: "hsla(240, 3.8%, 46.1%, 0.4)",
+              color: gridColor,
             },
           },
         }
-      : {},
+      : chartsWithRadial.includes(type)
+        ? {
+            r: {
+              angleLines: { color: gridColor },
+              grid: { color: gridColor },
+            },
+          }
+        : {},
     plugins: {
       legend: chartsWithLegends.includes(type)
         ? {
@@ -233,7 +295,7 @@ function createTypedChart(
               usePointStyle: true,
               boxWidth: 6,
               boxHeight: 6,
-              color: "hsl(240, 3.8%, 46.1%)",
+              color: textColor,
               font: { size: 14 },
             },
           }

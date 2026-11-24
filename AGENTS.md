@@ -276,7 +276,7 @@ record non-default conventions and local API deviations.
 | Dialog    | hybrid         | `<Dialog trigger title description footer showCloseButton portalled />` plus `Dialog.Root`, `.RootProvider`, `.Trigger`, `.Content`, `.Header`, `.Footer`, `.Title`, `.Description`, `.Close`, `.Overlay`, `.Context`; `Content` bundles portal + overlay + positioner + close button |
 | Calendar  | shadcn wrapper | `<Calendar selectionMode value onValueChange numOfMonths buttonVariant captionLayout showOutsideDays />` over Ark `DatePicker`, plus `CalendarDayButton` (styled `TableCellTrigger`); Ark-native props replace `react-day-picker`'s `mode`/`selected`/`onSelect`, there is no `components` override, and week numbers are unsupported |
 | Carousel  | shadcn wrapper | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`, `useCarousel` over Ark `Carousel`; root props are Ark's (`spacing`, `slidesPerPage`, `page`/`onPageChange`, `loop`, `autoplay`), embla's `opts`/`plugins`/`setApi`/`CarouselApi` are dropped, and `slideCount` plus a per-item `index` are required |
-| Chart | solid-ui Chart.js | `Chart`, `BarChart`, `BubbleChart`, `DonutChart`, `LineChart`, `PieChart`, `PolarAreaChart`, `RadarChart`, `ScatterChart` over Chart.js; charts take `{ labels, datasets }` data and create the canvas in `onMount`; the tooltip is a per-chart HTML element inside the chart wrapper; there is no shadcn `ChartContainer`/`ChartTooltipContent` API |
+| Chart | solid-ui Chart.js | `Chart`, `BarChart`, `BubbleChart`, `DonutChart`, `LineChart`, `PieChart`, `PolarAreaChart`, `RadarChart`, `ScatterChart` over Chart.js; charts take `{ labels, datasets }` data and create the canvas in `onMount`; missing dataset colors are filled from `--chart-1..5` by the `app-colors` plugin; the tooltip is a single HTML element appended to `document.body`; there is no shadcn `ChartContainer`/`ChartTooltipContent` API |
 | Questionnaire | shadcn flat parts | `Questionnaire`, `QuestionnaireProgress`, `QuestionnaireItem`, `QuestionnaireTitle`, `QuestionnaireDescription`, `QuestionnaireChoices`, `QuestionnaireChoice`, `QuestionnaireChoiceDescription`, `QuestionnaireInput`, `QuestionnaireError`, `QuestionnaireActions`, `QuestionnairePrevious`, `QuestionnaireSkip`, `QuestionnaireNext`, `QuestionnaireSubmit`; headless state lives in `src/lib/questionnaire.tsx`; nav buttons take `scheme`, not upstream `variant` |
 | Message Scroller | shadcn flat parts | `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport`, `MessageScrollerContent`, `MessageScrollerItem`, `MessageScrollerButton`, `useMessageScroller`, `useMessageScrollerScrollable`, `useMessageScrollerVisibility`; controller lives in `src/lib/message-scroller.tsx`; the button takes `scheme` and has no `render` prop |
 | Trace | shadcn flat parts | `Trace`, `TraceLine`, `TraceIcon`, `TraceTitle`, `TraceDescription`, `TraceCollapsible`, `TraceCollapsibleTrigger`, `TraceCollapsibleContent`; `TraceLine` takes `status`; Ark collapsible uses `--height` |
@@ -476,10 +476,10 @@ sheet, and toast ports.
   Keep those names when porting classes that rely on them. Upstream
   `scrollbar-thin` and `scrollbar-thumb-*`/`scrollbar-track-*` have no local
   utility; they are no-ops unless a scrollbar plugin is added.
-- Chart colors use `--chart-1..5` (faded in light, bright in dark) plus their
-  `@theme inline` mappings. Chart.js draws to canvas and cannot read CSS
-  variables, so `chart.tsx` resolves `var(--…)` strings with
-  `getComputedStyle` at mount; pass `var(--chart-1)` in chart data.
+- Chart dataset colors are filled from `--chart-1..5` by the small `app-colors`
+  plugin in `chart.tsx`: opaque borders, 50% backgrounds, and per-slice colors
+  for pie/doughnut/polarArea. Axis, legend, and text defaults use the gruvbox
+  `--gray` value. Datasets may still set their own colors.
 - Emitted TSX follows `templates/solid/.prettierrc`: no semicolons, double
   quotes, 2 spaces, 80 columns, LF, and `trailingComma: "es5"`.
   `prettier-plugin-tailwindcss` sorts classes using `app.css`; its
