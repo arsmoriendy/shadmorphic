@@ -41,6 +41,7 @@ export const componentList: ComponentListItem[] = [
   { name: "Message", slug: "message" },
   { name: "Message Scroller", slug: "message-scroller" },
   { name: "Native Select", slug: "native-select" },
+  { name: "Navigation Menu", slug: "navigation-menu" },
   { name: "Pagination", slug: "pagination" },
   { name: "Popover", slug: "popover" },
   { name: "Progress", slug: "progress" },

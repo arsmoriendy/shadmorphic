@@ -120,10 +120,10 @@ Ports are developed one component per branch-backed worktree, never directly on
 6. If port files appear untracked on `tera`, move them onto a port branch before
    continuing.
 
-`navigation-menu` is unblocked: Ark UI 5.40 ships `NavigationMenu` (`Root`,
-`List`, `Item`, `Trigger`, `Content`, `Link`, `Viewport`,
-`ViewportPositioner`, `Indicator`), so port it from shadcn's Base UI version
-when its phase comes up.
+`navigation-menu` is ported from shadcn's Base UI version. Ark requires a `value`
+on each `NavigationMenuItem`, the root wrapper renders the `ViewportPositioner`
+and `Viewport` itself, and those viewport parts stay un-portalled so the
+root-relative CSS variables and the `.dark` wrapper keep working.
 
 ## Rendering behavior (`src/main.rs`, `src/output.rs`, `src/watcher.rs`)
 
@@ -278,6 +278,7 @@ record non-default conventions and local API deviations.
 | Trace | shadcn flat parts | `Trace`, `TraceLine`, `TraceIcon`, `TraceTitle`, `TraceDescription`, `TraceCollapsible`, `TraceCollapsibleTrigger`, `TraceCollapsibleContent`; `TraceLine` takes `status`; Ark collapsible uses `--height` |
 | Toggle Group | shadcn wrapper | `ToggleGroup`, `ToggleGroupItem` over Ark `ToggleGroup`; root takes `spacing` plus toggle `variant`/`size`, items inherit them through context; `spacing={0}` joins the borders |
 | Sidebar | shadcn flat parts | full shadcn part list plus `useSidebar`; `SidebarMenuButton` keeps `isActive`/`tooltip` and `Sidebar` adds `portalled`; `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarMenuButton`, `SidebarMenuAction`, and `SidebarMenuSubButton` take both `as` and `asChild` (`asChild` wins) |
+| Navigation Menu | shadcn flat parts | `NavigationMenu`, `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger`, `NavigationMenuContent`, `NavigationMenuLink`, `NavigationMenuIndicator`, `NavigationMenuPositioner`, `navigationMenuTriggerStyle`; Ark requires `value` on each item; the root renders a shared `ViewportPositioner` + `Viewport` (not portalled), and `align` maps to the positioner, aligning the panel to the active trigger through `--viewport-x` |
 
 ### Headless behavior ports
 
