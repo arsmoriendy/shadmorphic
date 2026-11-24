@@ -119,16 +119,18 @@ export type NavigationMenuPositionerProps =
   NavigationMenuPrimitive.ViewportPositionerProps
 
 export function NavigationMenuPositioner(props: NavigationMenuPositionerProps) {
-  const [lprops, rprops] = splitProps(props, ["class"])
+  const [lprops, rprops] = splitProps(props, ["children", "class"])
 
   return (
     <NavigationMenuPrimitive.ViewportPositioner
       class={cm("<< cm_navigation_menu_positioner_cva >>", lprops.class)}
       {...rprops}
     >
-      <NavigationMenuPrimitive.Viewport
-        class="<< cm_navigation_menu_viewport_cva >>"
-      />
+      {lprops.children ?? (
+        <NavigationMenuPrimitive.Viewport
+          class="<< cm_navigation_menu_viewport_cva >>"
+        />
+      )}
     </NavigationMenuPrimitive.ViewportPositioner>
   )
 }
