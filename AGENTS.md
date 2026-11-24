@@ -354,6 +354,9 @@ DOM-free.
 - Compose Ark UI primitives (`@ark-ui/solid`, or the `ark.*` namespace).
   `Button` is the exception: it renders a plain `<button>` but takes
   `ComponentProps<typeof ark.button>`.
+- Ark `MenuItemGroupLabel` (our `DropdownMenuLabel`) requires an enclosing
+  `MenuItemGroup` (`DropdownMenuGroup`); a label placed directly inside
+  `DropdownMenuContent` throws `useMenuItemGroupContext returned undefined`.
 - Define CVA configs with `defineCvaConfig({...})` from `#/utils/cva-types` so
   variant literal types survive; derive prop types with `VariantProps` and
   `ComponentProps<typeof ark.…>`. Variant-less parts reference their context
