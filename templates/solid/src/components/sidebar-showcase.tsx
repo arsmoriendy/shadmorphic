@@ -380,7 +380,7 @@ function InsetHeader(props: { title: string }) {
       class="flex h-14 shrink-0 items-center gap-2 border-b border-border px-4"
     >
       <SidebarTrigger />
-      <SidebarSeparator orientation="vertical" class="mr-1 h-4!" />
+      <SidebarSeparator orientation="vertical" />
       <h1 class="text-sm font-medium">{props.title}</h1>
       <Button scheme="outline" size="sm" class="ml-auto">
         Share
