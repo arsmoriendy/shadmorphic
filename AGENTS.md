@@ -471,11 +471,14 @@ sheet, and toast ports.
   Add the mapping in `app.css` before using a new token.
 - Floating placement animations use Ark's `data-[side=…]` attributes; do not
   add side props just to drive them.
-- `app.css` defines the shadcn `data-checked`, `data-unchecked`,
-  `data-disabled`, and `data-active` variants plus the `scroll-fade-b` utility.
-  Keep those names when porting classes that rely on them. Upstream
-  `scrollbar-thin` and `scrollbar-thumb-*`/`scrollbar-track-*` have no local
-  utility; they are no-ops unless a scrollbar plugin is added.
+- `app.css` imports `shadcn/tailwind.css`, which supplies the shadcn variants
+  (`data-open`, `data-closed`, `data-checked`, `data-unchecked`,
+  `data-selected`, `data-disabled`, `data-active`, `data-horizontal`,
+  `data-vertical`), the `shimmer*` utilities, the `scroll-fade*` utilities, and
+  `no-scrollbar`. Use those names when porting classes; do not redefine them
+  in `app.css`. Upstream `scrollbar-thin` and
+  `scrollbar-thumb-*`/`scrollbar-track-*` have no local utility; they are
+  no-ops unless a scrollbar plugin is added.
 - Chart dataset colors are filled from `--chart-1..5` by the small `app-colors`
   plugin in `chart.tsx`: opaque borders, 50% backgrounds, and per-slice colors
   for pie/doughnut/polarArea. Axis, legend, and text defaults use the gruvbox
