@@ -72,6 +72,20 @@ const chartPalette = [
 const gridColor = "hsla(30, 12%, 51%, 0.4)"
 const textColor = "hsl(30, 12%, 51%)"
 
+function chartBackgroundColor(context: { chart: Chart }) {
+  let element = context.chart.canvas.parentElement
+
+  while (element) {
+    const background = getComputedStyle(element).backgroundColor
+    if (background !== "transparent" && background !== "rgba(0, 0, 0, 0)") {
+      return background
+    }
+    element = element.parentElement
+  }
+
+  return "transparent"
+}
+
 function translucent(color: string) {
   return color.includes("(") ? color.replace(/\)\s*$/, " / 0.5)") : color
 }
@@ -83,6 +97,7 @@ const AppColors: ChartPlugin = {
     const colors = chartPalette.map((token) =>
       styles.getPropertyValue(token).trim()
     )
+    const borderColor = styles.getPropertyValue("--border").trim()
     const type = "type" in chart.config ? chart.config.type : undefined
     const isArc = type === "pie" || type === "doughnut"
     const isPolar = type === "polarArea"
@@ -92,6 +107,9 @@ const AppColors: ChartPlugin = {
       const color = colors[index % colors.length]
 
       if (isArc || isPolar) {
+        if (!dataset.borderColor && borderColor) {
+          dataset.borderColor = borderColor
+        }
         if (dataset.backgroundColor) return
 
         dataset.backgroundColor = dataset.data.map(() => {
@@ -284,6 +302,9 @@ function createTypedChart(
             r: {
               angleLines: { color: gridColor },
               grid: { color: gridColor },
+              ticks: {
+                backdropColor: chartBackgroundColor,
+              },
             },
           }
         : {},
