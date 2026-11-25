@@ -167,7 +167,7 @@ const metrics = [
 ]
 
 function tooltipFor(enabled: boolean | undefined, label: string) {
-  return enabled ? { children: label, portalled: false } : undefined
+  return enabled ? { children: label } : undefined
 }
 
 type SidebarPreviewProps = {
