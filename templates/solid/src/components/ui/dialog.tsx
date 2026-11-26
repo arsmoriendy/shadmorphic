@@ -86,6 +86,8 @@ export type DialogContentProps = DialogPrimitive.ContentProps & {
   showCloseButton?: boolean
   /** Renders inside a portal. Defaults to `true`. */
   portalled?: boolean
+  /** Extra classes applied to the positioner wrapper. */
+  positionerClass?: string
 }
 
 export function DialogContent(props: DialogContentProps) {
@@ -93,13 +95,16 @@ export function DialogContent(props: DialogContentProps) {
     "children",
     "class",
     "portalled",
+    "positionerClass",
     "showCloseButton",
   ])
 
   return (
     <MaybePortalled portalled={lprops.portalled}>
       <DialogOverlay />
-      <DialogPrimitive.Positioner class="<< cm_dialog_positioner_cva >>">
+      <DialogPrimitive.Positioner
+        class={cm("<< cm_dialog_positioner_cva >>", lprops.positionerClass)}
+      >
         <DialogPrimitive.Content
           class={cm("<< cm_dialog_content_cva >>", lprops.class)}
           {...rprops}

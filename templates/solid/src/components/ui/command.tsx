@@ -226,6 +226,7 @@ export function CommandDialog(props: CommandDialogProps) {
       <Dialog.Content
         portalled={lprops.portalled}
         showCloseButton={lprops.showCloseButton ?? false}
+        positionerClass="items-start! pt-[33dvh]"
         data-slot="dialog-content"
         class={cm("<< cm_command_dialog_cva >>", lprops.class)}
       >
