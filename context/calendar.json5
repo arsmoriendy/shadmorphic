@@ -6,7 +6,7 @@
   "cm_calendar_month_cva": "flex w-full flex-col gap-4",
   "cm_calendar_nav_cva": "relative flex h-(--cell-size) w-full items-center justify-center gap-1",
   "cm_calendar_nav_button_cva": "absolute top-0 size-(--cell-size) p-0 select-none first:left-0 last:right-0",
-  "cm_calendar_chevron_left_cva": "size-4",
+  "cm_calendar_chevron_left_cva": "size-4 rtl:rotate-180",
   "cm_calendar_chevron_right_cva": "size-4 rtl:rotate-180",
   "cm_calendar_caption_cva": "flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)",
   "cm_calendar_caption_label_cva": "text-sm font-medium select-none",
