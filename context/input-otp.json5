@@ -2,6 +2,9 @@
   "cm_input_otp_cva": "flex items-center has-disabled:opacity-50",
   "cm_input_otp_control_cva": "flex items-center",
   "cm_input_otp_group_cva": "flex items-center rounded-lg has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40",
-  "cm_input_otp_slot_cva": "relative flex size-8 items-center justify-center border-y border-r border-input text-center text-sm transition-all outline-none first:rounded-l-lg first:border-l last:rounded-r-lg data-[disabled]:cursor-not-allowed data-[invalid]:border-destructive focus:z-10 focus:border-ring focus:ring-3 focus:ring-ring/50 focus:data-[invalid]:border-destructive focus:data-[invalid]:ring-destructive/20 dark:bg-input/30 dark:focus:data-[invalid]:ring-destructive/40",
+  "cm_input_otp_slot_wrapper_cva": "relative flex first:[&>input]:rounded-l-lg first:[&>input]:border-l last:[&>input]:rounded-r-lg",
+  "cm_input_otp_slot_cva": "relative flex size-8 items-center justify-center border-y border-r border-input text-center text-sm caret-transparent transition-all outline-none data-[disabled]:cursor-not-allowed data-[invalid]:border-destructive focus:z-10 focus:border-ring focus:ring-3 focus:ring-ring/50 focus:data-[invalid]:border-destructive focus:data-[invalid]:ring-destructive/20 dark:bg-input/30 dark:focus:data-[invalid]:ring-destructive/40",
+  "cm_input_otp_caret_wrapper_cva": "pointer-events-none absolute inset-0 z-10 flex items-center justify-center",
+  "cm_input_otp_caret_cva": "h-4 w-px animate-caret-blink bg-fg duration-1000",
   "cm_input_otp_separator_cva": "flex items-center [&_svg:not([class*='size-'])]:size-4"
 }

@@ -1,5 +1,5 @@
-import { PinInput } from "@ark-ui/solid"
-import { ComponentProps, splitProps } from "solid-js"
+import { PinInput, usePinInputContext } from "@ark-ui/solid"
+import { ComponentProps, createSignal, Show, splitProps } from "solid-js"
 import { cm } from "#/utils/cm"
 
 export type InputOTPProps = PinInput.RootProps
@@ -40,13 +40,27 @@ export type InputOTPSlotProps = PinInput.InputProps
 
 export function InputOTPSlot(props: InputOTPSlotProps) {
   const [lprops, rprops] = splitProps(props, ["class"])
+  const pinInput = usePinInputContext()
+  const [focused, setFocused] = createSignal(false)
+  const showCaret = () => focused() && !pinInput().value[rprops.index]
 
   return (
-    <PinInput.Input
-      spellcheck={false}
-      class={cm("<< cm_input_otp_slot_cva >>", lprops.class)}
-      {...rprops}
-    />
+    <div
+      class="<< cm_input_otp_slot_wrapper_cva >>"
+      onFocusIn={() => setFocused(true)}
+      onFocusOut={() => setFocused(false)}
+    >
+      <PinInput.Input
+        spellcheck={false}
+        class={cm("<< cm_input_otp_slot_cva >>", lprops.class)}
+        {...rprops}
+      />
+      <Show when={showCaret()}>
+        <div class="<< cm_input_otp_caret_wrapper_cva >>">
+          <div class="<< cm_input_otp_caret_cva >>" />
+        </div>
+      </Show>
+    </div>
   )
 }
 
