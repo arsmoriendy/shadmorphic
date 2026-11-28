@@ -13,6 +13,10 @@ export default function CalendarShowcase() {
     parseDate("2026-11-10"),
     parseDate("2026-11-18"),
   ])
+  const [todayRange, setTodayRange] = createSignal<DateValue[]>([
+    parseDate("2026-11-24"),
+    parseDate("2026-12-02"),
+  ])
   const [multiple, setMultiple] = createSignal<DateValue[]>([
     parseDate("2026-11-04"),
     parseDate("2026-11-11"),
@@ -46,6 +50,21 @@ export default function CalendarShowcase() {
             onValueChange={(details) => setRange(details.value)}
           />
           <p class="text-sm text-muted-fg">{formatValues(range())}</p>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-2">
+        <h2 class="text-sm font-medium">Range including today</h2>
+        <div class="flex flex-col gap-2">
+          <Calendar
+            selectionMode="range"
+            value={todayRange()}
+            onValueChange={(details) => setTodayRange(details.value)}
+          />
+          <p class="text-sm text-muted-fg">
+            Today sits inside the range and should not keep its own rounded
+            background.
+          </p>
         </div>
       </section>
 
