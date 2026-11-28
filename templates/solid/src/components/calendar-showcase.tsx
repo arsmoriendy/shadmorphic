@@ -50,6 +50,16 @@ export default function CalendarShowcase() {
       </section>
 
       <section class="flex flex-col gap-2">
+        <h2 class="text-sm font-medium">RTL</h2>
+        <div class="flex flex-col gap-2">
+          <Calendar dir="rtl" />
+          <p class="text-sm text-muted-fg">
+            The previous/next chevrons should both mirror in RTL.
+          </p>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Multiple selection</h2>
         <div class="flex flex-col gap-2">
           <Calendar
