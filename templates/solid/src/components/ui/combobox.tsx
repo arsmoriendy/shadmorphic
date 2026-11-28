@@ -1,5 +1,6 @@
 import { CollectionItem, Combobox as ComboboxPrimitive } from "@ark-ui/solid"
 import { children, ComponentProps, JSX, Show, splitProps } from "solid-js"
+import { Button } from "#/components/ui/button"
 import {
   InputGroup,
   InputGroupAddon,
@@ -247,6 +248,105 @@ export function ComboboxSeparator(props: ComboboxSeparatorProps) {
   )
 }
 
+export type ComboboxChipsProps = Omit<
+  ComboboxPrimitive.ControlProps,
+  "asChild"
+>
+
+export function ComboboxChips(props: ComboboxChipsProps) {
+  const [lprops, rprops] = splitProps(props, ["children", "class"])
+
+  const content = children(() => lprops.children)
+
+  return (
+    <ComboboxPrimitive.Control
+      asChild={(controlProps) => {
+        const control = controlProps()
+
+        return (
+          <div
+            {...control}
+            data-slot="combobox-chips"
+            class={cm(
+              "<< cm_combobox_chips_cva >>",
+              control.class,
+              lprops.class
+            )}
+          >
+            {content()}
+          </div>
+        )
+      }}
+      {...rprops}
+    />
+  )
+}
+
+export type ComboboxChipProps = {
+  value: string
+  showRemove?: boolean
+  children?: JSX.Element
+  class?: string
+}
+
+export function ComboboxChip(props: ComboboxChipProps) {
+  const [lprops] = splitProps(props, [
+    "children",
+    "class",
+    "showRemove",
+    "value",
+  ])
+
+  const content = children(() => lprops.children)
+
+  return (
+    <ComboboxPrimitive.Context>
+      {(context) => (
+        <div
+          data-slot="combobox-chip"
+          class={cm("<< cm_combobox_chip_cva >>", lprops.class)}
+        >
+          {content() ??
+            context().collection.stringify(lprops.value) ??
+            lprops.value}
+          <Show when={lprops.showRemove ?? true}>
+            <Button
+              data-slot="combobox-chip-remove"
+              class="<< cm_combobox_chip_remove_cva >>"
+              scheme="ghost"
+              size="icon-xs"
+              type="button"
+              onClick={() => {
+                const combobox = context()
+
+                combobox.setValue(
+                  combobox.value.filter((value) => value !== lprops.value)
+                )
+              }}
+            >
+              <XIcon />
+            </Button>
+          </Show>
+        </div>
+      )}
+    </ComboboxPrimitive.Context>
+  )
+}
+
+export type ComboboxChipsInputProps = ComboboxPrimitive.InputProps
+
+export function ComboboxChipsInput(props: ComboboxChipsInputProps) {
+  const [lprops, rprops] = splitProps(props, ["class"])
+
+  return (
+    <ComboboxPrimitive.Input
+      data-slot="combobox-chip-input"
+      class={cm("<< cm_combobox_chip_input_cva >>", lprops.class)}
+      {...rprops}
+    />
+  )
+}
+
 export type ComboboxValueProps = {
   children?: JSX.Element
   class?: string
@@ -277,6 +377,9 @@ function ComboboxWrapper<T extends CollectionItem>(props: ComboboxProps<T>) {
 
 export const Combobox = Object.assign(ComboboxWrapper, {
   ...ComboboxPrimitive,
+  Chip: ComboboxChip,
+  Chips: ComboboxChips,
+  ChipsInput: ComboboxChipsInput,
   Clear: ComboboxClear,
   Collection: ComboboxCollection,
   Content: ComboboxContent,
