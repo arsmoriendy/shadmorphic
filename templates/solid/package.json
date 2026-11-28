@@ -6,7 +6,8 @@
     "build": "vite build",
     "start": "node .output/server/index.mjs",
     "preview": "vite preview",
-    "format": "prettier --write \"**/*.{ts,tsx,css,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,css,md}\"",
+    "test:browser": "vitest --config=vitest.browser.config.ts"
   },
   "dependencies": {
     "@ark-ui/solid": "^5.40.0",
@@ -29,10 +30,15 @@
     "node": ">=24"
   },
   "devDependencies": {
+    "@solidjs/testing-library": "^0.8.10",
+    "@types/bun": "^1.4.5",
+    "@vitest/browser-playwright": "^5.1.2",
     "prettier": "^3.9.10",
     "prettier-plugin-classnames": "^0.10.5",
     "prettier-plugin-merge": "^0.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^5.1.2"
   }
 }
