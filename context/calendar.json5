@@ -21,7 +21,7 @@
   "cm_calendar_range_start_cva": "has-data-[range-start]:relative has-data-[range-start]:bg-muted has-data-[range-start]:rounded-l-(--cell-radius)",
   "cm_calendar_range_middle_cva": "has-data-[in-range]:rounded-none",
   "cm_calendar_range_end_cva": "has-data-[range-end]:relative has-data-[range-end]:bg-muted has-data-[range-end]:rounded-r-(--cell-radius)",
-  "cm_calendar_today_cva": "has-data-[today]:rounded-(--cell-radius) has-data-[today]:bg-muted",
+  "cm_calendar_today_cva": "has-data-[today]:rounded-(--cell-radius) has-data-[today]:bg-muted has-data-[today]:has-data-[selected]:rounded-none",
   "cm_calendar_outside_cva": "has-data-[outside-range]:text-muted-fg",
   "cm_calendar_disabled_cva": "[&:has([data-disabled]:not([data-outside-range]))]:text-muted-fg [&:has([data-disabled]:not([data-outside-range]))]:opacity-50",
   "cm_calendar_day_button_cva": "relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 font-normal leading-none outline-none focus-visible:relative focus-visible:z-10 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[selected]:bg-primary data-[selected]:text-primary-fg data-[range-start]:rounded-(--cell-radius) data-[range-start]:rounded-l-(--cell-radius) data-[range-start]:bg-primary data-[range-start]:text-primary-fg data-[range-end]:rounded-(--cell-radius) data-[range-end]:rounded-r-(--cell-radius) data-[range-end]:bg-primary data-[range-end]:text-primary-fg [&[data-in-range]:not([data-range-start]):not([data-range-end])]:rounded-none [&[data-in-range]:not([data-range-start]):not([data-range-end])]:bg-muted [&[data-in-range]:not([data-range-start]):not([data-range-end])]:text-fg dark:hover:text-fg [&>span]:text-xs [&>span]:opacity-70"
