@@ -9,6 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "#/components/ui/table"
+import { Checkbox } from "#/components/ui/checkbox"
 
 const invoices = [
   { id: "INV001", status: "Paid", method: "Credit Card", amount: "$250.00" },
@@ -32,6 +33,7 @@ export default function TableShowcase() {
           <TableCaption>A list of your recent invoices.</TableCaption>
           <TableHeader>
             <TableRow>
+              <TableHead class="w-px whitespace-nowrap" />
               <TableHead class="w-24">Invoice</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Method</TableHead>
@@ -42,6 +44,9 @@ export default function TableShowcase() {
             <For each={invoices}>
               {(invoice, index) => (
                 <TableRow data-state={index() === 1 ? "selected" : undefined}>
+                  <TableCell class="w-px whitespace-nowrap">
+                    <Checkbox />
+                  </TableCell>
                   <TableCell class="font-medium">{invoice.id}</TableCell>
                   <TableCell>{invoice.status}</TableCell>
                   <TableCell>{invoice.method}</TableCell>
@@ -52,6 +57,7 @@ export default function TableShowcase() {
           </TableBody>
           <TableFooter>
             <TableRow>
+              <TableCell />
               <TableCell colspan={3}>Total</TableCell>
               <TableCell class="text-right">$1,750.00</TableCell>
             </TableRow>
