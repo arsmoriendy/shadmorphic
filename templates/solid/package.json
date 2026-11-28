@@ -10,7 +10,7 @@
     "test:browser": "vitest --config=vitest.browser.config.ts"
   },
   "dependencies": {
-    "@ark-ui/solid": "^5.40.0",
+    "@ark-ui/solid": "^5.40.1",
     "@solid-primitives/refs": "^1.1.2",
     "@solidjs/router": "^1.0.1",
     "@solidjs/start": "^2.0.0",
