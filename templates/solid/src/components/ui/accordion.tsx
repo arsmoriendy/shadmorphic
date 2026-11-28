@@ -58,6 +58,7 @@ export function AccordionContent(props: AccordionContentProps) {
 
   return (
     <AccordionPrimitive.ItemContent
+      style="--radix-accordion-content-height: var(--height)"
       class="<< cm_accordion_content_cva >>"
       {...rprops}
     >
