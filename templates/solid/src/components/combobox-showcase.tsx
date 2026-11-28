@@ -1,5 +1,5 @@
 import { createListCollection } from "@ark-ui/solid"
-import { For } from "solid-js"
+import { createSignal, For } from "solid-js"
 import { Combobox } from "#/components/ui/combobox"
 
 const frameworks = [
@@ -12,6 +12,36 @@ const frameworks = [
 
 const collection = createListCollection({ items: frameworks })
 const emptyCollection = createListCollection({ items: [] })
+
+function ChipsExample() {
+  const [value, setValue] = createSignal<string[]>([])
+
+  return (
+    <Combobox
+      multiple
+      collection={collection}
+      value={value()}
+      onValueChange={(details) => setValue(details.value)}
+      positioning={{ offset: { mainAxis: 4 } }}
+    >
+      <Combobox.Chips>
+        <For each={value()}>
+          {(value) => <Combobox.Chip value={value} />}
+        </For>
+        <Combobox.ChipsInput placeholder="Select frameworks" />
+      </Combobox.Chips>
+      <Combobox.Content portalled={false} data-chips="true">
+        <Combobox.List>
+          <For each={frameworks}>
+            {(framework) => (
+              <Combobox.Item item={framework}>{framework.label}</Combobox.Item>
+            )}
+          </For>
+        </Combobox.List>
+      </Combobox.Content>
+    </Combobox>
+  )
+}
 
 export default function ComboboxShowcase() {
   return (
@@ -35,6 +65,11 @@ export default function ComboboxShowcase() {
             </Combobox.List>
           </Combobox.Content>
         </Combobox>
+      </section>
+
+      <section class="flex flex-col gap-2">
+        <h2 class="text-sm font-medium">Chips</h2>
+        <ChipsExample />
       </section>
 
       <section class="flex flex-col gap-2">
