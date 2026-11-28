@@ -100,6 +100,18 @@ export default function InputOTPShowcase() {
       </section>
 
       <section class="flex flex-col gap-2">
+        <h2 class="text-sm font-medium">Caret</h2>
+        <p class="text-sm text-muted-fg">
+          Focus an empty slot to see the blinking caret.
+        </p>
+        <InputOTP count={6} autoFocus>
+          <InputOTPGroup>
+            <Slots count={6} />
+          </InputOTPGroup>
+        </InputOTP>
+      </section>
+
+      <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Separator</h2>
         <InputOTP count={6}>
           <InputOTPGroup>
