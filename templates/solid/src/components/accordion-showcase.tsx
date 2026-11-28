@@ -1,4 +1,4 @@
-import { Index } from "solid-js"
+import { For } from "solid-js"
 import {
   Accordion,
   AccordionContent,
@@ -32,42 +32,42 @@ export default function AccordionShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Basic</h2>
         <Accordion defaultValue={["item-1"]}>
-          <Index each={items}>
+          <For each={items}>
             {(item) => (
-              <AccordionItem value={item().value}>
-                <AccordionTrigger>{item().title}</AccordionTrigger>
-                <AccordionContent>{item().content}</AccordionContent>
+              <AccordionItem value={item.value}>
+                <AccordionTrigger>{item.title}</AccordionTrigger>
+                <AccordionContent>{item.content}</AccordionContent>
               </AccordionItem>
             )}
-          </Index>
+          </For>
         </Accordion>
       </section>
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Multiple</h2>
         <Accordion multiple defaultValue={["item-1", "item-2"]}>
-          <Index each={items}>
+          <For each={items}>
             {(item) => (
-              <AccordionItem value={item().value}>
-                <AccordionTrigger>{item().title}</AccordionTrigger>
-                <AccordionContent>{item().content}</AccordionContent>
+              <AccordionItem value={item.value}>
+                <AccordionTrigger>{item.title}</AccordionTrigger>
+                <AccordionContent>{item.content}</AccordionContent>
               </AccordionItem>
             )}
-          </Index>
+          </For>
         </Accordion>
       </section>
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Disabled</h2>
         <Accordion defaultValue={["item-1"]}>
-          <Index each={items}>
+          <For each={items}>
             {(item, index) => (
-              <AccordionItem value={item().value} disabled={index === 1}>
-                <AccordionTrigger>{item().title}</AccordionTrigger>
-                <AccordionContent>{item().content}</AccordionContent>
+              <AccordionItem value={item.value} disabled={index() === 1}>
+                <AccordionTrigger>{item.title}</AccordionTrigger>
+                <AccordionContent>{item.content}</AccordionContent>
               </AccordionItem>
             )}
-          </Index>
+          </For>
         </Accordion>
       </section>
 
