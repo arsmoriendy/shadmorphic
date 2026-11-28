@@ -5,7 +5,7 @@
 
   // Toast root. Base UI's --toast-* variables and data-* animation states are
   // replaced by Ark's --x/--y/--scale/--opacity/--height/--z-index variables.
-  cm_toast_cva: "group/toast pointer-events-auto absolute w-full origin-bottom rounded-2xl border border-border bg-popover text-popover-fg shadow-lg will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 h-(--height) translate-x-(--x) translate-y-(--y) scale-(--scale) opacity-(--opacity) z-(--z-index) [transition:translate_500ms_cubic-bezier(0.22,1,0.36,1),scale_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]",
+  cm_toast_cva: "group/toast pointer-events-auto absolute w-full origin-bottom rounded-2xl border  bg-popover text-popover-fg shadow-lg will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 h-(--height) translate-x-(--x) translate-y-(--y) scale-(--scale) opacity-(--opacity) z-(--z-index) [transition:translate_500ms_cubic-bezier(0.22,1,0.36,1),scale_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]",
 
   // Content. Base UI's data-behind/data-expanded become Ark's data-sibling and
   // data-stack on the toast root, read through the named group.

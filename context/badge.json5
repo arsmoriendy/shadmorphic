@@ -3,7 +3,7 @@
   "cm_default_badge_cva": "bg-primary text-primary-fg [a]:hover:bg-primary/80",
   "cm_secondary_badge_cva": "bg-secondary text-secondary-fg [a]:hover:bg-secondary/80",
   "cm_destructive_badge_cva": "bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20",
-  "cm_outline_badge_cva": "border-border text-fg [a]:hover:bg-muted [a]:hover:text-muted-fg",
+  "cm_outline_badge_cva": " text-fg [a]:hover:bg-muted [a]:hover:text-muted-fg",
   "cm_ghost_badge_cva": "hover:bg-muted hover:text-muted-fg dark:hover:bg-muted/50",
   "cm_link_badge_cva": "text-primary underline-offset-4 hover:underline",
 }
