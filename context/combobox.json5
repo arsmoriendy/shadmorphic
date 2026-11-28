@@ -12,5 +12,9 @@
   "cm_combobox_trigger_icon_cva": "pointer-events-none size-4 text-muted-fg",
   "cm_combobox_clear_icon_cva": "pointer-events-none",
   "cm_combobox_input_group_cva": "w-auto",
-  "cm_combobox_trigger_button_cva": "group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
+  "cm_combobox_trigger_button_cva": "group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent",
+  "cm_combobox_chips_cva": "flex min-h-8 flex-wrap items-center gap-1 rounded-lg border border-input bg-transparent bg-clip-padding px-2.5 py-1 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-data-[slot=combobox-chip]:px-1 dark:bg-input/30 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40",
+  "cm_combobox_chip_cva": "flex h-[calc(--spacing(5.25))] w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-fg has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0",
+  "cm_combobox_chip_remove_cva": "-ml-1 opacity-50 hover:opacity-100",
+  "cm_combobox_chip_input_cva": "min-w-16 flex-1 outline-none"
 }
