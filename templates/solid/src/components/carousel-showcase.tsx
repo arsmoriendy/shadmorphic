@@ -13,10 +13,10 @@ import {
 const slides = [1, 2, 3, 4, 5, 6]
 
 const slideClass =
-  "flex aspect-square items-center justify-center rounded-lg border border-border bg-muted text-2xl font-semibold"
+  "flex aspect-square items-center justify-center rounded-lg border  bg-muted text-2xl font-semibold"
 
 const verticalSlideClass =
-  "flex h-full items-center justify-center rounded-lg border border-border bg-muted text-2xl font-semibold"
+  "flex h-full items-center justify-center rounded-lg border  bg-muted text-2xl font-semibold"
 
 type DemoCarouselProps = {
   orientation?: CarouselProps["orientation"]

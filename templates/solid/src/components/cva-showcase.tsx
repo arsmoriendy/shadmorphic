@@ -16,7 +16,7 @@ export function CvaShowcase<T>({
 
   return (
     <table
-      class="border-collapse [&_td,&_th]:border [&_td,&_th]:border-border
+      class="border-collapse [&_td,&_th]:border [&_td,&_th]:
         [&_td,&_th]:px-2 [&_td,&_th]:py-1"
     >
       <thead>

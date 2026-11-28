@@ -377,7 +377,7 @@ function AppSidebar(props: AppSidebarProps) {
 function InsetHeader(props: { title: string }) {
   return (
     <header
-      class="flex h-14 shrink-0 items-center gap-2 border-b border-border px-4"
+      class="flex h-14 shrink-0 items-center gap-2 border-b  px-4"
     >
       <SidebarTrigger />
       <SidebarSeparator orientation="vertical" />
@@ -397,7 +397,7 @@ function InsetContent(props: { title: string }) {
         <div class="grid gap-4 md:grid-cols-3">
           <For each={metrics}>
             {(metric) => (
-              <div class="rounded-xl border border-border bg-bg p-4">
+              <div class="rounded-xl border  bg-bg p-4">
                 <div class="text-xs text-muted-fg">{metric.label}</div>
                 <div class="mt-2 text-2xl font-semibold tabular-nums">
                   {metric.value}
@@ -407,7 +407,7 @@ function InsetContent(props: { title: string }) {
           </For>
         </div>
         <div
-          class="flex min-h-40 flex-1 flex-col rounded-xl border border-border
+          class="flex min-h-40 flex-1 flex-col rounded-xl border 
             bg-muted/40 p-4"
         >
           <div class="text-sm font-medium">Recent activity</div>

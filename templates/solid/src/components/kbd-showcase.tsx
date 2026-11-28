@@ -58,7 +58,7 @@ export default function KbdShowcase() {
         <button
           type="button"
           class="inline-flex w-fit items-center gap-2 rounded-md border
-            border-border px-2.5 py-1 text-sm"
+             px-2.5 py-1 text-sm"
         >
           <span>Search</span>
           <KbdGroup>

@@ -30,7 +30,7 @@ export default function MessageShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Conversation</h2>
         <div
-          class="flex w-full max-w-md flex-col rounded-xl border border-border
+          class="flex w-full max-w-md flex-col rounded-xl border 
             bg-card p-4"
         >
           <MessageGroup>

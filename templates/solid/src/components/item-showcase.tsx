@@ -209,7 +209,7 @@ export default function ItemShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Compact rows</h2>
-        <div class="w-full max-w-md rounded-lg border border-border bg-bg p-1">
+        <div class="w-full max-w-md rounded-lg border  bg-bg p-1">
           <Item size="xs">
             <ItemMedia variant="icon">
               <CopyIcon />

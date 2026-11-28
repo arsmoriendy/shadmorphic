@@ -13,7 +13,7 @@ export default function ResizableShowcase() {
         <h2 class="text-sm font-medium">Horizontal</h2>
         <div
           class="h-64 w-full max-w-xl overflow-hidden rounded-lg border
-            border-border"
+            "
         >
           <ResizablePanelGroup panels={[{ id: "one" }, { id: "two" }]}>
             <ResizablePanel id="one" class={panelClass}>
@@ -31,7 +31,7 @@ export default function ResizableShowcase() {
         <h2 class="text-sm font-medium">Vertical</h2>
         <div
           class="h-64 w-full max-w-xl overflow-hidden rounded-lg border
-            border-border"
+            "
         >
           <ResizablePanelGroup
             orientation="vertical"
@@ -52,7 +52,7 @@ export default function ResizableShowcase() {
         <h2 class="text-sm font-medium">Without handle</h2>
         <div
           class="h-64 w-full max-w-xl overflow-hidden rounded-lg border
-            border-border"
+            "
         >
           <ResizablePanelGroup panels={[{ id: "one" }, { id: "two" }]}>
             <ResizablePanel id="one" class={panelClass}>
@@ -70,7 +70,7 @@ export default function ResizableShowcase() {
         <h2 class="text-sm font-medium">Three panels</h2>
         <div
           class="h-64 w-full max-w-xl overflow-hidden rounded-lg border
-            border-border"
+            "
         >
           <ResizablePanelGroup
             panels={[{ id: "one" }, { id: "two" }, { id: "three" }]}

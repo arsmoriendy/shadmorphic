@@ -39,7 +39,7 @@ export default function SeparatorShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">In a panel</h2>
-        <div class="w-64 rounded-lg border border-border p-4">
+        <div class="w-64 rounded-lg border  p-4">
           <div class="text-sm font-medium">Panel title</div>
           <Separator class="my-3" />
           <div class="text-sm text-muted-fg">

@@ -42,7 +42,7 @@ export default function BubbleShowcase() {
           <For each={aligns}>
             {(align) => (
               <BubbleGroup
-                class="w-full max-w-md rounded-lg border border-border p-3"
+                class="w-full max-w-md rounded-lg border  p-3"
               >
                 <For each={variantValues}>
                   {(variant) => (

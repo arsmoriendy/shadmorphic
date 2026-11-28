@@ -23,7 +23,7 @@ export default function IndexPage() {
               <A
                 href={`/components/${component.slug}`}
                 class="flex items-center justify-between gap-2 rounded-lg border
-                  border-border bg-card px-3 py-2 text-card-fg transition-colors
+                   bg-card px-3 py-2 text-card-fg transition-colors
                   hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/50
                   focus-visible:outline-none"
               >

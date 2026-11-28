@@ -7,7 +7,7 @@ function DirectionPreview() {
   const direction = useDirection()
 
   return (
-    <div dir={direction()} class="rounded-lg border border-border bg-bg p-4">
+    <div dir={direction()} class="rounded-lg border  bg-bg p-4">
       <div class="flex items-center justify-between gap-4">
         <span class="text-sm font-medium">Start</span>
         <span class="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-fg">

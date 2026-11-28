@@ -27,7 +27,7 @@ export default function CollapsibleShowcase() {
             )}
           />
           <CollapsibleContent
-            class="mt-2 rounded-md border border-border p-4 text-sm"
+            class="mt-2 rounded-md border  p-4 text-sm"
           >
             This content is hidden when closed.
           </CollapsibleContent>
@@ -50,7 +50,7 @@ export default function CollapsibleShowcase() {
             )}
           />
           <CollapsibleContent
-            class="mt-2 rounded-md border border-border p-4 text-sm"
+            class="mt-2 rounded-md border  p-4 text-sm"
           >
             This content is visible when open.
           </CollapsibleContent>
@@ -77,7 +77,7 @@ export default function CollapsibleShowcase() {
             )}
           />
           <CollapsibleContent
-            class="mt-2 rounded-md border border-border p-4 text-sm"
+            class="mt-2 rounded-md border  p-4 text-sm"
           >
             Controlled content.
           </CollapsibleContent>
@@ -100,7 +100,7 @@ export default function CollapsibleShowcase() {
             )}
           />
           <CollapsibleContent
-            class="mt-2 rounded-md border border-border p-4 text-sm"
+            class="mt-2 rounded-md border  p-4 text-sm"
           >
             Composed from Collapsible, CollapsibleTrigger, and
             CollapsibleContent.

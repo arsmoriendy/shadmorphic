@@ -14,7 +14,7 @@ export default function AspectRatioShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Ratios</h2>
         <table
-          class="border-collapse [&_td,&_th]:border [&_td,&_th]:border-border
+          class="border-collapse [&_td,&_th]:border [&_td,&_th]:
             [&_td,&_th]:px-2 [&_td,&_th]:py-1"
         >
           <thead>
@@ -49,7 +49,7 @@ export default function AspectRatioShowcase() {
 
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Card media</h2>
-        <div class="w-72 overflow-hidden rounded-lg border border-border">
+        <div class="w-72 overflow-hidden rounded-lg border ">
           <AspectRatio ratio={16 / 9}>
             <div
               class="flex size-full items-center justify-center bg-muted text-xs

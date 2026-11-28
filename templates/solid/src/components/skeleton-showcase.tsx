@@ -20,7 +20,7 @@ export default function SkeletonShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Card</h2>
         <div
-          class="flex w-72 flex-col gap-3 rounded-lg border border-border p-3"
+          class="flex w-72 flex-col gap-3 rounded-lg border  p-3"
         >
           <Skeleton class="h-24 w-full" />
           <div class="flex flex-col gap-2">
@@ -34,7 +34,7 @@ export default function SkeletonShowcase() {
         <h2 class="text-sm font-medium">Table row</h2>
         <div
           class="flex w-full max-w-md flex-col gap-2 rounded-lg border
-            border-border p-3"
+             p-3"
         >
           <Skeleton class="h-3 w-1/3" />
           <div class="grid grid-cols-4 gap-4">

@@ -18,7 +18,7 @@ import {
 
 const triggerClass =
   "flex h-32 w-full items-center justify-center " +
-  "rounded-md border border-dashed border-border text-sm text-muted-fg"
+  "rounded-md border border-dashed  text-sm text-muted-fg"
 
 function TriggerArea(props: { children: string }) {
   return (
