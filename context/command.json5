@@ -1,6 +1,6 @@
 {
   "cm_command_cva": "flex size-full flex-col overflow-hidden rounded-xl! bg-popover p-1 text-popover-fg",
-  "cm_command_dialog_cva": "top-1/3 translate-y-0 overflow-hidden rounded-xl! p-0",
+  "cm_command_dialog_cva": "overflow-hidden rounded-xl! p-0",
   "cm_command_input_wrapper_cva": "p-1 pb-0",
   "cm_command_input_group_cva": "h-8! rounded-lg! border-input/30 bg-input/30 shadow-none! *:data-[slot=input-group-addon]:pl-2!",
   "cm_command_input_cva": "w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
