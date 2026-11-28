@@ -1,13 +1,13 @@
 {
-  "cm_carousel_root_cva": "relative",
+  cm_carousel_root_cva: "relative",
   // Ark's ItemGroup is the scroll viewport itself: it sets overflow, grid,
   // scroll-snap, and spacing inline. shadcn's `overflow-hidden` wrapper and
   // inner flex track have no Ark equivalent, so this part has no base classes.
-  "cm_carousel_content_cva": "",
-  "cm_carousel_item_cva": "min-w-0 shrink-0 grow-0 basis-full",
-  "cm_carousel_trigger_cva": "absolute touch-manipulation rounded-full",
-  "cm_carousel_previous_horizontal_cva": "inset-y-0 -left-12 my-auto",
-  "cm_carousel_previous_vertical_cva": "-top-12 left-1/2 -translate-x-1/2 rotate-90",
-  "cm_carousel_next_horizontal_cva": "inset-y-0 -right-12 my-auto",
-  "cm_carousel_next_vertical_cva": "-bottom-12 left-1/2 -translate-x-1/2 rotate-90"
+  cm_carousel_content_cva: "",
+  cm_carousel_item_cva: "min-w-0 shrink-0 grow-0 basis-full",
+  cm_carousel_trigger_cva: "absolute touch-manipulation rounded-full",
+  cm_carousel_previous_horizontal_cva: "inset-y-0 -left-12 my-auto",
+  cm_carousel_previous_vertical_cva: "-top-12 left-1/2 -translate-x-1/2 rotate-90",
+  cm_carousel_next_horizontal_cva: "inset-y-0 -right-12 my-auto",
+  cm_carousel_next_vertical_cva: "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
 }

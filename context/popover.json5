@@ -1,7 +1,7 @@
 {
-  "cm_popover_positioner_cva": "isolate z-50",
-  "cm_popover_content_cva": "z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-fg shadow-md ring-1 ring-fg/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
-  "cm_popover_header_cva": "flex flex-col gap-0.5 text-sm",
-  "cm_popover_title_cva": "font-medium",
-  "cm_popover_description_cva": "text-muted-fg"
+  cm_popover_positioner_cva: "isolate z-50",
+  cm_popover_content_cva: "z-50 flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-fg shadow-md ring-1 ring-fg/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+  cm_popover_header_cva: "flex flex-col gap-0.5 text-sm",
+  cm_popover_title_cva: "font-medium",
+  cm_popover_description_cva: "text-muted-fg",
 }

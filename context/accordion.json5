@@ -1,10 +1,10 @@
 {
-  "cm_accordion_root_cva": "flex w-full flex-col",
-  "cm_accordion_item_cva": "not-last:border-b",
-  "cm_accordion_header_cva": "flex",
-  "cm_accordion_trigger_cva": "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline data-[focus-visible]:border-ring data-[focus-visible]:ring-3 data-[focus-visible]:ring-ring/50 data-[focus-visible]:after:border-ring disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-fg",
-  "cm_accordion_trigger_icon_cva": "pointer-events-none shrink-0",
-  "cm_accordion_indicator_cva": "ml-auto shrink-0 origin-center transition-transform duration-200 data-[state=open]:rotate-180",
-  "cm_accordion_content_cva": "overflow-hidden text-sm animate-accordion-down data-[state=closed]:animate-accordion-up",
-  "cm_accordion_content_inner_cva": "pt-0 pb-2.5 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-fg [&_p:not(:last-child)]:mb-4"
+  cm_accordion_root_cva: "flex w-full flex-col",
+  cm_accordion_item_cva: "not-last:border-b",
+  cm_accordion_header_cva: "flex",
+  cm_accordion_trigger_cva: "group/accordion-trigger relative flex flex-1 items-start justify-between rounded-lg border border-transparent py-2.5 text-left text-sm font-medium transition-all outline-none hover:underline data-[focus-visible]:border-ring data-[focus-visible]:ring-3 data-[focus-visible]:ring-ring/50 data-[focus-visible]:after:border-ring disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-fg",
+  cm_accordion_trigger_icon_cva: "pointer-events-none shrink-0",
+  cm_accordion_indicator_cva: "ml-auto shrink-0 origin-center transition-transform duration-200 data-[state=open]:rotate-180",
+  cm_accordion_content_cva: "overflow-hidden text-sm animate-accordion-down data-[state=closed]:animate-accordion-up",
+  cm_accordion_content_inner_cva: "pt-0 pb-2.5 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-fg [&_p:not(:last-child)]:mb-4",
 }

@@ -1,8 +1,8 @@
 {
-  "cm_message_group_cva": "flex min-w-0 flex-col gap-2",
-  "cm_message_cva": "group/message relative flex w-full min-w-0 gap-2 text-sm data-[align=end]:flex-row-reverse",
-  "cm_message_avatar_cva": "flex w-fit min-w-8 shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted group-has-data-[slot=message-footer]/message:-translate-y-8",
-  "cm_message_content_cva": "flex w-full min-w-0 flex-col gap-2.5 wrap-break-word group-data-[align=end]/message:*:data-slot:self-end",
-  "cm_message_header_cva": "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-fg group-has-data-[variant=ghost]/message:px-0",
-  "cm_message_footer_cva": "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-fg group-has-data-[variant=ghost]/message:px-0 group-data-[align=end]/message:justify-end"
+  cm_message_group_cva: "flex min-w-0 flex-col gap-2",
+  cm_message_cva: "group/message relative flex w-full min-w-0 gap-2 text-sm data-[align=end]:flex-row-reverse",
+  cm_message_avatar_cva: "flex w-fit min-w-8 shrink-0 items-center justify-center self-end overflow-hidden rounded-full bg-muted group-has-data-[slot=message-footer]/message:-translate-y-8",
+  cm_message_content_cva: "flex w-full min-w-0 flex-col gap-2.5 wrap-break-word group-data-[align=end]/message:*:data-slot:self-end",
+  cm_message_header_cva: "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-fg group-has-data-[variant=ghost]/message:px-0",
+  cm_message_footer_cva: "flex max-w-full min-w-0 items-center px-3 text-xs font-medium text-muted-fg group-has-data-[variant=ghost]/message:px-0 group-data-[align=end]/message:justify-end",
 }

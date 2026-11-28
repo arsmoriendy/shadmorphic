@@ -1,0 +1,13 @@
+{
+  "name": "context-formatter",
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write \"**/*.json5\""
+  },
+  "devDependencies": {
+    "prettier": "^3.9.10",
+    "prettier-plugin-classnames": "^0.10.5",
+    "prettier-plugin-merge": "^0.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

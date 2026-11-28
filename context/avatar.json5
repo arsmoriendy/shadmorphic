@@ -1,8 +1,8 @@
 {
-  "cm_avatar_cva": "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after: after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten",
-  "cm_avatar_image_cva": "aspect-square size-full rounded-full object-cover",
-  "cm_avatar_fallback_cva": "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-fg group-data-[size=sm]/avatar:text-xs",
-  "cm_avatar_badge_cva": "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-fg bg-blend-color ring-2 ring-bg select-none group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
-  "cm_avatar_group_cva": "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-bg",
-  "cm_avatar_group_count_cva": "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-fg ring-2 ring-bg group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3"
+  cm_avatar_cva: "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after: after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten",
+  cm_avatar_image_cva: "aspect-square size-full rounded-full object-cover",
+  cm_avatar_fallback_cva: "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-fg group-data-[size=sm]/avatar:text-xs",
+  cm_avatar_badge_cva: "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-fg bg-blend-color ring-2 ring-bg select-none group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2 group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
+  cm_avatar_group_cva: "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-bg",
+  cm_avatar_group_count_cva: "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-fg ring-2 ring-bg group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
 }

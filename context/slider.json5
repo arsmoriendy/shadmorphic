@@ -1,7 +1,7 @@
 {
-  "cm_slider_cva": "data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
-  "cm_slider_control_cva": "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
-  "cm_slider_track_cva": "relative grow overflow-hidden rounded-full bg-muted select-none data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
-  "cm_slider_range_cva": "bg-primary select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
-  "cm_slider_thumb_cva": "relative block size-3 shrink-0 rounded-full border border-ring bg-white ring-ring/50 transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 data-[disabled]:pointer-events-none data-[disabled]:opacity-50"
+  cm_slider_cva: "data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full",
+  cm_slider_control_cva: "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
+  cm_slider_track_cva: "relative grow overflow-hidden rounded-full bg-muted select-none data-[orientation=horizontal]:h-1 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1",
+  cm_slider_range_cva: "bg-primary select-none data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
+  cm_slider_thumb_cva: "relative block size-3 shrink-0 rounded-full border border-ring bg-white ring-ring/50 transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
 }
