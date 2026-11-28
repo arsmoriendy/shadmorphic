@@ -54,31 +54,6 @@ export default function CalendarShowcase() {
       </section>
 
       <section class="flex flex-col gap-2">
-        <h2 class="text-sm font-medium">RTL</h2>
-        <div class="flex flex-col gap-2">
-          <Calendar dir="rtl" />
-          <p class="text-sm text-muted-fg">
-            The previous/next chevrons should both mirror in RTL.
-          </p>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-2">
-        <h2 class="text-sm font-medium">Range including today</h2>
-        <div class="flex flex-col gap-2">
-          <Calendar
-            selectionMode="range"
-            value={todayRange()}
-            onValueChange={(details) => setTodayRange(details.value)}
-          />
-          <p class="text-sm text-muted-fg">
-            Today sits inside the range and should not keep its own rounded
-            background.
-          </p>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Multiple selection</h2>
         <div class="flex flex-col gap-2">
           <Calendar
