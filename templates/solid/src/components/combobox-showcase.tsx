@@ -25,9 +25,7 @@ function ChipsExample() {
       positioning={{ offset: { mainAxis: 4 } }}
     >
       <Combobox.Chips>
-        <For each={value()}>
-          {(value) => <Combobox.Chip value={value} />}
-        </For>
+        <For each={value()}>{(value) => <Combobox.Chip value={value} />}</For>
         <Combobox.ChipsInput placeholder="Select frameworks" />
       </Combobox.Chips>
       <Combobox.Content portalled={false} data-chips="true">

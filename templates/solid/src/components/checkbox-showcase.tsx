@@ -16,7 +16,7 @@ export default function CheckboxShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Wrapper</h2>
         <table
-          class="border-collapse [&_td,&_th]:border [&_td,&_th]:
+          class="[&_td,&_th]: border-collapse [&_td,&_th]:border
             [&_td,&_th]:px-2 [&_td,&_th]:py-1"
         >
           <thead>

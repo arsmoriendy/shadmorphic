@@ -193,7 +193,7 @@ export default function QuestionnaireShowcase() {
       </div>
 
       <Show when={answers().length > 0}>
-        <section class="flex flex-col gap-2 rounded-lg border  p-4">
+        <section class="flex flex-col gap-2 rounded-lg border p-4">
           <h2 class="text-sm font-medium">Submitted answers</h2>
           <ul class="flex flex-col gap-1 text-sm">
             <For each={answers()}>

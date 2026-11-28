@@ -9,8 +9,8 @@ export default function UseMobileShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Viewport</h2>
         <div
-          class="flex w-fit items-center gap-2 rounded-md border 
-            bg-muted px-3 py-2 text-sm"
+          class="flex w-fit items-center gap-2 rounded-md border bg-muted px-3
+            py-2 text-sm"
         >
           <span class="text-muted-fg">Current mode:</span>
           <Show when={isMobile()} fallback={<span>Desktop</span>}>
@@ -32,12 +32,8 @@ export default function UseMobileShowcase() {
             "grid-cols-2": !isMobile(),
           }}
         >
-          <div class="rounded-md border  bg-bg p-3 text-sm">
-            First column
-          </div>
-          <div class="rounded-md border  bg-bg p-3 text-sm">
-            Second column
-          </div>
+          <div class="rounded-md border bg-bg p-3 text-sm">First column</div>
+          <div class="rounded-md border bg-bg p-3 text-sm">Second column</div>
         </div>
         <p class="text-sm text-muted-fg">
           The grid switches between one and two columns at the breakpoint.

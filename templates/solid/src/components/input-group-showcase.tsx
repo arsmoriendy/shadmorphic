@@ -145,12 +145,12 @@ export default function InputGroupShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Block addons</h2>
         <InputGroup>
-          <InputGroupAddon align="block-start" class="border-b ">
+          <InputGroupAddon align="block-start" class="border-b">
             <InputGroupText>Message</InputGroupText>
             <InputGroupText class="ml-auto">0 / 280</InputGroupText>
           </InputGroupAddon>
           <InputGroupTextarea placeholder="Type your message..." rows={3} />
-          <InputGroupAddon align="block-end" class="border-t ">
+          <InputGroupAddon align="block-end" class="border-t">
             <InputGroupText>Markdown supported</InputGroupText>
             <InputGroupButton size="sm" scheme="primary" class="ml-auto">
               Send
@@ -162,7 +162,7 @@ export default function InputGroupShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Button sizes</h2>
         <table
-          class="border-collapse [&_td,&_th]:border [&_td,&_th]:
+          class="[&_td,&_th]: border-collapse [&_td,&_th]:border
             [&_td,&_th]:px-2 [&_td,&_th]:py-1"
         >
           <thead>

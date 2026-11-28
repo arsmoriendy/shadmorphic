@@ -41,9 +41,7 @@ export default function BubbleShowcase() {
         <div class="flex flex-col gap-4">
           <For each={aligns}>
             {(align) => (
-              <BubbleGroup
-                class="w-full max-w-md rounded-lg border  p-3"
-              >
+              <BubbleGroup class="w-full max-w-md rounded-lg border p-3">
                 <For each={variantValues}>
                   {(variant) => (
                     <Bubble variant={variant} align={align}>

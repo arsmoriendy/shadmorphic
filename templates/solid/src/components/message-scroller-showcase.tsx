@@ -232,10 +232,7 @@ function ScrollerDemo(props: {
         </Button>
       </div>
 
-      <div
-        class="flex h-96 flex-col overflow-hidden rounded-xl border
-           bg-card"
-      >
+      <div class="flex h-96 flex-col overflow-hidden rounded-xl border bg-card">
         <MessageScroller>
           <MessageScrollerViewport>
             <MessageScrollerContent class="p-4">

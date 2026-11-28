@@ -13,8 +13,8 @@ export default function ProgressShowcase() {
       <section class="flex flex-col gap-2">
         <h2 class="text-sm font-medium">Values</h2>
         <table
-          class="w-full border-collapse [&_td,&_th]:border
-            [&_td,&_th]: [&_td,&_th]:px-2 [&_td,&_th]:py-1"
+          class="[&_td,&_th]: w-full border-collapse [&_td,&_th]:border
+            [&_td,&_th]:px-2 [&_td,&_th]:py-1"
         >
           <thead>
             <tr>

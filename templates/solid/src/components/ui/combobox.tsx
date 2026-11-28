@@ -248,10 +248,7 @@ export function ComboboxSeparator(props: ComboboxSeparatorProps) {
   )
 }
 
-export type ComboboxChipsProps = Omit<
-  ComboboxPrimitive.ControlProps,
-  "asChild"
->
+export type ComboboxChipsProps = Omit<ComboboxPrimitive.ControlProps, "asChild">
 
 export function ComboboxChips(props: ComboboxChipsProps) {
   const [lprops, rprops] = splitProps(props, ["children", "class"])
